@@ -32,6 +32,7 @@
         <link rel="icon" type="image/png" sizes="32x32" href="/static/favicons/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/static/favicons/favicon-16x16.png">
         <link rel="shortcut icon" href="/static/favicons/favicon.ico">
+        <link rel="alternate" type="application/rss+xml" title="Site RSS Feed" href="/feed.xml">
 
         @RenderSection("Header", required: false)
     </head>
@@ -74,9 +75,11 @@
                         var splitEmail = email.Split('@');
                         if(splitEmail.Length == 2) {
                             var href = "javascript:location.href = 'mailto:' + ['" + splitEmail[0] + "','" + splitEmail[1] + "'].join('@');";
-                            <a href="@href" aria-label="My Email" target="_blank" rel="noopener noreferrer"> <i class="fa-solid fa-envelope"></i> </a>
+                            <a href="@href" aria-label="Email me" target="_blank" rel="noopener noreferrer"> <i class="fa-solid fa-envelope"></i> </a>
                         }
                     }
+
+                    <a href="/feed.xml" aria-label="Site RSS Feed" target="_blank" rel="noopener noreferrer"> <i class="fa-solid fa-rss"></i> </a>
                 }
             </footer>
         </aside>
