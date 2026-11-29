@@ -5,7 +5,7 @@ using UmbracoBlog.Core.DataTypes;
 
 namespace UmbracoBlog.Core.Elements;
 
-[UCFElementType("Image block", AllowInLibrary = true, Icon = UmbracoIcons.DocumentImage)]
+[UCFElementType("Image block", AllowInLibrary = false, Icon = UmbracoIcons.DocumentImage)]
 [UCFFolderPath("Elements")]
 public partial class ImageBlock {
     [UCFProperty("Image", DataTypeKey = UmbracoConstants.DataTypes.Guids.MediaPicker3SingleImage)]

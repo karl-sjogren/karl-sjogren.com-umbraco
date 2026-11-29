@@ -4,7 +4,7 @@ using UmbracoBlog.Core.DataTypes;
 
 namespace UmbracoBlog.Core.Elements;
 
-[UCFElementType("Shell Code block", AllowInLibrary = true, Icon = UmbracoIcons.Code)]
+[UCFElementType("Shell Code block", AllowInLibrary = false, Icon = UmbracoIcons.Code)]
 [UCFFolderPath("Elements")]
 public partial class ShellCodeBlock {
     [UCFProperty("Code",

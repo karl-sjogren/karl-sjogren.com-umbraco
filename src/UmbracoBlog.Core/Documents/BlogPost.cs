@@ -44,7 +44,7 @@ public partial class BlogPost {
         "Part of series",
         UmbracoBlogBlogPostSeriesPickerDataType.Alias,
         SortOrder = 3,
-        Mandatory = true)]
+        Mandatory = false)]
     [ContentTab]
     public partial IEnumerable<IPublishedElement> PartOfSeries { get; }
 

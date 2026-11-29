@@ -4,7 +4,7 @@ using UmbracoBlog.Core.DataTypes;
 
 namespace UmbracoBlog.Core.Elements;
 
-[UCFElementType("Code block", AllowInLibrary = true, Icon = UmbracoIcons.Code)]
+[UCFElementType("Code block", AllowInLibrary = false, Icon = UmbracoIcons.Code)]
 [UCFFolderPath("Elements")]
 public partial class CodeBlock {
     [UCFProperty("Language",

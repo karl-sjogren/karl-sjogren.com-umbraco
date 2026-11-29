@@ -1,0 +1,16 @@
+@model UmbracoBlog.Core.Elements.ImageGalleryImageBlock
+
+@if(Model.Image is null) {
+    return;
+}
+
+<div class="image-gallery-image-block-container">
+    <figure>
+        <div>
+            <img src="@FriendlyPublishedContentHelper.Url(Model.Image)" />
+        </div>
+        @if(!string.IsNullOrWhiteSpace(Model.Description)) {
+            <figcaption>@Model.Description</figcaption>
+        }
+    </figure>
+</div>

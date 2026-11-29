@@ -1,0 +1,25 @@
+@model UmbracoBlog.Core.Elements.ImageGalleryBlock
+
+@if(Model.Images is null || !Model.Images.Any()) {
+    return;
+}
+
+<div class="image-gallery-block-container">
+    <ol>
+        @foreach(var image in Model.Images) {
+            <li>
+                @await ElementHelper.RenderViewComponentForElementAsync(image.Content)
+            </li>
+        }
+    </ol>
+
+    <button class="navigation-button previous-image">
+        <i class="fas fa-chevron-left"></i>
+        <span class="button-text">Previous image</span>
+    </button>
+
+    <button class="navigation-button next-image">
+        <span class="button-text">Next image</span>
+        <i class="fas fa-chevron-right"></i>
+    </button>
+</div>
