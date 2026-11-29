@@ -7,8 +7,9 @@
 <div class="image-gallery-image-block-container">
     <figure>
         <div>
-            <img src="@FriendlyPublishedContentHelper.Url(Model.Image)" />
+            <media-picture media="Image" lazy="true" />
         </div>
+
         @if(!string.IsNullOrWhiteSpace(Model.Description)) {
             <figcaption>@Model.Description</figcaption>
         }

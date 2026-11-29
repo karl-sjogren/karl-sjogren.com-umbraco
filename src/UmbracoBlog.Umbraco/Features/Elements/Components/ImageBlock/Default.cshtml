@@ -4,10 +4,8 @@
     if(Model.Image is null) {
         return;
     }
-
-    var imageUrl = FriendlyPublishedContentHelper.Url(Model.Image);
 }
 
 <div class="image-block-container">
-    <img src="@imageUrl" alt="@Model.AltText" />
+    <media-picture media="Image" lazy="true" alt="@Model.AltText" />
 </div>

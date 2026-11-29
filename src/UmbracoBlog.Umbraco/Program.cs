@@ -1,4 +1,3 @@
-
 using RobotsTxt;
 using Shorthand.Vite;
 using UmbracoBlog.Core.Contracts;
@@ -20,9 +19,11 @@ builder.CreateUmbracoBuilder()
     .Build();
 
 builder.AddServiceDefaults();
+builder.AddImageSharpWeb();
+builder.AddObjectPools();
+builder.AddRobotsTxt();
 
 builder.Services.AddMvc().AddFeatureFolders();
-builder.AddRobotsTxt();
 
 builder.Services.AddVite(options => {
     options.ManifestFileName = ".vite/manifest.json";
@@ -31,6 +32,7 @@ builder.Services.AddVite(options => {
 });
 
 builder.Services.AddScoped<IElementHelper, ElementHelper>();
+builder.Services.AddScoped<IImageUrlService, ImageUrlService>();
 builder.Services.AddScoped<ILayoutViewModelFactory, LayoutViewModelFactory>();
 
 var app = builder.Build();

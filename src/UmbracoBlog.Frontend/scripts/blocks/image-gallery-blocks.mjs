@@ -62,9 +62,9 @@ export default (rootElement = document.body) => {
 
     list.addEventListener('touchend', () => {
       const diffX = startX - endX;
-      if(diffX > 50) {
+      if(diffX > 100) {
         nextImageButton.click();
-      } else if(diffX < -50) {
+      } else if(diffX < -100) {
         prevImageButton.click();
       }
     });

@@ -2,14 +2,16 @@ using RobotsTxt;
 
 namespace UmbracoBlog.Umbraco.Extensions;
 
-public static partial class ServiceCollectionExtensions {
-    public static WebApplicationBuilder AddRobotsTxt(this WebApplicationBuilder builder) {
-        ArgumentNullException.ThrowIfNull(builder);
+public static partial class WebApplicationBuilderExtensions {
+    extension(WebApplicationBuilder builder) {
+        public WebApplicationBuilder AddRobotsTxt() {
+            ArgumentNullException.ThrowIfNull(builder);
 
-        var umbracoApplicationUrl = builder.Configuration["Umbraco:CMS:WebRouting:UmbracoApplicationUrl"];
-        builder.Services.AddStaticRobotsTxt(x => BuildRobotsTxt(x, umbracoApplicationUrl));
+            var umbracoApplicationUrl = builder.Configuration["Umbraco:CMS:WebRouting:UmbracoApplicationUrl"];
+            builder.Services.AddStaticRobotsTxt(builder => BuildRobotsTxt(builder, umbracoApplicationUrl));
 
-        return builder;
+            return builder;
+        }
     }
 
     internal static RobotsTxtOptionsBuilder BuildRobotsTxt(RobotsTxtOptionsBuilder robotBuilder, string? umbracoApplicationUrl) {
