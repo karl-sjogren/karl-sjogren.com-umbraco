@@ -68,5 +68,14 @@ export default (rootElement = document.body) => {
         prevImageButton.click();
       }
     });
+
+    const openImageButton = container.querySelector('.open-image-button');
+    openImageButton.addEventListener('click', () => {
+      const currentImage = images[currentIndex];
+      const imgElement = currentImage.querySelector('img');
+      if(imgElement) {
+        window.open(imgElement.src, '_blank');
+      }
+    });
   });
 };
