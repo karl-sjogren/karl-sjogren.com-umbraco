@@ -10,7 +10,7 @@ run automatically and refuses non-local or non-HTTPS URLs. It requires Node.js
 
 Sign in to the local backoffice, open browser developer tools, and inspect an
 authenticated request to `/umbraco/management/api/v1/`. Copy the bearer token
-(without the `Bearer ` prefix) and the request's `Cookie` header into the
+(without the `Bearer` prefix) and the request's `Cookie` header into the
 following **temporary environment variables**. Treat both as credentials:
 never commit, share or print them. The account needs permission to create and
 publish posts under the selected Blog Index.

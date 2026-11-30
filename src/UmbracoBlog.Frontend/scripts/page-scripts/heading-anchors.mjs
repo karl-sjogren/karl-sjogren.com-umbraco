@@ -29,8 +29,7 @@ export default (rootElement = document.body) => {
  */
 function addHeadingAnchors(blogPost) {
   const headings = Array.from(blogPost
-    .querySelectorAll('h2, h3, h4'))
-    .filter(heading => heading.dataset.tocIgnore !== 'true');
+    .querySelectorAll('h2, h3, h4'));
 
   headings.forEach(heading => {
     const id = getHeadingId(heading);
