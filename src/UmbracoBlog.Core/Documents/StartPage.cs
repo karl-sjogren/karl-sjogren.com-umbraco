@@ -14,7 +14,8 @@ namespace UmbracoBlog.Core.Documents;
         ContentPage.ModelTypeAlias,
         BlogArchive.ModelTypeAlias,
         SearchPage.ModelTypeAlias,
-        TagsPage.ModelTypeAlias
+        TagsPage.ModelTypeAlias,
+        ProxyPage.ModelTypeAlias
     },
     DefaultTemplateAlias = UmbracoTemplates.StartPage.Index,
     AllowedTemplateAliases = new[] { UmbracoTemplates.StartPage.Index })]
