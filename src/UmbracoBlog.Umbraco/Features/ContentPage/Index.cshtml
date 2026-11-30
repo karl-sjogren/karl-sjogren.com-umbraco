@@ -1,7 +1,12 @@
 ﻿@attribute [UCFTemplate("Content Page")]
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<LayoutViewModel<UmbracoBlog.Core.Documents.ContentPage>>
+@{
+    var showTableOfContents = Model.ViewModel.ShowTableOfContents;
 
-<article class="content-page">
+    var generateTocAttribute = showTableOfContents ? "data-toc-container" : "";
+}
+
+<article class="content-page" data-heading-anchors @generateTocAttribute>
     <h2>@Model.ViewModel.MainHeading</h2>
 
     @foreach (var content in Model.ViewModel.MainContent!) {

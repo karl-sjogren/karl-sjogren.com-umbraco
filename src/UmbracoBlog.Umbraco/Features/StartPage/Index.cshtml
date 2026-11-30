@@ -2,7 +2,7 @@
 @attribute [UCFTemplate("Start Page")]
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<LayoutViewModel<StartPageViewModel>>
 
-<article class="start-page">
+<div class="start-page">
     <ol class="blog-post-list">
         @foreach (var blogPost in Model.ViewModel.BlogPosts)
         {
@@ -30,4 +30,4 @@
         page-size="@Model.ViewModel.PageSize"
         total-items="@Model.ViewModel.TotalPosts"
         content="@Model.ViewModel.Content" />
-</article>
+</div>

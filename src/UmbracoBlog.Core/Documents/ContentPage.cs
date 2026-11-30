@@ -30,4 +30,12 @@ public partial class ContentPage {
     [UCFDescription("The main content for the content page.")]
     [ContentTab]
     public partial BlockListModel MainContent { get; }
+
+    [UCFProperty(
+        "Show table of contents",
+        UmbracoBlogBooleanDataType.Alias,
+        SortOrder = 1)]
+    [UCFDescription("Whether to show the table of contents for the content page.")]
+    [ContentTab]
+    public partial bool ShowTableOfContents { get; }
 }
