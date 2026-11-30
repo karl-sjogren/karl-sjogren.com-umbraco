@@ -39,13 +39,15 @@ function generateTableOfContents(blogPost) {
   const toc = document.createElement('ol');
 
   headings.forEach(heading => {
-    const id = getHeadingId(heading);
-    heading.id = id;
+    const headingClone = heading.cloneNode(true);
+    headingClone.querySelector('.heading-anchor')?.remove();
+
+    const id = getHeadingId(headingClone);
 
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = `#${id}`;
-    a.textContent = heading.textContent;
+    a.textContent = headingClone.textContent;
     li.appendChild(a);
     toc.appendChild(li);
   });
