@@ -3,9 +3,9 @@ using Microsoft.AspNetCore.Mvc.ViewEngines;
 using Shorthand.UmbracoHelpers;
 using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Models.PublishedContent;
+using Umbraco.Cms.Core.Search;
+using Umbraco.Cms.Core.Search.Querying.Filtering;
 using Umbraco.Cms.Core.Web;
-using Umbraco.Cms.Search.Core.Models.Searching.Filtering;
-using Umbraco.Cms.Search.Core.Services;
 using Umbraco.Cms.Web.Common.Controllers;
 using UmbracoBlog.Core.Contracts;
 using UmbracoBlog.Umbraco.Features.Pagination;
@@ -71,7 +71,7 @@ public class SearchPageController : RenderController {
         }
 
         var results = await _searcher.SearchAsync(
-            indexAlias: UmbracoSearchConstants.IndexAliases.PublishedContent,
+            indexAlias: UmbracoConstants.Search.IndexAliases.PublishedContent,
             query: searchQuery,
             filters: [
                 new KeywordFilter(

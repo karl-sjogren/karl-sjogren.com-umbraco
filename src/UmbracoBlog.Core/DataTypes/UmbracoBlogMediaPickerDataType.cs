@@ -5,15 +5,14 @@ namespace UmbracoBlog.Core.DataTypes;
 
 [UCFDataType(
     "Media Picker",
-    typeof(UmbracoEditors.MediaPicker),
+    typeof(UmbracoEditors.MediaPickerSingle),
     typeof(UmbracoBlogMediaPickerDataType))]
 [UCFFolderPath("CodeFirst")]
 public partial class UmbracoBlogMediaPickerDataType;
 
-public sealed partial class UmbracoBlogMediaPickerDataType : UmbracoEditors.MediaPicker.Configuration {
+public sealed partial class UmbracoBlogMediaPickerDataType : UmbracoEditors.MediaPickerSingle.Configuration {
     public UmbracoBlogMediaPickerDataType() {
         AcceptedMediaTypeKeys = [UmbracoConstants.MediaTypes.Guids.ImageGuid];
-        Multiple = false;
         EnableLocalFocalPoint = false;
         Crops = [new CodeFirstMediaPickerCrop("thumbnail", 600, 400)];
     }

@@ -15,14 +15,6 @@
 
   <ItemGroup>
     <PackageReference Include="Shorthand.UmbracoCodeFirst" />
-    <PackageReference Include="Shorthand.UmbracoCodeFirst.Analyzers">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
-    </PackageReference>
-    <PackageReference Include="Shorthand.UmbracoCodeFirst.SourceGenerators">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
-    </PackageReference>
     <PackageReference Include="Shorthand.UmbracoHelpers" />
     <PackageReference Include="Shorthand.Vite" />
     <PackageReference Include="Umbraco.Cms" />

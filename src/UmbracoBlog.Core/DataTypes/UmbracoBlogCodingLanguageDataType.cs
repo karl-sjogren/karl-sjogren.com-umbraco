@@ -5,7 +5,7 @@ namespace UmbracoBlog.Core.DataTypes;
 
 [UCFDataType(
     "Coding language",
-    typeof(UmbracoEditors.Dropdown),
+    typeof(UmbracoEditors.DropdownSingle),
     typeof(UmbracoBlogCodingLanguageConfiguration))]
 [UCFFolderPath("CodeFirst")]
 public partial class UmbracoBlogCodingLanguageDataType;

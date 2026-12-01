@@ -6,14 +6,14 @@ using Examine.Search;
 using Lucene.Net.Index;
 using Lucene.Net.Search;
 using Microsoft.Extensions.Options;
+using Umbraco.Cms.Core.Extensions;
 using Umbraco.Cms.Core.Models;
-using Umbraco.Cms.Search.Core.Extensions;
-using Umbraco.Cms.Search.Core.Models.Searching;
+using Umbraco.Cms.Core.Search.Querying;
 using Umbraco.Cms.Search.Provider.Examine.Configuration;
 using Umbraco.Cms.Search.Provider.Examine.Helpers;
 using Umbraco.Cms.Search.Provider.Examine.Services;
 
-using UmbracoSearchResult = Umbraco.Cms.Search.Core.Models.Searching.SearchResult;
+using UmbracoSearchResult = Umbraco.Cms.Core.Search.Querying.SearchResult;
 
 namespace UmbracoBlog.Umbraco.Features.Search;
 
@@ -28,8 +28,11 @@ public class UmbracoBlogSearcher : Searcher, IUmbracoBlogSearcher {
             IExamineManager examineManager,
             IOptions<SearcherOptions> searcherOptions,
             IActiveIndexManager activeIndexManager,
+#pragma warning disable CS0618 // Type or member is obsolete
+            IStopWordDetector stopWordDetector,
+#pragma warning restore CS0618 // Type or member is obsolete
             ILogger<UmbracoBlogSearcher> logger)
-            : base(examineManager, searcherOptions, activeIndexManager) {
+            : base(examineManager, searcherOptions, activeIndexManager, stopWordDetector) {
         _activeIndexManager = activeIndexManager;
         _logger = logger;
     }

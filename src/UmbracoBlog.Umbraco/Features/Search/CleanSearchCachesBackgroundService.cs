@@ -1,4 +1,4 @@
-using Umbraco.Cms.Search.Core.Services.ContentIndexing;
+using Umbraco.Cms.Core.Search.Indexing;
 
 namespace UmbracoBlog.Umbraco.Features.Search;
 

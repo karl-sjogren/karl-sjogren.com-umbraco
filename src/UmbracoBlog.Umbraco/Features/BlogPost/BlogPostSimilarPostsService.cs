@@ -1,5 +1,5 @@
 using Umbraco.Cms.Core;
-using Umbraco.Cms.Search.Core.Extensions;
+using Umbraco.Cms.Core.Extensions;
 using Umbraco.Cms.Search.Provider.Examine.Helpers;
 using UmbracoBlog.Umbraco.Features.Search;
 
@@ -27,7 +27,7 @@ public class BlogPostSimilarPostsService : IBlogPostSimilarPostsService {
         }
 
         var results = _searcher.SearchWithMinimumShouldMatch(
-            UmbracoSearchConstants.IndexAliases.PublishedContent,
+            UmbracoConstants.Search.IndexAliases.PublishedContent,
             accessContext: null,
             field: Core.Documents.BlogPost.PropertyAliases.Tags,
             values: tags,
@@ -42,7 +42,7 @@ public class BlogPostSimilarPostsService : IBlogPostSimilarPostsService {
                         Core.Documents.BlogPost.ModelTypeAlias)
                     .Not()
                     .Field(
-                        FieldNameHelper.FieldName(UmbracoSearchConstants.FieldNames.Id, "keywords"),
+                        FieldNameHelper.FieldName(UmbracoConstants.Search.FieldNames.Id, "keywords"),
                         blogPost.Key.AsKeyword());
             }
         );

@@ -1,12 +1,11 @@
 <Project>
   <PropertyGroup>
     <!--
-      Default must match UmbracoAppLocalIcuVersion in Shorthand.UmbracoCodeFirst.Umbraco.csproj. Defined here too because this file
+      Default must match UmbracoAppLocalIcuVersion in UmbracoBlog.Umbraco.csproj. Defined here too because this file
       is imported before the main project's own PropertyGroup runs, so under CPM the PackageVersion below needs
       its own fallback to stay in sync with the RuntimeHostConfigurationOption value set from the same property.
     -->
     <UmbracoAppLocalIcuVersion Condition="'$(UmbracoAppLocalIcuVersion)' == ''">72.1.0.3</UmbracoAppLocalIcuVersion>
-    <UmbracoCodeFirstVersion Condition="'$(UmbracoCodeFirstVersion)' == ''">0.0.3-alpha-110</UmbracoCodeFirstVersion>
   </PropertyGroup>
   <ItemGroup>
     <GlobalPackageReference Include="DotNet.ReproducibleBuilds" Version="2.0.5" />
@@ -33,7 +32,7 @@
     <PackageVersion Include="FakeItEasy" Version="9.0.1" />
     <PackageVersion Include="GitHubActionsTestLogger" Version="3.0.5" />
     <PackageVersion Include="Lucene.Net.Facet" Version="4.8.0-beta00018" />
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="[10.0.15, 11.0.0)" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.Testing" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.0.1" />
@@ -50,26 +49,21 @@
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
     <PackageVersion Include="RobotsTxtCore" Version="3.0.0" />
-    <PackageVersion Include="Shorthand.UmbracoCodeFirst" Version="$(UmbracoCodeFirstVersion)" />
-    <PackageVersion Include="Shorthand.UmbracoCodeFirst.Analyzers" Version="$(UmbracoCodeFirstVersion)" />
-    <PackageVersion Include="Shorthand.UmbracoCodeFirst.SourceGenerators" Version="$(UmbracoCodeFirstVersion)" />
+    <PackageVersion Include="Shorthand.UmbracoCodeFirst" Version="19.0.0-alpha-130" />
     <PackageVersion Include="Shorthand.UmbracoHelpers" Version="18.0.2" />
     <PackageVersion Include="Shorthand.Vite" Version="0.2.0" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <PackageVersion Include="System.ServiceModel.Syndication" Version="11.0.0" />
     <PackageVersion Include="TestableIO.System.IO.Abstractions.TestingHelpers" Version="23.1.0" />
     <PackageVersion Include="TestableIO.System.IO.Abstractions.Wrappers" Version="23.1.0" />
-    <PackageVersion Include="Umbraco.Cms.Api.Common" Version="[18.3.2, 19.0.0)" />
-    <PackageVersion Include="Umbraco.Cms.Api.Management" Version="[18.3.2, 19.0.0)" />
-    <PackageVersion Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="[18.3.2, 19.0.0)" />
-    <PackageVersion Include="Umbraco.Cms.Search.BackOffice" Version="18.2.0" />
-    <PackageVersion Include="Umbraco.Cms.Search.Core" Version="18.2.0" />
-    <PackageVersion Include="Umbraco.Cms.Search.Provider.Examine" Version="18.2.0" />
-    <PackageVersion Include="Umbraco.Cms.Web.Common" Version="[18.3.2, 19.0.0)" />
-    <PackageVersion Include="Umbraco.Cms.Web.Website" Version="[18.3.2, 19.0.0)" />
-    <PackageVersion Include="Umbraco.Cms" Version="[18.3.2, 19.0.0)" />
-    <PackageVersion Include="Umbraco.StorageProviders.AzureBlob" Version="18.1.0" />
-    <PackageVersion Include="Umbraco.StorageProviders.AzureBlob.ImageSharp" Version="18.1.0" />
+    <PackageVersion Include="Umbraco.Cms.Api.Common" Version="[19.0.0-rc3, 20.0.0)" />
+    <PackageVersion Include="Umbraco.Cms.Api.Management" Version="[19.0.0-rc3, 20.0.0)" />
+    <PackageVersion Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="[19.0.0-rc3, 20.0.0)" />
+    <PackageVersion Include="Umbraco.Cms.Web.Common" Version="[19.0.0-rc3, 20.0.0)" />
+    <PackageVersion Include="Umbraco.Cms.Web.Website" Version="[19.0.0-rc3, 20.0.0)" />
+    <PackageVersion Include="Umbraco.Cms" Version="[19.0.0-rc3, 20.0.0)" />
+    <PackageVersion Include="Umbraco.StorageProviders.AzureBlob" Version="[19.0.0-rc2, 20.0.0)" />
+    <PackageVersion Include="Umbraco.StorageProviders.AzureBlob.ImageSharp" Version="[19.0.0-rc2, 20.0.0)" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
     <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.3" />
     <PackageVersion Include="Yarp.ReverseProxy" Version="2.3.0" />
