@@ -19,6 +19,25 @@
   border: 0;
 }
 
+@mixin overlay($z-index, $background-color: variables.$overlay-color) {
+  opacity: 0;
+  pointer-events: none;
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: $background-color;
+  transition: opacity 0.2s ease-in-out;
+  z-index: $z-index;
+}
+
+@mixin overlay-open() {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 // 2026-11-29 KJ Lifted from Bootstrap 6.0.0-alpha.2, MIT License
 // https://github.com/twbs/bootstrap/blob/v6.0.0-alpha.2/scss/mixins/_visually-hidden.scss
 

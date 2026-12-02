@@ -1,4 +1,5 @@
 @use 'variables';
+@use 'mixins';
 
 .sidebar-toggle {
   position: fixed;
@@ -43,8 +44,16 @@
 
   transition: left 0.5s ease-in-out;
 
+  ~ .overlay {
+    @include mixins.overlay(9, rgba(0, 0, 0, 0.6));
+  }
+
   &.open {
     left: 0;
+
+    ~ .overlay {
+      @include mixins.overlay-open;
+    }
   }
 
   .sidebar-close {

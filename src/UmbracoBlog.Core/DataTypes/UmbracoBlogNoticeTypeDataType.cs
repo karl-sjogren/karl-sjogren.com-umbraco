@@ -5,7 +5,7 @@ namespace UmbracoBlog.Core.DataTypes;
 
 [UCFDataType(
     "Notice type",
-    typeof(UmbracoEditors.Dropdown),
+    typeof(UmbracoEditors.DropdownSingle),
     typeof(UmbracoBlogNoticeTypeConfiguration))]
 [UCFFolderPath("CodeFirst")]
 public partial class UmbracoBlogNoticeTypeDataType;
