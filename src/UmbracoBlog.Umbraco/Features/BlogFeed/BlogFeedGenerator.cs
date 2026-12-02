@@ -105,8 +105,8 @@ public class BlogFeedGenerator : IBlogFeedGenerator {
         foreach(var entry in entries) {
             var item = new SyndicationItem() {
                 Title = new TextSyndicationContent(entry.Title),
-                Links = { new SyndicationLink(new Uri(entry.Url)) },
-                PublishDate = entry.LastModified.ToUniversalTime(),
+                Links = { new SyndicationLink(new Uri(entry.Url), "alternate", null, null, 0) },
+                PublishDate = entry.PublishDate.ToUniversalTime(),
                 LastUpdatedTime = entry.LastModified.ToUniversalTime(),
                 Id = entry.Url
             };

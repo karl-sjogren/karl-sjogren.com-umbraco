@@ -71,7 +71,7 @@ public partial class PaginationContentFinder : IContentFinder {
         return Task.FromResult(true);
     }
 
-    [GeneratedRegex(@"^page-(\d+)$", RegexOptions.IgnoreCase & RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"^page-(\d+)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private partial Regex _pagePathRegex { get; }
 
     internal int? ParsePagePath(string pagePath) {

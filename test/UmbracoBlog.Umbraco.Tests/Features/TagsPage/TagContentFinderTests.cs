@@ -101,6 +101,82 @@ public class TagContentFinderTests {
         request.PublishedContent.ShouldBeSameAs(page);
     }
 
+    [Fact]
+    public async Task TryFindContent_HttpContextUnavailable_DoesNotHandleRequestAsync() {
+        var finder = new Umbraco.Features.TagsPage.TagContentFinder(
+            _contextAccessor,
+            new HttpContextAccessor(),
+            _documentUrlService,
+            _contentCache,
+            _routingSettings);
+
+        var found = await finder.TryFindContent(CreateRequest("/tags/cool-tag"));
+
+        found.ShouldBeFalse();
+        A.CallTo(() => _documentUrlService.GetDocumentKeyByRoute(
+                A<string>._,
+                A<string?>._,
+                A<int?>._,
+                A<bool>._))
+            .MustNotHaveHappened();
+    }
+
+    [Fact]
+    public async Task TryFindContent_UmbracoContextUnavailable_DoesNotHandleRequestAsync() {
+        IUmbracoContext? context = null;
+        A.CallTo(() => _contextAccessor.TryGetUmbracoContext(out context))
+            .Returns(false);
+
+        var found = await CreateFinder().TryFindContent(CreateRequest("/tags/cool-tag"));
+
+        found.ShouldBeFalse();
+        _httpContext.Items.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task TryFindContent_RouteHasNoParentPath_DoesNotHandleRequestAsync() {
+        var found = await CreateFinder().TryFindContent(CreateRequest("/"));
+
+        found.ShouldBeFalse();
+        A.CallTo(() => _documentUrlService.GetDocumentKeyByRoute(
+                A<string>._,
+                A<string?>._,
+                A<int?>._,
+                A<bool>._))
+            .MustNotHaveHappened();
+    }
+
+    [Fact]
+    public async Task TryFindContent_ParentRouteDoesNotResolve_DoesNotHandleRequestAsync() {
+        A.CallTo(() => _documentUrlService.GetDocumentKeyByRoute(
+                "/tags",
+                A<string?>._,
+                A<int?>._,
+                A<bool>._))
+            .Returns((Guid?)null);
+
+        var found = await CreateFinder().TryFindContent(CreateRequest("/tags/cool-tag"));
+
+        found.ShouldBeFalse();
+        A.CallTo(() => _contentCache.GetById(A<bool>._, A<Guid>._))
+            .MustNotHaveHappened();
+    }
+
+    [Fact]
+    public async Task TryFindContent_ResolvedContentIsMissing_DoesNotHandleRequestAsync() {
+        A.CallTo(() => _documentUrlService.GetDocumentKeyByRoute(
+                "/tags",
+                A<string?>._,
+                A<int?>._,
+                A<bool>._))
+            .Returns(_pageKey);
+
+        var found = await CreateFinder().TryFindContent(CreateRequest("/tags/cool-tag"));
+
+        found.ShouldBeFalse();
+        _httpContext.Items.ShouldBeEmpty();
+    }
+
     private Umbraco.Features.TagsPage.TagContentFinder CreateFinder() => new(
         _contextAccessor,
         new HttpContextAccessor { HttpContext = _httpContext },

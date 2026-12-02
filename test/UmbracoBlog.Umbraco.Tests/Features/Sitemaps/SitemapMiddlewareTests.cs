@@ -1,36 +1,21 @@
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
-using Umbraco.Cms.Web.Common.Routing;
 using UmbracoBlog.Umbraco.Features.Sitemaps;
 
 namespace UmbracoBlog.Umbraco.Tests.Features.Sitemaps;
 
 public class SitemapMiddlewareTests {
     [Theory]
+    [InlineData("/sitemap.xml", true)]
     [InlineData("/SITEMAP.XML", true)]
-    [InlineData("/other.xml", true)]
-    [InlineData("/asset.xml", false)]
-    public void Composer_OptsSitemapIntoServerSideRequests_WithoutOverridingExistingRules(string path, bool expected) {
-        // Arrange
-        var services = new ServiceCollection();
-        services.Configure<UmbracoRequestOptions>(options =>
-            options.HandleAsServerSideRequest = request => request.Path == "/other.xml");
-
-        var builder = A.Fake<IUmbracoBuilder>();
-        A.CallTo(() => builder.Services).Returns(services);
-
-        new SitemapComposer().Compose(builder);
-
-        using var provider = services.BuildServiceProvider();
-        var options = provider.GetRequiredService<IOptions<UmbracoRequestOptions>>().Value;
+    [InlineData("/sitemap.xml/", true)]
+    [InlineData("/sitemap.xml/child", true)]
+    [InlineData("/sitemap.xml.backup", false)]
+    [InlineData("/other.xml", false)]
+    public void IsSitemapRequest_ExpectedPath_ReturnsExpectedResult(string path, bool expected) {
         var context = new DefaultHttpContext();
-
-        // Act
         context.Request.Path = path;
 
-        // Assert
-        options.HandleAsServerSideRequest(context.Request).ShouldBe(expected);
+        SitemapMiddleware.IsSitemapRequest(context.Request).ShouldBe(expected);
     }
 
     [Fact]

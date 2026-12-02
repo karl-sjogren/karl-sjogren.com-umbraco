@@ -1,4 +1,5 @@
 using Shorthand.UmbracoHelpers;
+using System.Xml.Linq;
 using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Services.Navigation;
 using UmbracoBlog.Umbraco.Features.Sitemaps;
@@ -65,5 +66,74 @@ public class SitemapGeneratorTests {
   </url>
 </urlset>
 """, StringCompareShould.IgnoreLineEndings);
+    }
+
+    [Fact]
+    public async Task GenerateSitemapXml_UrlContainsXmlCharacters_EscapesUrlAsync() {
+        var service = CreateService();
+        using var stream = new MemoryStream();
+        var entries = new SitemapEntry[] {
+            new("https://example.com/search?term=one&category=two", new DateTime(2026, 11, 24, 22, 38, 00, DateTimeKind.Utc))
+        };
+
+        await service.GenerateSitemapXmlAsync(entries, stream, TestCancellationToken);
+
+        var document = ReadDocument(stream);
+        var sitemapNamespace = XNamespace.Get("http://www.sitemaps.org/schemas/sitemap/0.9");
+        document
+            .Root!
+            .Element(sitemapNamespace + "url")!
+            .Element(sitemapNamespace + "loc")!
+            .Value
+            .ShouldBe("https://example.com/search?term=one&category=two");
+    }
+
+    [Fact]
+    public async Task GenerateSitemapXml_CancellationRequested_StopsBeforeWritingEntriesAsync() {
+        var service = CreateService();
+        using var stream = new MemoryStream();
+        using var cancellationTokenSource = new CancellationTokenSource();
+        await cancellationTokenSource.CancelAsync();
+
+        await service.GenerateSitemapXmlAsync(
+            [new SitemapEntry("https://example.com/first", DateTime.UnixEpoch)],
+            stream,
+            cancellationTokenSource.Token);
+
+        var document = ReadDocument(stream);
+        document.Root!.Elements().ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task GenerateSitemapXml_MoreThanFiftyThousandEntries_WritesOnlyMaximumAsync() {
+        var service = CreateService();
+        using var stream = new MemoryStream();
+        var entries = Enumerable.Range(1, 50_001)
+            .Select(index => new SitemapEntry($"https://example.com/{index}", DateTime.UnixEpoch));
+
+        await service.GenerateSitemapXmlAsync(entries, stream, TestCancellationToken);
+
+        var document = ReadDocument(stream);
+        document.Root!.Elements().Count().ShouldBe(50_000);
+    }
+
+    private static SitemapGenerator CreateService() {
+        var publishedContentQuery = A.Dummy<IPublishedContentQuery>();
+        var documentNavigationQueryService = A.Dummy<IDocumentNavigationQueryService>();
+        var publishedContentStatusFilteringService = A.Dummy<IPublishedContentStatusFilteringService>();
+        var friendlyPublishedContentHelper = A.Dummy<IFriendlyPublishedContentHelper>();
+
+        return new SitemapGenerator(
+            publishedContentQuery,
+            documentNavigationQueryService,
+            publishedContentStatusFilteringService,
+            friendlyPublishedContentHelper,
+            new FakeTimeProvider(),
+            NullLogger<SitemapGenerator>.Instance);
+    }
+
+    private static XDocument ReadDocument(Stream stream) {
+        stream.Position = 0;
+        return XDocument.Load(stream);
     }
 }
