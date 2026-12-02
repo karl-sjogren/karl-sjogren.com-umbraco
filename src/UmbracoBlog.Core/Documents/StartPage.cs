@@ -7,7 +7,7 @@ namespace UmbracoBlog.Core.Documents;
 
 [UCFDocument(
     "Start Page",
-    Icon = UmbracoIcons.Star,
+    Icon = "karls-umbraco-blog",
     AllowAsRoot = true,
     AllowedChildAliases = new[] {
         BlogIndex.ModelTypeAlias,
