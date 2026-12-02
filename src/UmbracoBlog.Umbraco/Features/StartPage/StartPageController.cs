@@ -46,7 +46,7 @@ public class StartPageController : RenderController {
         return View(layoutViewModel);
     }
 
-    private ICollection<Core.Documents.BlogPost> GetBlogPosts(Core.Documents.StartPage startPage, int pageNumber, int pageSize, out int totalPosts) {
+    internal ICollection<Core.Documents.BlogPost> GetBlogPosts(Core.Documents.StartPage startPage, int pageNumber, int pageSize, out int totalPosts) {
         var blogIndex = _friendlyPublishedContentHelper
             .ChildrenOfType(startPage, BlogIndex.ModelTypeAlias)
             .FirstOrDefault();

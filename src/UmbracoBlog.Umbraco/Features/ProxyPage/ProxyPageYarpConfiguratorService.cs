@@ -31,6 +31,12 @@ public class ProxyPageYarpConfiguratorService : BackgroundService {
         var publishedContentQuery = scope.ServiceProvider.GetRequiredService<IPublishedContentQuery>();
         var friendlyPublishedContentHelper = scope.ServiceProvider.GetRequiredService<IFriendlyPublishedContentHelper>();
 
+        UpdateConfiguration(publishedContentQuery, friendlyPublishedContentHelper);
+    }
+
+    internal void UpdateConfiguration(
+        IPublishedContentQuery publishedContentQuery,
+        IFriendlyPublishedContentHelper friendlyPublishedContentHelper) {
         var startPage = publishedContentQuery.ContentAtRoot().FirstOrDefault();
         if(startPage == null) {
             _logger.LogWarning("Start page not found. Clearing YARP configuration.");

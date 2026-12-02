@@ -99,7 +99,7 @@ public class MediaPictureTagHelper : TagHelper {
     }
 
     private (string extension, string contentType) GetContentType(MediaWithCrops media) {
-        var extension = _friendlyPublishedContentHelper.Value<string>(media, "umbracoExtension");
+        var extension = _friendlyPublishedContentHelper.Value<string>(media, "umbracoExtension")?.ToUpperInvariant();
         if(extension is null) {
             return ("JPG", "image/jpeg");
         }

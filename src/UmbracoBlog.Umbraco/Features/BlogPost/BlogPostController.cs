@@ -33,13 +33,22 @@ public class BlogPostController : RenderController {
             return NotFound();
         }
 
-        var similarPosts = _blogPostSimilarPostsService.GetSimilarPosts(blogPost, 6);
-
-        var similarViewModels = similarPosts.Select(p => new BlogPostSimilarPostViewModel(p.Name, p.PublishDate, _friendlyPublishedContentHelper.Url(p))).ToArray();
+        var similarViewModels = GetSimilarPostViewModels(blogPost);
 
         var viewModel = new BlogPostViewModel(blogPost, similarViewModels);
 
         var layoutViewModel = _layoutViewModelFactory.Create(viewModel, blogPost);
         return View(layoutViewModel);
+    }
+
+    internal ICollection<BlogPostSimilarPostViewModel> GetSimilarPostViewModels(Core.Documents.BlogPost blogPost) {
+        var similarPosts = _blogPostSimilarPostsService.GetSimilarPosts(blogPost, 6);
+
+        return similarPosts
+            .Select(p => new BlogPostSimilarPostViewModel(
+                p.Name,
+                p.PublishDate,
+                _friendlyPublishedContentHelper.Url(p)))
+            .ToArray();
     }
 }

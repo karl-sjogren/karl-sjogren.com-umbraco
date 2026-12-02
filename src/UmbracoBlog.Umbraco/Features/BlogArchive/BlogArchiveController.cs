@@ -32,8 +32,14 @@ public class BlogArchiveController : RenderController {
             return NotFound();
         }
 
-        var blogArchiveViewModel = new BlogArchiveViewModel(blogArchive, []);
+        var blogArchiveViewModel = GetBlogArchiveViewModel(blogArchive);
 
+        var layoutViewModel = _layoutViewModelFactory.Create(blogArchiveViewModel, blogArchive);
+        return View(layoutViewModel);
+    }
+
+    internal BlogArchiveViewModel GetBlogArchiveViewModel(Core.Documents.BlogArchive blogArchive) {
+        var blogArchiveViewModel = new BlogArchiveViewModel(blogArchive, []);
         var startPage = GetStartPage(blogArchive);
         if(startPage is not null) {
             var blogPosts = GetBlogPosts(startPage);
@@ -48,11 +54,10 @@ public class BlogArchiveController : RenderController {
             blogArchiveViewModel = new BlogArchiveViewModel(blogArchive, groupedBlogPosts);
         }
 
-        var layoutViewModel = _layoutViewModelFactory.Create(blogArchiveViewModel, blogArchive);
-        return View(layoutViewModel);
+        return blogArchiveViewModel;
     }
 
-    private Core.Documents.StartPage? GetStartPage(IPublishedContent publishedContent) {
+    internal Core.Documents.StartPage? GetStartPage(IPublishedContent publishedContent) {
         var startPage = _friendlyPublishedContentHelper.AncestorsOrSelf(publishedContent).OfType<Core.Documents.StartPage>().FirstOrDefault();
         if(startPage is null) {
             _logger.LogWarning("Start page not found for published content with ID {PublishedContentId}", publishedContent?.Id);
@@ -61,7 +66,7 @@ public class BlogArchiveController : RenderController {
         return startPage;
     }
 
-    private ICollection<Core.Documents.BlogPost> GetBlogPosts(Core.Documents.StartPage startPage) {
+    internal ICollection<Core.Documents.BlogPost> GetBlogPosts(Core.Documents.StartPage startPage) {
         var blogIndex = _friendlyPublishedContentHelper
             .ChildrenOfType(startPage, BlogIndex.ModelTypeAlias)
             .FirstOrDefault();
