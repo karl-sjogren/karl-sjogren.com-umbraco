@@ -2,11 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ViewEngines;
 using Shorthand.UmbracoHelpers;
 using Umbraco.Cms.Core;
+using Umbraco.Cms.Core.Search;
+using Umbraco.Cms.Core.Search.Querying.Faceting;
+using Umbraco.Cms.Core.Search.Querying.Filtering;
+using Umbraco.Cms.Core.Search.Querying.Sorting;
 using Umbraco.Cms.Core.Web;
-using Umbraco.Cms.Search.Core.Models.Searching.Faceting;
-using Umbraco.Cms.Search.Core.Models.Searching.Filtering;
-using Umbraco.Cms.Search.Core.Models.Searching.Sorting;
-using Umbraco.Cms.Search.Core.Services;
 using Umbraco.Cms.Web.Common.Controllers;
 using UmbracoBlog.Core.Contracts;
 
@@ -68,7 +68,7 @@ public class TagsPageController : RenderController {
 
     public async Task<ICollection<TagsPageHitViewModel>> GetTagsAsync(CancellationToken cancellationToken) {
         var results = await _searcher.SearchAsync(
-            indexAlias: UmbracoSearchConstants.IndexAliases.PublishedContent,
+            indexAlias: UmbracoConstants.Search.IndexAliases.PublishedContent,
             filters: [
                 new KeywordFilter(
                     FieldName: "UmbracoBlog_ContentTypeAlias",
@@ -96,7 +96,7 @@ public class TagsPageController : RenderController {
 
     public async Task<ICollection<TagsDetailsBlogPostViewModel>> GetBlogPostsByTagAsync(string tag) {
         var results = await _searcher.SearchAsync(
-            indexAlias: UmbracoSearchConstants.IndexAliases.PublishedContent,
+            indexAlias: UmbracoConstants.Search.IndexAliases.PublishedContent,
             filters: [
                 new KeywordFilter(
                     FieldName: Core.Documents.BlogPost.PropertyAliases.Tags,

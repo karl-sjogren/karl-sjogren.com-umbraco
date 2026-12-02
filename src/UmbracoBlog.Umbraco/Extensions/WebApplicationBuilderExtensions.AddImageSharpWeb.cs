@@ -1,9 +1,9 @@
 using Microsoft.Net.Http.Headers;
-using SixLabors.ImageSharp.Web.DependencyInjection;
 using SixLabors.ImageSharp.Web.Processors;
 using SixLabors.ImageSharp.Processing;
 using SixLabors.ImageSharp.Web.Providers;
 using SixLabors.ImageSharp.Web.Caching;
+using SixLabors.ImageSharp.Web;
 
 namespace UmbracoBlog.Umbraco.Extensions;
 

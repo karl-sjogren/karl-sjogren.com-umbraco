@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Shorthand.UmbracoHelpers;
 using Umbraco.Cms.Core;
+using Umbraco.Cms.Core.Extensions;
 using Umbraco.Cms.Core.Models.PublishedContent;
-using Umbraco.Cms.Search.Core.Extensions;
-using Umbraco.Cms.Search.Core.Models.Searching.Filtering;
-using Umbraco.Cms.Search.Core.Services;
+using Umbraco.Cms.Core.Search;
+using Umbraco.Cms.Core.Search.Querying.Filtering;
 
 namespace UmbracoBlog.Umbraco.Features.Elements.Components.BlogPostSeries;
 
@@ -32,7 +32,7 @@ public class BlogPostSeriesViewComponent : ViewComponent {
         }
 
         var results = await _searcher.SearchAsync(
-            indexAlias: UmbracoSearchConstants.IndexAliases.PublishedContent,
+            indexAlias: UmbracoConstants.Search.IndexAliases.PublishedContent,
             filters: [
                 new KeywordFilter(
                     FieldName: "UmbracoBlog_PartOfSeries",

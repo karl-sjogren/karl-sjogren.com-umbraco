@@ -1,7 +1,7 @@
 using Examine.Search;
-using Umbraco.Cms.Search.Core.Models.Searching;
+using Umbraco.Cms.Core.Search.Querying;
 
-using UmbracoSearchResult = Umbraco.Cms.Search.Core.Models.Searching.SearchResult;
+using UmbracoSearchResult = Umbraco.Cms.Core.Search.Querying.SearchResult;
 
 namespace UmbracoBlog.Umbraco.Features.Search;
 
