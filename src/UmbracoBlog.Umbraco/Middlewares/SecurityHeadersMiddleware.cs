@@ -13,11 +13,6 @@ public class SecurityHeadersMiddleware {
         context.Response.Headers.TryAdd("X-Content-Type-Options", "nosniff");
         context.Response.Headers.TryAdd("Referrer-Policy", "no-referrer-when-downgrade");
 
-        var hostingEnvironment = context.RequestServices.GetRequiredService<IWebHostEnvironment>();
-        if(!hostingEnvironment.IsDevelopment()) {
-            context.Response.Headers.TryAdd("Content-Security-Policy", "default-src https:;");
-        }
-
         await _next(context);
     }
 }
