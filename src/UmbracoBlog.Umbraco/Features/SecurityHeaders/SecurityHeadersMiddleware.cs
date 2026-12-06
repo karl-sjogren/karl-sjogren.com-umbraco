@@ -8,6 +8,11 @@ public class SecurityHeadersMiddleware {
     }
 
     public async Task InvokeAsync(HttpContext context) {
+        if(context.Request.Path.StartsWithSegments("/umbraco", StringComparison.OrdinalIgnoreCase)) {
+            await _next(context);
+            return;
+        }
+
         context.Response.Headers.TryAdd("X-Frame-Options", "SAMEORIGIN");
         context.Response.Headers.TryAdd("X-Content-Type-Options", "nosniff");
         context.Response.Headers.TryAdd("Referrer-Policy", "no-referrer-when-downgrade");
