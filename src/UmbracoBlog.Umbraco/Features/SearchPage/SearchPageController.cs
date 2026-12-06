@@ -20,7 +20,7 @@ public class SearchPageController : RenderController {
     private readonly ILogger<SearchPageController> _logger;
 
     private IReadOnlyDictionary<string, string> _searchableTypeAliases => new Dictionary<string, string> {
-        { Core.Documents.ContentPage.ModelTypeAlias, "Content Page" },
+        { Core.Documents.ContentPage.ModelTypeAlias, "Content" },
         { Core.Documents.BlogPost.ModelTypeAlias, "Blog Post" }
     }.AsReadOnly();
 
