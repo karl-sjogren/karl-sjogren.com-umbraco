@@ -24,7 +24,7 @@ builder.AddImageSharpWeb();
 builder.AddObjectPools();
 builder.AddRobotsTxt();
 
-builder.WebHost.UseKestrel(options => options.AddServerHeader = false);
+builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
 
 builder.Services.AddMvc().AddFeatureFolders();
 
