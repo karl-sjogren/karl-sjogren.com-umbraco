@@ -8,6 +8,7 @@ public class SecurityHeadersMiddleware {
     }
 
     public async Task InvokeAsync(HttpContext context) {
+        // Can't apply CSP to Umbraco backend, so lets just skip it all
         if(context.Request.Path.StartsWithSegments("/umbraco", StringComparison.OrdinalIgnoreCase)) {
             await _next(context);
             return;
