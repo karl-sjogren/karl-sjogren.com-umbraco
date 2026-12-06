@@ -38,7 +38,8 @@ describe('code-blocks', () => {
   test('should create a highlighter for the supported themes and languages', () => {
     expect(shikiMocks.state.options).toEqual({
       themes: ['github-dark-default'],
-      langs: ['javascript', 'csharp', 'shell', 'bash', 'plain', 'xml', 'css', 'sass', 'json', 'html', 'razor']
+      langs: ['javascript', 'csharp', 'shell', 'bash', 'plain', 'xml', 'css', 'sass', 'json', 'html', 'razor'],
+      engine: expect.any(Object)
     });
   });
 
