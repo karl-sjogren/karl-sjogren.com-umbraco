@@ -21,10 +21,10 @@
     <PackageVersion Include="Aspire.Hosting.Azure.Storage" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.JavaScript" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.SqlServer" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.SqlServer" Version="17.0.1" />
     <PackageVersion Include="Aspire.Microsoft.EntityFrameworkCore.SqlServer" Version="17.0.0" />
-    <PackageVersion Include="Aspire.StackExchange.Redis" Version="17.0.0" />
-    <PackageVersion Include="Aspire.StackExchange.Redis.DistributedCaching" Version="17.0.0" />
+    <PackageVersion Include="Aspire.StackExchange.Redis" Version="17.0.1" />
+    <PackageVersion Include="Aspire.StackExchange.Redis.DistributedCaching" Version="17.0.1" />
     <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
     <PackageVersion Include="BenchmarkDotNet.Diagnostics.Windows" Version="0.15.8" />
     <PackageVersion Include="CommunityToolkit.Aspire.Hosting.SqlServer.Extensions" Version="17.0.0" />
@@ -64,8 +64,8 @@
     <PackageVersion Include="Umbraco.Cms" Version="[19.0.0-rc3, 20.0.0)" />
     <PackageVersion Include="Umbraco.StorageProviders.AzureBlob" Version="[19.0.0-rc3, 20.0.0)" />
     <PackageVersion Include="Umbraco.StorageProviders.AzureBlob.ImageSharp" Version="[19.0.0-rc3, 20.0.0)" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
-    <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.4" />
     <PackageVersion Include="Yarp.ReverseProxy" Version="2.3.0" />
   </ItemGroup>
   <!-- Transitive pinnings -->
