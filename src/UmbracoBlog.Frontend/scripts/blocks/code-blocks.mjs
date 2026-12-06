@@ -4,9 +4,14 @@ import {
   transformerRenderLineNumber,
 } from '@shikijs/transformers';
 
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+
+const jsEngine = createJavaScriptRegexEngine()
+
 const highlighter = await createHighlighter({
   themes: ['github-dark-default'],
-  langs: ['javascript', 'csharp', 'shell', 'bash', 'plain', 'xml', 'css', 'sass', 'json', 'html', 'razor']
+  langs: ['javascript', 'csharp', 'shell', 'bash', 'plain', 'xml', 'css', 'sass', 'json', 'html', 'razor'],
+  engine: jsEngine
 });
 
 export default (rootElement = document.body) => {
