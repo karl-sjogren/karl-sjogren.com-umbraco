@@ -1,6 +1,5 @@
 using Shorthand.UmbracoHelpers;
 using Umbraco.Cms.Core.Models.PublishedContent;
-using Umbraco.Cms.Core.Services.Navigation;
 using UmbracoBlog.Core.Contracts;
 using UmbracoBlog.Core.Documents;
 using UmbracoBlog.Core.Documents.Composites;
@@ -11,19 +10,16 @@ namespace UmbracoBlog.Core.Services;
 
 public class LayoutViewModelFactory : ILayoutViewModelFactory {
     private readonly IFriendlyPublishedContentHelper _friendlyContentHelper;
-    private readonly IDocumentNavigationQueryService _documentNavigationQueryService;
     private readonly ICanonicalUrlGenerator _canonicalUrlGenerator;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<LayoutViewModelFactory> _logger;
 
     public LayoutViewModelFactory(
             IFriendlyPublishedContentHelper friendlyContentHelper,
-            IDocumentNavigationQueryService documentNavigationQueryService,
             ICanonicalUrlGenerator canonicalUrlGenerator,
             TimeProvider timeProvider,
             ILogger<LayoutViewModelFactory> logger) {
         _friendlyContentHelper = friendlyContentHelper;
-        _documentNavigationQueryService = documentNavigationQueryService;
         _canonicalUrlGenerator = canonicalUrlGenerator;
         _timeProvider = timeProvider;
         _logger = logger;

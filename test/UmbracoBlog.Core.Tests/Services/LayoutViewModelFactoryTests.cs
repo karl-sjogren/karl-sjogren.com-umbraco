@@ -1,7 +1,6 @@
 using Shorthand.UmbracoHelpers;
 using Umbraco.Cms.Core.Models.PublishedContent;
-using Umbraco.Cms.Core.Services.Navigation;
-using Umbraco.Cms.Core.Web;
+using UmbracoBlog.Core.Contracts;
 using UmbracoBlog.Core.Documents.Composites;
 using UmbracoBlog.Core.Elements;
 using UmbracoBlog.Core.Services;
@@ -9,30 +8,42 @@ using UmbracoBlog.Core.Services;
 namespace UmbracoBlog.Core.Tests.Services;
 
 public class LayoutViewModelFactoryTests {
-    private readonly IFriendlyPublishedContentHelper _friendlyHelper = A.Fake<IFriendlyPublishedContentHelper>();
-
     private readonly TimeProvider _timeProvider = new FakeTimeProvider(
         new DateTimeOffset(2026, 12, 2, 22, 0, 0, TimeSpan.Zero));
 
     [Fact]
     public void Create_SeoContent_CopiesMetadataAndSiteSettings() {
+        // Arrange
         var content = A.Fake<IPublishedContent>(options => options.Implements<ISeoComposite>());
-        var seoContent = (ISeoComposite)content;
         A.CallTo(() => content.Name).Returns("Test page");
+
+        var seoContent = (ISeoComposite)content;
         A.CallTo(() => seoContent.SeoTitle).Returns("SEO title");
         A.CallTo(() => seoContent.SeoDescription).Returns("SEO description");
         A.CallTo(() => seoContent.BlockSearchEngineIndexing).Returns(true);
-        A.CallTo(() => _friendlyHelper.Url(content, A<string?>._, UrlMode.Default))
+
+        var friendlyHelper = A.Fake<IFriendlyPublishedContentHelper>();
+        A.CallTo(() => friendlyHelper.Url(content, A<string?>._, UrlMode.Default))
             .Returns("/test");
-        A.CallTo(() => _friendlyHelper.Url(content, null, UrlMode.Absolute))
+
+        var canonicalUrlGenerator = A.Fake<ICanonicalUrlGenerator>();
+        A.CallTo(() => canonicalUrlGenerator.GetCanonicalUrl(content))
             .Returns("https://example.com/test");
+
         var siteSettings = CreateSiteSettings();
         var startPage = CreateStartPage(siteSettings);
-        A.CallTo(() => _friendlyHelper.AncestorsOrSelf(content))
+        A.CallTo(() => friendlyHelper.AncestorsOrSelf(content))
             .Returns([startPage, content]);
-        var factory = CreateFactory();
+
+        var factory = new LayoutViewModelFactory(
+            friendlyHelper,
+            canonicalUrlGenerator,
+            _timeProvider,
+            NullLogger<LayoutViewModelFactory>.Instance);
+
         var viewModel = new object();
 
+        // Act
         var result = factory.Create(viewModel, content);
 
         result.ViewModel.ShouldBeSameAs(viewModel);
@@ -48,12 +59,22 @@ public class LayoutViewModelFactoryTests {
 
     [Fact]
     public void Create_NonSeoContentAndNoStartPage_UsesDefaults() {
+        // Arrange
         var content = A.Fake<IPublishedContent>();
         A.CallTo(() => content.Name).Returns("Plain page");
-        var factory = CreateFactory();
 
+        var friendlyHelper = A.Fake<IFriendlyPublishedContentHelper>();
+
+        var factory = new LayoutViewModelFactory(
+            friendlyHelper,
+            A.Fake<ICanonicalUrlGenerator>(),
+            _timeProvider,
+            NullLogger<LayoutViewModelFactory>.Instance);
+
+        // Act
         var result = factory.Create(new object(), content);
 
+        // Assert
         result.MetaTitle.ShouldBe("Plain page");
         result.SeoTitle.ShouldBeNull();
         result.MetaDescription.ShouldBeNull();
@@ -63,22 +84,26 @@ public class LayoutViewModelFactoryTests {
 
     [Fact]
     public void Create_MultipleSiteSettings_ThrowsInvalidOperationException() {
+        // Arrange
         var content = A.Fake<IPublishedContent>();
         var startPage = CreateStartPage(CreateSiteSettings(), CreateSiteSettings());
-        A.CallTo(() => _friendlyHelper.AncestorsOrSelf(content))
+
+        var friendlyHelper = A.Fake<IFriendlyPublishedContentHelper>();
+        A.CallTo(() => friendlyHelper.AncestorsOrSelf(content))
             .Returns([startPage]);
 
-        var action = () => CreateFactory().Create(new object(), content);
+        var factory = new LayoutViewModelFactory(
+            friendlyHelper,
+            A.Fake<ICanonicalUrlGenerator>(),
+            _timeProvider,
+            NullLogger<LayoutViewModelFactory>.Instance);
 
+        // Act
+        var action = () => factory.Create(new object(), content);
+
+        // Assert
         action.ShouldThrow<InvalidOperationException>();
     }
-
-    private LayoutViewModelFactory CreateFactory() => new(
-        _friendlyHelper,
-        A.Fake<IDocumentNavigationQueryService>(),
-        A.Fake<IUmbracoContextFactory>(),
-        _timeProvider,
-        NullLogger<LayoutViewModelFactory>.Instance);
 
     private static Core.Documents.StartPage CreateStartPage(params SiteSettingsElement[] siteSettings) {
         var content = A.Fake<IPublishedContent>();

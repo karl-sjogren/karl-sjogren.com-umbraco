@@ -58,7 +58,7 @@ public class SearchPageControllerTests {
         results.ShouldHaveSingleItem().ShouldBe(new SearchPageHitViewModel(
             "About",
             "https://example.com/about",
-            "Content Page"));
+            "Content"));
         total.ShouldBe(2);
         A.CallTo(_searcher)
             .WithReturnType<Task<SearchResult>>()
