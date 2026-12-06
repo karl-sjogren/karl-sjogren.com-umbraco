@@ -4,7 +4,6 @@ using UmbracoBlog.Core.Contracts;
 using UmbracoBlog.Core.Helpers;
 using UmbracoBlog.Core.Services;
 using UmbracoBlog.Umbraco.Extensions;
-using UmbracoBlog.Umbraco.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,8 +42,12 @@ var app = builder.Build();
 
 await app.BootUmbracoAsync();
 
+if(!app.Environment.IsDevelopment()) {
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
 app.UseRobotsTxt();
-app.UseSecurityHeaders();
 
 app.UseUmbraco()
     .WithMiddleware(u => {

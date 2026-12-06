@@ -29,6 +29,7 @@ export default defineConfig({
     reportCompressedSize: true,
     manifest: true,
     sourcemap: true,
+    license: true,
     modulePreload: {
       polyfill: false
     },

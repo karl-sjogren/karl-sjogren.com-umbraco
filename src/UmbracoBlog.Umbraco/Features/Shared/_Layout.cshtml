@@ -1,3 +1,5 @@
+@using UmbracoBlog.Umbraco.Features.SecurityHeaders
+
 @inject Shorthand.Vite.Contracts.IViteService Vite
 @inherits UmbracoViewPage<LayoutViewModel>
 
@@ -11,6 +13,7 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <meta name="format-detection" content="telephone=no">
+        <meta property="csp-nonce" content="@Context.GetCspNonce()" />
 
         @if(Model.BlockSearchEngineIndexing) {
             <meta name="robots" content="noindex, nofollow" />
@@ -26,10 +29,21 @@
         }
 
         <environment exclude="Development">
-            <link rel="modulepreload" href="@await Vite.GetAssetUrlAsync("scripts/index.mjs")" as="script" />
-            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/font.woff2")" as="font" type="font/woff2" crossorigin>
-            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/font2.woff2")" as="font" type="font/woff2" crossorigin>
-            <link rel="stylesheet" href="@await Vite.GetAssetUrlAsync("style.css")" />
+            <link rel="modulepreload" href="@await Vite.GetAssetUrlAsync("scripts/index.mjs")" as="script" nonce="@Context.GetCspNonce()" />
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/SourceSans3VF-Upright.ttf.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/SourceSans3VF-Italic.ttf.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/GoogleSansCode-regular.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/Lato/Lato-Thin.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/Lato/Lato-ThinItalic.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/Lato/Lato-Light.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/Lato/Lato-LightItalic.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/Lato/Lato-Regular.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/Lato/Lato-Italic.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/Lato/Lato-Bold.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/Lato/Lato-BoldItalic.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/Lato/Lato-Black.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="preload" href="@await Vite.GetAssetUrlAsync("assets/fonts/Lato/Lato-BlackItalic.woff2")" as="font" type="font/woff2" crossorigin>
+            <link rel="stylesheet" href="@await Vite.GetAssetUrlAsync("style.css")" nonce="@Context.GetCspNonce()" />
         </environment>
 
         <link rel="apple-touch-icon" sizes="180x180" href="/static/favicons/apple-touch-icon.png">
@@ -118,6 +132,6 @@
             </aside>
         </main>
 
-        <script src="@await Vite.GetAssetUrlAsync("scripts/index.mjs")" type="module"></script>
+        <script src="@await Vite.GetAssetUrlAsync("scripts/index.mjs")" type="module" nonce="@Context.GetCspNonce()"></script>
     </body>
 </html>
