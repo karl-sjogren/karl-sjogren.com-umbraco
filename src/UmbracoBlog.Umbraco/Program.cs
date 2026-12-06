@@ -4,6 +4,7 @@ using UmbracoBlog.Core.Contracts;
 using UmbracoBlog.Core.Helpers;
 using UmbracoBlog.Core.Services;
 using UmbracoBlog.Umbraco.Extensions;
+using UmbracoBlog.Umbraco.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,8 @@ builder.AddImageSharpWeb();
 builder.AddObjectPools();
 builder.AddRobotsTxt();
 
+builder.WebHost.UseKestrel(options => options.AddServerHeader = false);
+
 builder.Services.AddMvc().AddFeatureFolders();
 
 builder.Services.AddVite(options => {
@@ -40,6 +43,7 @@ var app = builder.Build();
 await app.BootUmbracoAsync();
 
 app.UseRobotsTxt();
+app.UseSecurityHeaders();
 
 app.UseUmbraco()
     .WithMiddleware(u => {
