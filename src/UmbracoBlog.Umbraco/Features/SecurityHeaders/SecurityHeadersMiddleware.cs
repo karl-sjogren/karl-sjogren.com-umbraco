@@ -18,7 +18,7 @@ public class SecurityHeadersMiddleware {
         string[] cspDirectives = [
             "default-src 'self'",
             $"script-src 'report-sample' 'self' 'nonce-{nonce}' https://static.cloudflareinsights.com",
-            $"style-src 'report-sample' 'self' 'nonce-{nonce}'",
+            $"style-src 'report-sample' 'self' 'nonce-{nonce}' 'unsafe-inline'",
             "object-src 'none'",
             "base-uri 'self'",
             "connect-src 'self' https://cloudflareinsights.com",
