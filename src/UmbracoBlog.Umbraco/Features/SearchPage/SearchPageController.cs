@@ -43,7 +43,7 @@ public class SearchPageController : RenderController {
     [NonAction]
     public override IActionResult Index() => throw new NotImplementedException("Use the Index action with searchQuery and pageIndex parameters.");
 
-    public async Task<IActionResult> IndexAsync([FromQuery] string searchQuery) {
+    public async Task<IActionResult> IndexAsync([FromQuery(Name = "query")] string searchQuery) {
         var searchPage = CurrentPage as Core.Documents.SearchPage;
         if(searchPage == null) {
             return NotFound();
