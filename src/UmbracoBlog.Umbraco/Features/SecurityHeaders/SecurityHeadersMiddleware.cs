@@ -18,7 +18,7 @@ public class SecurityHeadersMiddleware {
         string[] cspDirectives = [
             "default-src 'self'",
             $"script-src 'report-sample' 'self' 'nonce-{nonce}' https://static.cloudflareinsights.com",
-            $"style-src 'report-sample' 'self' 'nonce-{nonce}' 'unsafe-inline'",
+            "style-src 'report-sample' 'self' 'unsafe-inline'",
             "object-src 'none'",
             "base-uri 'self'",
             "connect-src 'self' https://cloudflareinsights.com",
@@ -35,7 +35,7 @@ public class SecurityHeadersMiddleware {
         if(hostingEnvironment.IsDevelopment()) {
             context.Response.Headers.TryAdd("Content-Security-Policy-Report-Only", string.Join("; ", cspDirectives));
         } else {
-            context.Response.Headers.TryAdd("Content-Security-Policy-Report-Only", string.Join("; ", cspDirectives));
+            context.Response.Headers.TryAdd("Content-Security-Policy", string.Join("; ", cspDirectives));
         }
 
         await _next(context);
