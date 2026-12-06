@@ -6,7 +6,7 @@ import {
 
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 
-const jsEngine = createJavaScriptRegexEngine()
+const jsEngine = createJavaScriptRegexEngine();
 
 const highlighter = await createHighlighter({
   themes: ['github-dark-default'],
