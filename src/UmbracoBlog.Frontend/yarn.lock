@@ -2352,7 +2352,7 @@ __metadata:
     cssnano: "npm:^10.0.1"
     eslint: "npm:^10.16.0"
     eslint-plugin-compat: "npm:^7.0.2"
-    eslint-plugin-jsdoc: "npm:^65.6.3"
+    eslint-plugin-jsdoc: "npm:^65.7.1"
     eslint-plugin-testing-library: "npm:^7.16.3"
     jsdom: "npm:^31.0.1"
     jsdom-testing-mocks: "npm:^1.16.0"
@@ -3462,9 +3462,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-jsdoc@npm:^65.6.3":
-  version: 65.6.3
-  resolution: "eslint-plugin-jsdoc@npm:65.6.3"
+"eslint-plugin-jsdoc@npm:^65.7.1":
+  version: 65.7.1
+  resolution: "eslint-plugin-jsdoc@npm:65.7.1"
   dependencies:
     "@es-joy/escodegen": "npm:^5.0.1"
     "@es-joy/jsdoccomment": "npm:~1.2.4"
@@ -3488,7 +3488,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10/33dc973be60b13974355c7b355242f7cac561e4e251e2a250b2c54d9be81cb72f2a716ef883a857f94bcff70ee991e20dfa39a5ac62a301d0fdddf5e63e55712
+  checksum: 10/5df67ff75d34d89f5d3d34c5e69640a0b6d84f92a2ded28b5979ba7f456c449ecb3d1518f797863b719220fe6d6e050114c1ff892fcf4993dd582e0f54110e79
   languageName: node
   linkType: hard
 
