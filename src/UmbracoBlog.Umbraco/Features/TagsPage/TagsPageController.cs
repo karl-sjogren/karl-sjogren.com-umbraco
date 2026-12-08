@@ -82,7 +82,7 @@ public class TagsPageController : RenderController {
                     FieldName: Core.Documents.BlogPost.PropertyAliases.Tags
                 )
             ]
-        );
+            , cancellationToken: cancellationToken);
 
         var tagsFacet = results.Facets.FirstOrDefault(x => x.FieldName == Core.Documents.BlogPost.PropertyAliases.Tags);
 

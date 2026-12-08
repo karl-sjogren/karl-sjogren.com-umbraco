@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Shorthand.UmbracoCodeFirst.Attributes;
 
 namespace UmbracoBlog.Core.DataTypes;
@@ -12,7 +11,7 @@ public partial class UmbracoBlogCodingLanguageDataType;
 
 internal sealed class UmbracoBlogCodingLanguageConfiguration : UmbracoEditors.Dropdown.Configuration {
     public UmbracoBlogCodingLanguageConfiguration() {
-        Items = JsonSerializer.SerializeToElement(new[] {
+        Items = [
             "bash",
             "csharp",
             "html",
@@ -24,6 +23,6 @@ internal sealed class UmbracoBlogCodingLanguageConfiguration : UmbracoEditors.Dr
             "sass",
             "typescript",
             "xml"
-        });
+        ];
     }
 }

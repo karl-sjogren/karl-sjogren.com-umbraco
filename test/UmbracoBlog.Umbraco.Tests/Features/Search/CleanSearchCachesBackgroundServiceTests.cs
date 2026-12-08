@@ -14,7 +14,7 @@ public class CleanSearchCachesBackgroundServiceTests {
 
         await service.ExecuteForTestAsync(TestCancellationToken);
 
-        A.CallTo(() => indexDocumentService.DeleteAllAsync())
+        A.CallTo(() => indexDocumentService.DeleteAllAsync(TestCancellationToken))
             .MustNotHaveHappened();
     }
 

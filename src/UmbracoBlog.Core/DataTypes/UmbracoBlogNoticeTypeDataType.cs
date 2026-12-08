@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Shorthand.UmbracoCodeFirst.Attributes;
 
 namespace UmbracoBlog.Core.DataTypes;
@@ -12,11 +11,11 @@ public partial class UmbracoBlogNoticeTypeDataType;
 
 internal sealed class UmbracoBlogNoticeTypeConfiguration : UmbracoEditors.Dropdown.Configuration {
     public UmbracoBlogNoticeTypeConfiguration() {
-        Items = JsonSerializer.SerializeToElement(new[] {
+        Items = [
             "info",
             "warning",
             "error",
             "success"
-        });
+        ];
     }
 }
