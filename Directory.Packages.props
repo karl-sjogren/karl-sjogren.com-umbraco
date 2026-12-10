@@ -59,6 +59,7 @@
     <PackageVersion Include="TestableIO.System.IO.Abstractions.Wrappers" Version="23.1.1" />
     <PackageVersion Include="Umbraco.Cms.Api.Common" Version="[19.0.0, 20.0.0)" />
     <PackageVersion Include="Umbraco.Cms.Api.Management" Version="[19.0.0, 20.0.0)" />
+    <PackageVersion Include="Umbraco.Cms.Search.Provider.Examine" Version="[19.0.0, 20.0.0)" />
     <PackageVersion Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="[19.0.0, 20.0.0)" />
     <PackageVersion Include="Umbraco.Cms.Web.Common" Version="[19.0.0, 20.0.0)" />
     <PackageVersion Include="Umbraco.Cms.Web.Website" Version="[19.0.0, 20.0.0)" />
