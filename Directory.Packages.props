@@ -49,7 +49,7 @@
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
     <PackageVersion Include="RobotsTxtCore" Version="3.0.0" />
-    <PackageVersion Include="Shorthand.UmbracoCodeFirst" Version="19.0.0-alpha-183" />
+    <PackageVersion Include="Shorthand.UmbracoCodeFirst" Version="19.0.0-alpha-185" />
     <PackageVersion Include="Shorthand.UmbracoHelpers" Version="19.0.0" />
     <PackageVersion Include="Shorthand.Vite" Version="0.2.0" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
@@ -71,6 +71,7 @@
   </ItemGroup>
   <!-- Transitive pinnings -->
   <ItemGroup>
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
     <PackageVersion Include="System.Text.Json" Version="11.0.1" />
   </ItemGroup>
