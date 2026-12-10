@@ -19,7 +19,7 @@
   "devDependencies": {
     "@codecov/vite-plugin": "^2.0.1",
     "@eslint/js": "^10.0.1",
-    "@shikijs/transformers": "^4.6.0",
+    "@shikijs/transformers": "^4.6.1",
     "@stylistic/eslint-plugin": "^6.1.0",
     "@stylistic/stylelint-plugin": "^6.0.1",
     "@testing-library/dom": "^10.4.2",
