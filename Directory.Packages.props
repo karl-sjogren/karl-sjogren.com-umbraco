@@ -49,11 +49,11 @@
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
     <PackageVersion Include="RobotsTxtCore" Version="3.0.0" />
-    <PackageVersion Include="Shorthand.UmbracoCodeFirst" Version="19.0.0-alpha-185" />
+    <PackageVersion Include="Shorthand.UmbracoCodeFirst" Version="19.0.0-alpha-187" />
     <PackageVersion Include="Shorthand.UmbracoHelpers" Version="19.0.0" />
     <PackageVersion Include="Shorthand.Vite" Version="0.2.0" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
-    <PackageVersion Include="Skybrud.Umbraco.Redirects" Version="19.0.0-alpha001" />
+    <PackageVersion Include="Skybrud.Umbraco.Redirects" Version="19.0.0" />
     <PackageVersion Include="System.ServiceModel.Syndication" Version="11.0.1" />
     <PackageVersion Include="TestableIO.System.IO.Abstractions.TestingHelpers" Version="23.1.1" />
     <PackageVersion Include="TestableIO.System.IO.Abstractions.Wrappers" Version="23.1.1" />
