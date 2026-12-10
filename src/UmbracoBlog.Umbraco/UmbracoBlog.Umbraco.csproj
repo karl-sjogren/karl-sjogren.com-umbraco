@@ -24,6 +24,7 @@
     <PackageReference Include="RobotsTxtCore" />
     <PackageReference Include="Shorthand.UmbracoCodeFirst" />
     <PackageReference Include="Shorthand.Vite" />
+    <PackageReference Include="Skybrud.Umbraco.Redirects" />
     <PackageReference Include="System.ServiceModel.Syndication" />
     <PackageReference Include="Umbraco.Cms" />
     <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" />
