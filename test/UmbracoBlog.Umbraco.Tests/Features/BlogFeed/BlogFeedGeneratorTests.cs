@@ -9,9 +9,11 @@ namespace UmbracoBlog.Umbraco.Tests.Features.BlogFeed;
 public class BlogFeedGeneratorTests {
     [Fact]
     public async Task GenerateSitemapXmlAsync_NoEntries_GeneratesFeedMetadataAsync() {
+        // Arrange
         var generator = CreateGenerator();
         using var stream = new MemoryStream();
 
+        // Act
         await generator.GenerateSitemapXmlAsync(
             [],
             "Karl's blog",
@@ -20,6 +22,7 @@ public class BlogFeedGeneratorTests {
             stream,
             TestCancellationToken);
 
+        // Assert
         var channel = ReadChannel(stream);
         channel.Element("title")!.Value.ShouldBe("Karl's blog");
         channel.Element("description")!.Value.ShouldBe("Latest posts");
@@ -29,8 +32,10 @@ public class BlogFeedGeneratorTests {
 
     [Fact]
     public async Task GenerateSitemapXmlAsync_Entry_GeneratesExpectedRssItemAsync() {
+        // Arrange
         var generator = CreateGenerator();
         using var stream = new MemoryStream();
+
         var entry = new BlogFeedEntry(
             "C# & Umbraco",
             "https://example.com/posts/csharp",
@@ -38,6 +43,7 @@ public class BlogFeedGeneratorTests {
             new DateTime(2026, 12, 2, 22, 45, 0, DateTimeKind.Utc),
             ["Umbraco", "C#"]);
 
+        // Act
         await generator.GenerateSitemapXmlAsync(
             [entry],
             "Karl's blog",
@@ -46,9 +52,9 @@ public class BlogFeedGeneratorTests {
             stream,
             TestCancellationToken);
 
+        // Assert
         var channel = ReadChannel(stream);
-        var item = channel.Element("item")
-            ?? throw new InvalidOperationException(channel.ToString());
+        var item = channel.Element("item") ?? throw new ShouldAssertException(channel.ToString());
         item.Element("title")!.Value.ShouldBe("C# & Umbraco");
         item.Element("link")!.Value.ShouldBe("https://example.com/posts/csharp");
         item.Element("guid")!.Value.ShouldBe("https://example.com/posts/csharp");

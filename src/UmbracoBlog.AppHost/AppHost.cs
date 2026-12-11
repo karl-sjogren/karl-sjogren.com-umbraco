@@ -9,7 +9,6 @@ builder
     .AddAzureStorage(umbraco, "umbraco-blog-storage", "umbraco-blog-media")
     .AddRedisCache(umbraco, "umbraco-blog-redis")
     .AddFrontendProject()
-    .AddBackofficeExtension(umbraco)
-    .AddSearchToolsExtension(umbraco);
+    .AddBackofficeExtension(umbraco);
 
 builder.Build().Run();

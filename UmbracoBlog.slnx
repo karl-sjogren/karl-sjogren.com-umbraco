@@ -3,7 +3,6 @@
     <Project Path="benchmarks/UmbracoBlog.Benchmarks/UmbracoBlog.Benchmarks.csproj" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src/Shorthand.UmbracoSearchTools/Shorthand.UmbracoSearchTools.csproj" />
     <Project Path="src/UmbracoBlog.AppHost/UmbracoBlog.AppHost.csproj" />
     <Project Path="src/UmbracoBlog.BackofficeExtension/UmbracoBlog.BackofficeExtension.csproj" />
     <Project Path="src/UmbracoBlog.Core/UmbracoBlog.Core.csproj" />
@@ -12,7 +11,6 @@
     <Project Path="src/UmbracoBlog.Umbraco/UmbracoBlog.Umbraco.csproj" />
   </Folder>
   <Folder Name="/test/">
-    <Project Path="test/Shorthand.UmbracoSearchTools.Tests/Shorthand.UmbracoSearchTools.Tests.csproj" />
     <Project Path="test/UmbracoBlog.Core.Tests/UmbracoBlog.Core.Tests.csproj" />
     <Project Path="test/UmbracoBlog.TestHelpers/UmbracoBlog.TestHelpers.csproj" />
     <Project Path="test/UmbracoBlog.Umbraco.Tests/UmbracoBlog.Umbraco.Tests.csproj" />

@@ -42,7 +42,17 @@ public class BlogPostController : RenderController {
     }
 
     internal ICollection<BlogPostSimilarPostViewModel> GetSimilarPostViewModels(Core.Documents.BlogPost blogPost) {
-        var similarPosts = _blogPostSimilarPostsService.GetSimilarPosts(blogPost, 6);
+        const int targetMaxResults = 6;
+
+        var similarPosts = _blogPostSimilarPostsService.GetSimilarPosts(blogPost, targetMaxResults, 2);
+        if(similarPosts.Count < targetMaxResults) {
+            var additionalPosts = _blogPostSimilarPostsService.GetSimilarPosts(blogPost, targetMaxResults, 1);
+            similarPosts = similarPosts
+                .Concat(additionalPosts)
+                .Distinct()
+                .Take(targetMaxResults)
+                .ToList();
+        }
 
         return similarPosts
             .Select(p => new BlogPostSimilarPostViewModel(

@@ -12,25 +12,31 @@ public class BlogFeedMiddlewareTests {
     [InlineData("/feed.xml.backup", false)]
     [InlineData("/other.xml", false)]
     public void IsBlogFeedRequest_Path_ReturnsExpectedResult(string path, bool expected) {
+        // Arrange
         var context = new DefaultHttpContext();
         context.Request.Path = path;
 
+        // Act & Assert
         BlogFeedMiddleware.IsBlogFeedRequest(context.Request).ShouldBe(expected);
     }
 
     [Fact]
     public async Task InvokeAsync_OtherRequest_PassesThroughAsync() {
+        // Arrange
         var generator = A.Fake<IBlogFeedGenerator>();
         var middleware = new BlogFeedMiddleware(generator);
         var context = new DefaultHttpContext();
         context.Request.Path = "/asset.xml";
+
         var calledNext = false;
 
+        // Act
         await middleware.InvokeAsync(context, _ => {
             calledNext = true;
             return Task.CompletedTask;
         });
 
+        // Assert
         calledNext.ShouldBeTrue();
         A.CallTo(() => generator.GenerateFeedAsync(A<Stream>._, A<CancellationToken>._))
             .MustNotHaveHappened();
@@ -38,17 +44,21 @@ public class BlogFeedMiddlewareTests {
 
     [Fact]
     public async Task InvokeAsync_FeedRequest_GeneratesFeedAsync() {
+        // Arrange
         var generator = A.Fake<IBlogFeedGenerator>();
         var middleware = new BlogFeedMiddleware(generator);
         var context = new DefaultHttpContext();
         context.Request.Path = "/feed.xml";
+
         var calledNext = false;
 
+        // Act
         await middleware.InvokeAsync(context, _ => {
             calledNext = true;
             return Task.CompletedTask;
         });
 
+        // Assert
         calledNext.ShouldBeFalse();
         context.Response.ContentType.ShouldBe("application/xml; charset=utf-8");
         A.CallTo(() => generator.GenerateFeedAsync(context.Response.Body, context.RequestAborted))

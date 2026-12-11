@@ -12,21 +12,26 @@ public class BlogPostSimilarPostsServiceTests {
 
     [Fact]
     public void GetSimilarPosts_NoTags_ReturnsEmptyWithoutSearching() {
+        // Arrange
         var post = CreateBlogPost(Guid.NewGuid(), []);
 
-        var posts = CreateService().GetSimilarPosts(post, 6);
+        // Act
+        var posts = CreateService().GetSimilarPosts(post, 6, 1);
 
+        // Assert
         posts.ShouldBeEmpty();
         A.CallTo(_searcher).MustNotHaveHappened();
     }
 
     [Fact]
     public void GetSimilarPosts_SearchResults_MapsOnlyPublishedBlogPosts() {
+        // Arrange
         var currentPost = CreateBlogPost(Guid.NewGuid(), ["Umbraco", "CSharp"]);
         var firstKey = Guid.NewGuid();
         var secondKey = Guid.NewGuid();
         var firstPost = CreateBlogPost(firstKey, []);
         var secondContent = A.Fake<IPublishedContent>();
+
         A.CallTo(() => _publishedContentQuery.Content(firstKey)).Returns(firstPost);
         A.CallTo(() => _publishedContentQuery.Content(secondKey)).Returns(secondContent);
         A.CallTo(_searcher)
@@ -40,9 +45,12 @@ public class BlogPostSimilarPostsServiceTests {
                 [],
                 []));
 
-        var posts = CreateService().GetSimilarPosts(currentPost, 6);
+        // Act
+        var posts = CreateService().GetSimilarPosts(currentPost, 6, 1);
 
+        // Assert
         posts.ShouldHaveSingleItem().ShouldBeSameAs(firstPost);
+
         A.CallTo(_searcher)
             .WithReturnType<SearchResult>()
             .MustHaveHappenedOnceExactly();

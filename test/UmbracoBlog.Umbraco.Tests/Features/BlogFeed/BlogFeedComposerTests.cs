@@ -9,12 +9,15 @@ namespace UmbracoBlog.Umbraco.Tests.Features.BlogFeed;
 public class BlogFeedComposerTests {
     [Fact]
     public void Compose_RegistersFeedServices_WithExpectedLifetimes() {
+        // Arrange
         var services = new ServiceCollection();
         var builder = A.Fake<IUmbracoBuilder>();
         A.CallTo(() => builder.Services).Returns(services);
 
+        // Act
         new BlogFeedComposer().Compose(builder);
 
+        // Assert
         services
             .Single(descriptor => descriptor.ServiceType == typeof(IBlogFeedGenerator))
             .Lifetime
@@ -30,12 +33,14 @@ public class BlogFeedComposerTests {
     [InlineData("/other.xml", true)]
     [InlineData("/asset.xml", false)]
     public void Compose_OptsFeedIntoServerSideRequests_WithoutOverridingExistingRules(string path, bool expected) {
+        // Arrange
         var services = new ServiceCollection();
         services.Configure<UmbracoRequestOptions>(options =>
             options.HandleAsServerSideRequest = request => request.Path == "/other.xml");
         var builder = A.Fake<IUmbracoBuilder>();
         A.CallTo(() => builder.Services).Returns(services);
 
+        // Act
         new BlogFeedComposer().Compose(builder);
 
         using var provider = services.BuildServiceProvider();
@@ -43,6 +48,7 @@ public class BlogFeedComposerTests {
         var context = new DefaultHttpContext();
         context.Request.Path = path;
 
+        // Assert
         options.HandleAsServerSideRequest(context.Request).ShouldBe(expected);
     }
 }

@@ -19,7 +19,7 @@ public class BlogPostSimilarPostsService : IBlogPostSimilarPostsService {
         _logger = logger;
     }
 
-    public ICollection<Core.Documents.BlogPost> GetSimilarPosts(Core.Documents.BlogPost blogPost, int maxResults) {
+    public ICollection<Core.Documents.BlogPost> GetSimilarPosts(Core.Documents.BlogPost blogPost, int maxResults, int minimumNumberShouldMatch) {
         var tags = blogPost.Tags?.ToArray() ?? [];
 
         if(tags.Length == 0) {
@@ -31,7 +31,7 @@ public class BlogPostSimilarPostsService : IBlogPostSimilarPostsService {
             accessContext: null,
             field: Core.Documents.BlogPost.PropertyAliases.Tags,
             values: tags,
-            minimumNumberShouldMatch: 1,
+            minimumNumberShouldMatch: minimumNumberShouldMatch,
             skip: 0,
             take: maxResults,
             configureQuery: query => {
