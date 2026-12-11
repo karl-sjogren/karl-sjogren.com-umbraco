@@ -73,36 +73,6 @@ jobs:
           ./src/UmbracoBlog.Frontend/test-results/junit.xml
           ./src/UmbracoBlog.Frontend/coverage/cobertura-coverage.xml
 
-  search-tools-test:
-    name: Search Tools frontend tests
-    runs-on: ubuntu-latest
-
-    steps:
-    - name: Checkout sources
-      uses: actions/checkout@v7
-
-    - name: Setup Node.js environment
-      uses: actions/setup-node@v7
-      with:
-        node-version: lts/*
-        check-latest: true
-
-    - name: Run Yarn
-      run: yarn --immutable --immutable-cache
-      working-directory: ./src/Shorthand.UmbracoSearchTools/Client
-
-    - name: Run Search Tools frontend tests
-      run: yarn test:ci
-      working-directory: ./src/Shorthand.UmbracoSearchTools/Client
-
-    - name: Upload test results
-      uses: actions/upload-artifact@v7
-      with:
-        name: search-tools-test-results
-        path: |
-          ./src/Shorthand.UmbracoSearchTools/Client/test-results/junit.xml
-          ./src/Shorthand.UmbracoSearchTools/Client/coverage/cobertura-coverage.xml
-
   frontend-build:
     name: Frontend build
     runs-on: ubuntu-latest
@@ -167,21 +137,6 @@ jobs:
         path: ./src/UmbracoBlog.BackofficeExtension/wwwroot/
         include-hidden-files: true
 
-    - name: Run Yarn for Search Tools
-      run: yarn --immutable --immutable-cache
-      working-directory: ./src/Shorthand.UmbracoSearchTools/Client
-
-    - name: Build Search Tools
-      run: yarn build
-      working-directory: ./src/Shorthand.UmbracoSearchTools/Client
-
-    - name: Upload Search Tools artifacts
-      uses: actions/upload-artifact@v7
-      with:
-        name: search-tools-artifacts
-        path: ./src/Shorthand.UmbracoSearchTools/wwwroot/
-        include-hidden-files: true
-
   net-test:
     name: .NET tests
     runs-on: ubuntu-latest
@@ -216,7 +171,7 @@ jobs:
     name: Publish test and coverage results
     runs-on: ubuntu-latest
 
-    needs: [ net-test, frontend-test, search-tools-test ]
+    needs: [ net-test, frontend-test ]
 
     steps:
     # While we don't use sources directly in this job the test reporter wants to check
@@ -235,14 +190,6 @@ jobs:
       with:
         name: frontend-test-results
         path: ./
-
-    - name: Download Search Tools frontend test results
-      uses: actions/download-artifact@v8
-      with:
-        name: search-tools-test-results
-        # Own folder, the blog frontend's results use the same file names
-        path: ./search-tools-test-results/
-
     - name: Install .NET
       uses: actions/setup-dotnet@v6
       with:
@@ -291,12 +238,6 @@ jobs:
       with:
         name: backoffice-artifacts
         path: ./src/UmbracoBlog.BackofficeExtension/wwwroot/
-
-    - name: Download Search Tools build artifacts
-      uses: actions/download-artifact@v8
-      with:
-        name: search-tools-artifacts
-        path: ./src/Shorthand.UmbracoSearchTools/wwwroot/
 
     - name: Restore NuGet packages
       run: dotnet restore --verbosity minimal
