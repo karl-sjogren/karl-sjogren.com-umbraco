@@ -1,5 +1,6 @@
 using Shorthand.UmbracoCodeFirst;
 using Shorthand.UmbracoCodeFirst.Attributes;
+using Umbraco.Cms.Core.Models.PublishedContent;
 using UmbracoBlog.Core.DataTypes;
 
 namespace UmbracoBlog.Core.Elements;
@@ -32,4 +33,8 @@ public partial class SiteSettingsElement {
     [UCFProperty("Email",
         UmbracoBlogEmailDataType.Alias)]
     public partial string Email { get; }
+
+    [UCFProperty("Not found page",
+        UmbracoBlogDocumentPickerDataType.Alias)]
+    public partial IPublishedContent NotFoundPage { get; }
 }
