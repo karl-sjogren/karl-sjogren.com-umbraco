@@ -1,21 +1,47 @@
-import { createHighlighter } from 'shiki';
-import {
-  transformerNotationFocus,
-  transformerRenderLineNumber,
-} from '@shikijs/transformers';
+/** @type {import('shiki').Highlighter} */
+let highlighterInstance;
+/** @type {import('@shikijs/transformers').Transformers} */
+let transformers;
 
-import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+const getLazyHighlighter = async() => {
+  if(!!highlighterInstance) {
+    return highlighterInstance;
+  }
 
-const jsEngine = createJavaScriptRegexEngine();
+  const createHighlighter = await import('shiki').then(module => module.createHighlighter);
+  const createJavaScriptRegexEngine = await import('shiki/engine/javascript').then(module => module.createJavaScriptRegexEngine);
 
-const highlighter = await createHighlighter({
-  themes: ['github-dark-default'],
-  langs: ['javascript', 'csharp', 'shell', 'bash', 'plain', 'xml', 'css', 'sass', 'json', 'html', 'razor'],
-  engine: jsEngine
-});
+  highlighterInstance = await createHighlighter({
+    themes: ['github-dark-default'],
+    langs: ['javascript', 'csharp', 'shell', 'bash', 'plain', 'xml', 'css', 'sass', 'json', 'html', 'razor'],
+    engine: createJavaScriptRegexEngine()
+  });
 
-export default (rootElement = document.body) => {
+  return highlighterInstance;
+};
+
+const getLazyTransformers = async() => {
+  if(!!transformers) {
+    return transformers;
+  }
+
+  transformers = await import('@shikijs/transformers').then(module => ({
+    transformerNotationFocus: module.transformerNotationFocus,
+    transformerRenderLineNumber: module.transformerRenderLineNumber
+  }));
+
+  return transformers;
+};
+
+export default async(rootElement = document.body) => {
   const codeBlocks = rootElement.querySelectorAll('.code-block-container');
+
+  if(codeBlocks.length === 0) {
+    return;
+  }
+
+  const highlighter = await getLazyHighlighter();
+  const { transformerNotationFocus, transformerRenderLineNumber } = await getLazyTransformers();
 
   codeBlocks.forEach(container => {
     const block = container.querySelector('code');

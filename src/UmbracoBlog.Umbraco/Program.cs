@@ -38,6 +38,17 @@ builder.Services.AddScoped<IImageUrlService, ImageUrlService>();
 builder.Services.AddScoped<ILayoutViewModelFactory, LayoutViewModelFactory>();
 builder.Services.AddScoped<ICanonicalUrlGenerator, CanonicalUrlGenerator>();
 
+builder.Services.Configure<StaticFileOptions>(options => {
+    var cachePeriod = TimeSpan.FromDays(90);
+    var cachablePaths = new[] { "/static/", "/assets/" };
+
+    options.OnPrepareResponse = ctx => {
+        if(cachablePaths.Any(path => ctx.Context.Request.Path.Value?.Contains(path, StringComparison.OrdinalIgnoreCase) == true)) {
+            ctx.Context.Response.Headers.CacheControl = $"public,max-age={cachePeriod.TotalSeconds}";
+        }
+    };
+});
+
 var app = builder.Build();
 
 await app.BootUmbracoAsync();
