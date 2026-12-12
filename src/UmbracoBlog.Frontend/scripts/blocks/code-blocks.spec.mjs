@@ -2,18 +2,11 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { fireEvent } from '@testing-library/dom';
 
 const shikiMocks = vi.hoisted(() => {
-  const state = {
-    options: null
-  };
   const codeToHtml = vi.fn();
 
   return {
-    state,
     codeToHtml,
-    createHighlighter: vi.fn(options => {
-      state.options = options;
-      return Promise.resolve({ codeToHtml });
-    })
+    createHighlighter: vi.fn(() => Promise.resolve({ codeToHtml }))
   };
 });
 
@@ -26,31 +19,64 @@ vi.mock('@shikijs/transformers', () => ({
   transformerRenderLineNumber: vi.fn(() => 'line-number-transformer')
 }));
 
-import codeBlocks from './code-blocks.mjs';
+/** @type {(rootElement?: HTMLElement) => Promise<void>} */
+let codeBlocks;
 
 describe('code-blocks', () => {
-  beforeEach(() => {
+  beforeEach(async() => {
+    // The highlighter is cached at module level, so each test needs a fresh module
+    vi.resetModules();
+    codeBlocks = (await import('./code-blocks.mjs')).default;
+
     document.body.innerHTML = '';
+    shikiMocks.createHighlighter.mockClear();
     shikiMocks.codeToHtml.mockReset();
     shikiMocks.codeToHtml.mockReturnValue('<pre class="highlighted"><code>highlighted</code></pre>');
   });
 
-  test('should create a highlighter for the supported themes and languages', () => {
-    expect(shikiMocks.state.options).toEqual({
-      themes: ['github-dark-default'],
-      langs: ['javascript', 'csharp', 'shell', 'bash', 'plain', 'xml', 'css', 'sass', 'json', 'html', 'razor'],
-      engine: expect.any(Object)
-    });
+  test('should not create a highlighter when there are no code blocks', async() => {
+    await codeBlocks();
+
+    expect(shikiMocks.createHighlighter).not.toHaveBeenCalled();
   });
 
-  test('should replace code blocks with highlighted HTML', () => {
+  test('should create a highlighter for the supported themes and languages', async() => {
     document.body.innerHTML = `
       <div class="code-block-container">
         <pre><code data-lang="javascript">const answer = 42;</code></pre>
       </div>
     `;
 
-    codeBlocks();
+    await codeBlocks();
+
+    expect(shikiMocks.createHighlighter).toHaveBeenCalledWith({
+      themes: ['github-dark-default'],
+      langs: ['javascript', 'csharp', 'shell', 'bash', 'plain', 'xml', 'css', 'sass', 'json', 'html', 'razor'],
+      engine: expect.any(Object)
+    });
+  });
+
+  test('should only create the highlighter once', async() => {
+    document.body.innerHTML = `
+      <div class="code-block-container">
+        <pre><code data-lang="javascript">const answer = 42;</code></pre>
+      </div>
+    `;
+
+    await codeBlocks();
+    await codeBlocks();
+
+    expect(shikiMocks.createHighlighter).toHaveBeenCalledOnce();
+  });
+
+  test('should replace code blocks with highlighted HTML', async() => {
+    document.body.innerHTML = `
+      <div class="code-block-container">
+        <pre><code data-lang="javascript">const answer = 42;</code></pre>
+      </div>
+    `;
+
+    await codeBlocks();
 
     expect(shikiMocks.codeToHtml).toHaveBeenCalledWith('const answer = 42;', {
       lang: 'javascript',
@@ -61,21 +87,21 @@ describe('code-blocks', () => {
     expect(document.querySelector('.code-block-container pre:not(.highlighted)')).toBeNull();
   });
 
-  test('should use plain highlighting when no language is provided', () => {
+  test('should use plain highlighting when no language is provided', async() => {
     document.body.innerHTML = `
       <div class="code-block-container">
         <pre><code>some text</code></pre>
       </div>
     `;
 
-    codeBlocks();
+    await codeBlocks();
 
     expect(shikiMocks.codeToHtml).toHaveBeenCalledWith('some text', expect.objectContaining({
       lang: 'plain'
     }));
   });
 
-  test('should copy the original code to the clipboard', () => {
+  test('should copy the original code to the clipboard', async() => {
     const writeText = vi.fn();
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
@@ -88,7 +114,7 @@ describe('code-blocks', () => {
       </div>
     `;
 
-    codeBlocks();
+    await codeBlocks();
     fireEvent.click(document.querySelector('.code-block-copy-code-button'));
 
     expect(writeText).toHaveBeenCalledWith('const answer = 42;');
