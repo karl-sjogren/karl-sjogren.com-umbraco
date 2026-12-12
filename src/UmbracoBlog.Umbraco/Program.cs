@@ -34,6 +34,7 @@ builder.Services.AddVite(options => {
 });
 
 builder.Services.AddScoped<IElementHelper, ElementHelper>();
+builder.Services.AddScoped<IImageHelper, ImageHelper>();
 builder.Services.AddScoped<IImageUrlService, ImageUrlService>();
 builder.Services.AddScoped<ILayoutViewModelFactory, LayoutViewModelFactory>();
 builder.Services.AddScoped<ICanonicalUrlGenerator, CanonicalUrlGenerator>();

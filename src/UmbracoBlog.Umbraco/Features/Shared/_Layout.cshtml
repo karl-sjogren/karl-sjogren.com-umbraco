@@ -58,17 +58,18 @@
     <body>
         <button class="sidebar-toggle">
             <i class="fa-solid fa-bars"></i>
-            <span class="site-title">@Model.SiteSettings?.SiteName</span>
+            <span class="site-title" aria-label="Open sidebar">@Model.SiteSettings?.SiteName</span>
         </button>
 
         <aside class="sidebar" aria-label="Sidebar">
             <button class="sidebar-close">
                 <i class="fa-solid fa-xmark"></i>
+                <span class="button-text">Close sidebar</span>
             </button>
 
             <header class="profile-wrapper">
-                <a href="/" class="avatar-link">
-                    <img src="/static/images/avatar_cropped.png" width="112" height="112">
+                <a href="/" class="avatar-link" aria-label="Home">
+                    <img src="/static/images/avatar_cropped.png" width="112" height="112" alt="">
                 </a>
                 <h1 class="site-title"><a href="/">@Model.SiteSettings?.SiteName</a></h1>
                 <p class="site-tagline">@Model.SiteSettings?.SiteTagline</p>

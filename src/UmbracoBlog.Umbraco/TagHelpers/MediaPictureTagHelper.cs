@@ -37,6 +37,8 @@ public class MediaPictureTagHelper : TagHelper {
     [HtmlAttributeName("alt")]
     public string? AltText { get; set; }
 
+    public string? Style { get; set; }
+
     [ViewContext]
     public ViewContext? ViewContext { get; set; }
 
@@ -78,7 +80,7 @@ public class MediaPictureTagHelper : TagHelper {
             AppendSourceTag(sb, _imageUrlService.BuildImageUrl(imageUrl, "webp", width: 250, quality: Quality), "image/webp", 0);
             AppendSourceTag(sb, _imageUrlService.BuildImageUrl(imageUrl, extension, width: 250, quality: Quality), mimeType, 0);
 
-            sb.AppendLine($@"  <img src=""{WebUtility.HtmlEncode(imageUrl)}"" alt=""{WebUtility.HtmlEncode(AltText)}"" ");
+            sb.AppendLine($@"  <img src=""{WebUtility.HtmlEncode(imageUrl)}"" alt=""{WebUtility.HtmlEncode(AltText)}"" style=""{WebUtility.HtmlEncode(Style)}"" ");
 
             if(Lazy) {
                 sb.Append("loading=\"lazy\" ");

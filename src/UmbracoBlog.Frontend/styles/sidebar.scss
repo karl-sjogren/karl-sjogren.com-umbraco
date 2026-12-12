@@ -64,6 +64,10 @@
     background: none;
     color: variables.$sidebar-muted-color;
     border: 0;
+
+    .button-text {
+      @include mixins.visually-hidden;
+    }
   }
 
   .profile-wrapper {

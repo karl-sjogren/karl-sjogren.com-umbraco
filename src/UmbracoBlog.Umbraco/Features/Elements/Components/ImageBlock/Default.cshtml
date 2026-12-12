@@ -1,11 +1,20 @@
+@using UmbracoBlog.Core.Contracts
 @model UmbracoBlog.Core.Elements.ImageBlock
+@inject IImageHelper ImageHelper
 
 @{
     if(Model.Image is null) {
         return;
     }
+
+    (int width, int height) = ImageHelper.GetImageDimensions(Model.Image);
+
+    string? styleString = null;
+    if(width > 0 && height > 0) {
+        styleString = $"max-width: {width}px; max-height: {height}px;";
+    }
 }
 
 <div class="image-block-container">
-    <media-picture media="Image" lazy="true" alt="@Model.AltText" />
+    <media-picture media="Image" lazy="true" alt="@Model.AltText" style="@styleString" />
 </div>
