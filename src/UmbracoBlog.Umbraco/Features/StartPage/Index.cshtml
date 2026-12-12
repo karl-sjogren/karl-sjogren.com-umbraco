@@ -18,7 +18,7 @@
 
                     <footer>
                         <span class="published"> <i class="fa fa-calendar"></i> <time datetime="@blogPost.PublishDate.ToString("yyyy-MM-dd")">@blogPost.PublishDate.ToString("MMMM dd, yyyy")</time> </span>
-                        <a href="@FriendlyPublishedContentHelper.Url(blogPost)" aria-label="Read more about @blogPost.MainHeading"> Read more <i class="fa fa-arrow-right"></i></a>
+                        <a href="@FriendlyPublishedContentHelper.Url(blogPost)"> Read more <span class="link-subtext">about @blogPost.MainHeading</span> <i class="fa fa-arrow-right"></i></a>
                     </footer>
                 </article>
             </li>

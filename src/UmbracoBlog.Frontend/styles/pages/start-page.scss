@@ -1,4 +1,5 @@
 @use '../variables';
+@use '../mixins';
 
 .start-page {
   .blog-post-list {
@@ -26,6 +27,12 @@
         flex-direction: row;
         justify-content: space-between;
         gap: 1rem;
+
+        a {
+          .link-subtext {
+            @include mixins.visually-hidden;
+          }
+        }
       }
     }
   }
