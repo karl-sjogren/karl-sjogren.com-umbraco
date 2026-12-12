@@ -8,33 +8,41 @@ namespace UmbracoBlog.Umbraco.Tests.Features.ProxyPage;
 public class ProxyPagePublishedNotificationHandlerTests {
     [Fact]
     public async Task HandleAsync_ProxyPagePublished_NotifiesConfigurationUpdateAsync() {
-        var notifier = A.Fake<IProxyPageYarpConfiguratorNotifierService>();
+        // Arrange
         var content = A.Fake<IContent>();
         var contentType = A.Fake<ISimpleContentType>();
         A.CallTo(() => content.ContentType).Returns(contentType);
         A.CallTo(() => contentType.Alias).Returns(Core.Documents.ProxyPage.ModelTypeAlias);
+
+        var notification = new ContentPublishedNotification([content], new EventMessages());
+
+        var notifier = A.Fake<IProxyPageYarpConfiguratorNotifierService>();
         var handler = new ProxyPagePublishedNotificationHandler(notifier);
 
-        await handler.HandleAsync(
-            new ContentPublishedNotification([content], new EventMessages()),
-            TestCancellationToken);
+        // Act
+        await handler.HandleAsync(notification, TestCancellationToken);
 
+        // Assert
         A.CallTo(() => notifier.NotifyUpdate()).MustHaveHappenedOnceExactly();
     }
 
     [Fact]
     public async Task HandleAsync_NoProxyPages_DoesNotNotifyAsync() {
-        var notifier = A.Fake<IProxyPageYarpConfiguratorNotifierService>();
+        // Arrange
         var content = A.Fake<IContent>();
         var contentType = A.Fake<ISimpleContentType>();
         A.CallTo(() => content.ContentType).Returns(contentType);
         A.CallTo(() => contentType.Alias).Returns(Core.Documents.ContentPage.ModelTypeAlias);
+
+        var notification = new ContentPublishedNotification([content], new EventMessages());
+
+        var notifier = A.Fake<IProxyPageYarpConfiguratorNotifierService>();
         var handler = new ProxyPagePublishedNotificationHandler(notifier);
 
-        await handler.HandleAsync(
-            new ContentPublishedNotification([content], new EventMessages()),
-            TestCancellationToken);
+        // Act
+        await handler.HandleAsync(notification, TestCancellationToken);
 
+        // Assert
         A.CallTo(() => notifier.NotifyUpdate()).MustNotHaveHappened();
     }
 }

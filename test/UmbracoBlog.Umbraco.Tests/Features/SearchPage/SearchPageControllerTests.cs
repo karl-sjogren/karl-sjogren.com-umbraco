@@ -20,8 +20,13 @@ public class SearchPageControllerTests {
     [InlineData("")]
     [InlineData(null)]
     public async Task GetSearchResultsAsync_EmptyQuery_ReturnsEmptyWithoutSearchingAsync(string? query) {
-        var (results, total) = await CreateController().GetSearchResultsAsync(query!, 1, 10);
+        // Arrange
+        var controller = CreateController();
 
+        // Act
+        var (results, total) = await controller.GetSearchResultsAsync(query!, 1, 10);
+
+        // Assert
         results.ShouldBeEmpty();
         total.ShouldBe(0);
         A.CallTo(_searcher).MustNotHaveHappened();
@@ -29,19 +34,23 @@ public class SearchPageControllerTests {
 
     [Fact]
     public async Task GetSearchResultsAsync_Hits_MapsKnownTypesAndIgnoresMissingContentAsync() {
+        // Arrange
         var contentKey = Guid.NewGuid();
         var missingKey = Guid.NewGuid();
+
         var content = A.Fake<IPublishedContent>();
         var contentType = A.Fake<IPublishedContentType>();
         A.CallTo(() => content.Name).Returns("About");
         A.CallTo(() => contentType.Alias).Returns(Core.Documents.ContentPage.ModelTypeAlias);
         A.CallTo(() => content.ContentType).Returns(contentType);
         A.CallTo(() => content.Id).Returns(42);
+
         A.CallTo(() => _publishedContentQuery.Content(contentKey)).Returns(content);
         A.CallTo(() => _publishedContentQuery.Content(42)).Returns(content);
         A.CallTo(() => _publishedContentQuery.Content(missingKey)).Returns(null);
         A.CallTo(() => _friendlyHelper.Url(content, A<string?>._, A<UrlMode>._))
             .Returns("https://example.com/about");
+
         A.CallTo(_searcher)
             .WithReturnType<Task<SearchResult>>()
             .Returns(new SearchResult(
@@ -53,8 +62,12 @@ public class SearchPageControllerTests {
                 [],
                 []));
 
-        var (results, total) = await CreateController().GetSearchResultsAsync("about", 2, 10);
+        var controller = CreateController();
 
+        // Act
+        var (results, total) = await controller.GetSearchResultsAsync("about", 2, 10);
+
+        // Assert
         results.ShouldHaveSingleItem().ShouldBe(new SearchPageHitViewModel(
             "About",
             "https://example.com/about",

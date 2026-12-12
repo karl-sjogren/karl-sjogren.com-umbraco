@@ -13,17 +13,25 @@ public class NavigationViewComponentTests {
 
     [Fact]
     public void Invoke_NoStartPage_ReturnsEmptyNavigation() {
-        var result = CreateComponent().Invoke().ShouldBeOfType<ViewViewComponentResult>();
+        // Arrange
+        var component = CreateComponent();
 
-        var model = result.ViewData!.Model.ShouldBeOfType<NavigationViewModel>();
+        // Act
+        var result = component.Invoke();
+
+        // Assert
+        var viewResult = result.ShouldBeOfType<ViewViewComponentResult>();
+        var model = viewResult.ViewData!.Model.ShouldBeOfType<NavigationViewModel>();
         model.Items.ShouldBeEmpty();
     }
 
     [Fact]
     public void Invoke_StartPageAndVisibleChildren_ReturnsHomeThenVisibleChildren() {
+        // Arrange
         var startPage = CreateStartPage();
         var visible = CreateNavigationContent("Visible", true);
         var hidden = CreateNavigationContent("Hidden", false);
+
         A.CallTo(() => _publishedContentQuery.ContentAtRoot()).Returns([startPage]);
         A.CallTo(_friendlyHelper)
             .WithReturnType<IEnumerable<IPublishedContent>>()
@@ -31,9 +39,14 @@ public class NavigationViewComponentTests {
         A.CallTo(() => _friendlyHelper.Url(A<IPublishedContent>._!, A<string?>._, A<UrlMode>._))
             .ReturnsLazily(call => $"https://example.com/{call.GetArgument<IPublishedContent>(0)!.Name}");
 
-        var result = CreateComponent().Invoke().ShouldBeOfType<ViewViewComponentResult>();
+        var component = CreateComponent();
 
-        var model = result.ViewData!.Model.ShouldBeOfType<NavigationViewModel>();
+        // Act
+        var result = component.Invoke();
+
+        // Assert
+        var viewResult = result.ShouldBeOfType<ViewViewComponentResult>();
+        var model = viewResult.ViewData!.Model.ShouldBeOfType<NavigationViewModel>();
         model.Items.Select(item => item.Title).ShouldBe(["Home", "Visible"]);
     }
 
@@ -43,17 +56,26 @@ public class NavigationViewComponentTests {
     [InlineData("invalid", "fas fa-circle")]
     [InlineData("fas|code", "fas fa-code")]
     [InlineData("fab|github", "fab fa-github")]
-    public void ParseIcon_Value_ReturnsExpectedCssClass(string? value, string expected) =>
-        NavigationItem.ParseIcon(value).ShouldBe(expected);
+    public void ParseIcon_Value_ReturnsExpectedCssClass(string? value, string expected) {
+        // Act
+        var result = NavigationItem.ParseIcon(value);
+
+        // Assert
+        result.ShouldBe(expected);
+    }
 
     [Fact]
     public void Constructor_NavigationNameMissing_UsesContentNameAndOmitsEmptyIcon() {
+        // Arrange
         var content = CreateNavigationContent(null, true, name: "About", icon: null);
+
         A.CallTo(() => _friendlyHelper.Url(content, A<string?>._, A<UrlMode>._))
             .Returns("https://example.com/about");
 
+        // Act
         var item = new NavigationItem(content, _friendlyHelper);
 
+        // Assert
         item.Title.ShouldBe("About");
         item.Url.ShouldBe("https://example.com/about");
         item.Icon.ShouldBeNull();

@@ -19,6 +19,7 @@ public class TagsPageControllerTests {
 
     [Fact]
     public async Task GetTagsAsync_FacetValues_ReturnsTagsOrderedByCountAsync() {
+        // Arrange
         SetSearchResult(new SearchResult(
             3,
             [],
@@ -31,8 +32,12 @@ public class TagsPageControllerTests {
             ],
             []));
 
-        var tags = await CreateController().GetTagsAsync(TestCancellationToken);
+        var controller = CreateController();
 
+        // Act
+        var tags = await controller.GetTagsAsync(TestCancellationToken);
+
+        // Assert
         tags.ShouldBe([
             new TagsPageHitViewModel("CSharp", 5),
             new TagsPageHitViewModel("DotNet", 3),
@@ -42,29 +47,38 @@ public class TagsPageControllerTests {
 
     [Fact]
     public async Task GetTagsAsync_TagsFacetMissing_ReturnsEmptyCollectionAsync() {
+        // Arrange
         SetSearchResult(new SearchResult(0, [], [], []));
 
-        var tags = await CreateController().GetTagsAsync(TestCancellationToken);
+        var controller = CreateController();
 
+        // Act
+        var tags = await controller.GetTagsAsync(TestCancellationToken);
+
+        // Assert
         tags.ShouldBeEmpty();
     }
 
     [Fact]
     public async Task GetBlogPostsByTagAsync_SearchHits_MapsPublishedBlogPostsAsync() {
+        // Arrange
         var firstKey = Guid.NewGuid();
         var secondKey = Guid.NewGuid();
         var firstContent = A.Fake<IPublishedContent>();
         var secondContent = A.Fake<IPublishedContent>();
         A.CallTo(() => firstContent.Name).Returns("First post");
         A.CallTo(() => secondContent.Name).Returns("Second post");
+
         var firstPost = CreateBlogPost(firstContent, new DateTime(2026, 12, 2));
         var secondPost = CreateBlogPost(secondContent, new DateTime(2026, 12, 1));
         A.CallTo(() => _publishedContentQuery.Content(firstKey)).Returns(firstPost);
         A.CallTo(() => _publishedContentQuery.Content(secondKey)).Returns(secondPost);
+
         A.CallTo(() => _friendlyPublishedContentHelper.Url(firstPost, A<string?>._, A<UrlMode>._))
             .Returns("https://example.com/first");
         A.CallTo(() => _friendlyPublishedContentHelper.Url(secondPost, A<string?>._, A<UrlMode>._))
             .Returns("https://example.com/second");
+
         SetSearchResult(new SearchResult(
             2,
             [
@@ -74,8 +88,12 @@ public class TagsPageControllerTests {
             [],
             []));
 
-        var posts = await CreateController().GetBlogPostsByTagAsync("umbraco");
+        var controller = CreateController();
 
+        // Act
+        var posts = await controller.GetBlogPostsByTagAsync("umbraco");
+
+        // Assert
         posts.ShouldBe([
             new TagsDetailsBlogPostViewModel("First post", new DateTime(2026, 12, 2), "https://example.com/first"),
             new TagsDetailsBlogPostViewModel("Second post", new DateTime(2026, 12, 1), "https://example.com/second")
@@ -84,17 +102,23 @@ public class TagsPageControllerTests {
 
     [Fact]
     public async Task GetBlogPostsByTagAsync_NonBlogPostHits_IgnoresHitsAsync() {
+        // Arrange
         var key = Guid.NewGuid();
         var content = A.Fake<IPublishedContent>();
         A.CallTo(() => _publishedContentQuery.Content(key)).Returns(content);
+
         SetSearchResult(new SearchResult(
             1,
             [new Document(key, UmbracoObjectTypes.Document)],
             [],
             []));
 
-        var posts = await CreateController().GetBlogPostsByTagAsync("umbraco");
+        var controller = CreateController();
 
+        // Act
+        var posts = await controller.GetBlogPostsByTagAsync("umbraco");
+
+        // Assert
         posts.ShouldBeEmpty();
     }
 

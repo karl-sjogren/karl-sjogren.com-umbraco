@@ -9,12 +9,17 @@ namespace UmbracoBlog.Umbraco.Tests.Features.Sitemaps;
 public class SitemapComposerTests {
     [Fact]
     public void Compose_RegistersSitemapServices_WithExpectedLifetimes() {
+        // Arrange
         var services = new ServiceCollection();
         var builder = A.Fake<IUmbracoBuilder>();
         A.CallTo(() => builder.Services).Returns(services);
 
-        new SitemapComposer().Compose(builder);
+        var composer = new SitemapComposer();
 
+        // Act
+        composer.Compose(builder);
+
+        // Assert
         services
             .Single(descriptor => descriptor.ServiceType == typeof(ISitemapGenerator))
             .Lifetime
@@ -43,11 +48,12 @@ public class SitemapComposerTests {
         using var provider = services.BuildServiceProvider();
         var options = provider.GetRequiredService<IOptions<UmbracoRequestOptions>>().Value;
         var context = new DefaultHttpContext();
-
-        // Act
         context.Request.Path = path;
 
+        // Act
+        var result = options.HandleAsServerSideRequest(context.Request);
+
         // Assert
-        options.HandleAsServerSideRequest(context.Request).ShouldBe(expected);
+        result.ShouldBe(expected);
     }
 }

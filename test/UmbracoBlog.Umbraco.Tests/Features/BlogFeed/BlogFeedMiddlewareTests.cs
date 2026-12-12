@@ -16,8 +16,11 @@ public class BlogFeedMiddlewareTests {
         var context = new DefaultHttpContext();
         context.Request.Path = path;
 
-        // Act & Assert
-        BlogFeedMiddleware.IsBlogFeedRequest(context.Request).ShouldBe(expected);
+        // Act
+        var result = BlogFeedMiddleware.IsBlogFeedRequest(context.Request);
+
+        // Assert
+        result.ShouldBe(expected);
     }
 
     [Fact]

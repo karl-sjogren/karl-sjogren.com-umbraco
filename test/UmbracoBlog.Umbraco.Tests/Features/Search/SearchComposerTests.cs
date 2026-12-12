@@ -10,12 +10,17 @@ namespace UmbracoBlog.Umbraco.Tests.Features.Search;
 public class SearchComposerTests {
     [Fact]
     public void Compose_RegistersIndexersAndSearchers_WithExpectedLifetimes() {
+        // Arrange
         var services = new ServiceCollection();
         var builder = A.Fake<IUmbracoBuilder>();
         A.CallTo(() => builder.Services).Returns(services);
 
-        new SearchComposer().Compose(builder);
+        var composer = new SearchComposer();
 
+        // Act
+        composer.Compose(builder);
+
+        // Assert
         services
             .Where(descriptor => descriptor.ServiceType == typeof(IContentIndexer))
             .Select(descriptor => (descriptor.ImplementationType, descriptor.Lifetime))
@@ -36,12 +41,17 @@ public class SearchComposerTests {
 
     [Fact]
     public void Compose_ConfiguresTagFieldAsFacetableKeyword() {
+        // Arrange
         var services = new ServiceCollection();
         var builder = A.Fake<IUmbracoBuilder>();
         A.CallTo(() => builder.Services).Returns(services);
 
-        new SearchComposer().Compose(builder);
+        var composer = new SearchComposer();
 
+        // Act
+        composer.Compose(builder);
+
+        // Assert
         using var provider = services.BuildServiceProvider();
         var options = provider.GetRequiredService<IOptions<FieldOptions>>().Value;
         var field = options.Fields.ShouldHaveSingleItem();

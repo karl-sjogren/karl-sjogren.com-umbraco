@@ -12,16 +12,22 @@ public class StartPageControllerTests {
 
     [Fact]
     public void GetBlogPosts_NoBlogIndex_ReturnsEmptyCollection() {
+        // Arrange
         var startPage = CreateStartPage();
 
-        var posts = CreateController().GetBlogPosts(startPage, 1, 10, out var totalPosts);
+        var controller = CreateController();
 
+        // Act
+        var posts = controller.GetBlogPosts(startPage, 1, 10, out var totalPosts);
+
+        // Assert
         posts.ShouldBeEmpty();
         totalPosts.ShouldBe(0);
     }
 
     [Fact]
     public void GetBlogPosts_BlogPosts_OrdersNewestFirstAndPaginates() {
+        // Arrange
         var startPage = CreateStartPage();
         var blogIndex = CreateBlogIndex();
         var posts = new[] {
@@ -29,6 +35,7 @@ public class StartPageControllerTests {
             CreateBlogPost("Newest", new DateTime(2026, 12, 1)),
             CreateBlogPost("Middle", new DateTime(2026, 11, 15))
         };
+
         A.CallTo(() => _friendlyPublishedContentHelper.ChildrenOfType(
                 startPage,
                 Core.Documents.BlogIndex.ModelTypeAlias,
@@ -40,19 +47,25 @@ public class StartPageControllerTests {
                 A<string?>._))
             .Returns(posts);
 
-        var page = CreateController().GetBlogPosts(startPage, 1, 2, out var totalPosts);
+        var controller = CreateController();
 
+        // Act
+        var page = controller.GetBlogPosts(startPage, 1, 2, out var totalPosts);
+
+        // Assert
         page.Select(post => post.Name).ShouldBe(["Newest", "Middle"]);
         totalPosts.ShouldBe(3);
     }
 
     [Fact]
     public void GetBlogPosts_PageOutsideRange_ReturnsEmptyCollectionAndTotalCount() {
+        // Arrange
         var startPage = CreateStartPage();
         var blogIndex = CreateBlogIndex();
         var posts = new[] {
             CreateBlogPost("Only post", new DateTime(2026, 12, 1))
         };
+
         A.CallTo(() => _friendlyPublishedContentHelper.ChildrenOfType(
                 startPage,
                 Core.Documents.BlogIndex.ModelTypeAlias,
@@ -64,8 +77,12 @@ public class StartPageControllerTests {
                 A<string?>._))
             .Returns(posts);
 
-        var page = CreateController().GetBlogPosts(startPage, 2, 10, out var totalPosts);
+        var controller = CreateController();
 
+        // Act
+        var page = controller.GetBlogPosts(startPage, 2, 10, out var totalPosts);
+
+        // Assert
         page.ShouldBeEmpty();
         totalPosts.ShouldBe(1);
     }

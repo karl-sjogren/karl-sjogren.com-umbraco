@@ -15,8 +15,10 @@ public class BlogPostSimilarPostsServiceTests {
         // Arrange
         var post = CreateBlogPost(Guid.NewGuid(), []);
 
+        var service = CreateService();
+
         // Act
-        var posts = CreateService().GetSimilarPosts(post, 6, 1);
+        var posts = service.GetSimilarPosts(post, 6, 1);
 
         // Assert
         posts.ShouldBeEmpty();
@@ -45,8 +47,10 @@ public class BlogPostSimilarPostsServiceTests {
                 [],
                 []));
 
+        var service = CreateService();
+
         // Act
-        var posts = CreateService().GetSimilarPosts(currentPost, 6, 1);
+        var posts = service.GetSimilarPosts(currentPost, 6, 1);
 
         // Assert
         posts.ShouldHaveSingleItem().ShouldBeSameAs(firstPost);

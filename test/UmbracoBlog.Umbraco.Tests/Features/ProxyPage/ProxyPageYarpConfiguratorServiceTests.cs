@@ -13,31 +13,42 @@ public class ProxyPageYarpConfiguratorServiceTests {
 
     [Fact]
     public void UpdateConfiguration_NoStartPage_ClearsRoutesAndClusters() {
+        // Arrange
         var provider = new InMemoryConfigProvider(
             [new RouteConfig { RouteId = "old", ClusterId = "old", Match = new RouteMatch { Path = "/old" } }],
             [new ClusterConfig { ClusterId = "old" }]);
 
-        CreateService(provider).UpdateConfiguration(_publishedContentQuery, _friendlyHelper);
+        var service = CreateService(provider);
 
+        // Act
+        service.UpdateConfiguration(_publishedContentQuery, _friendlyHelper);
+
+        // Assert
         provider.GetConfig().Routes.ShouldBeEmpty();
         provider.GetConfig().Clusters.ShouldBeEmpty();
     }
 
     [Fact]
     public void UpdateConfiguration_ProxyPages_CreatesRoutesAndClustersAndSkipsMissingDestination() {
+        // Arrange
         var startPage = A.Fake<IPublishedContent>();
         var validPage = CreateProxyPage(1, "https://example.com/api");
         var invalidPage = CreateProxyPage(2, null);
+
         A.CallTo(() => _publishedContentQuery.ContentAtRoot()).Returns([startPage]);
         A.CallTo(_friendlyHelper)
             .WithReturnType<IEnumerable<IPublishedContent>>()
             .Returns([validPage, invalidPage]);
         A.CallTo(() => _friendlyHelper.Url(validPage, A<string?>._, A<UrlMode>._))
             .Returns("/proxy/");
+
         var provider = new InMemoryConfigProvider([], []);
+        var service = CreateService(provider);
 
-        CreateService(provider).UpdateConfiguration(_publishedContentQuery, _friendlyHelper);
+        // Act
+        service.UpdateConfiguration(_publishedContentQuery, _friendlyHelper);
 
+        // Assert
         var route = provider.GetConfig().Routes.ShouldHaveSingleItem();
         route.RouteId.ShouldBe("1-route");
         route.ClusterId.ShouldBe("1-cluster");

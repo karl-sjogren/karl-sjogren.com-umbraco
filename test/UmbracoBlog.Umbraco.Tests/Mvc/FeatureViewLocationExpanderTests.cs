@@ -8,8 +8,7 @@ namespace UmbracoBlog.Umbraco.Tests.Mvc;
 public class FeatureViewLocationExpanderTests {
     [Fact]
     public void ExpandViewLocations_WhenCalled_ShouldEnumerateFeatureFolders() {
-        var expander = new FeatureViewLocationExpander();
-
+        // Arrange
         var actionContext = new ActionContext {
             ActionDescriptor = new ActionDescriptor {
                 Properties = {
@@ -20,6 +19,9 @@ public class FeatureViewLocationExpanderTests {
 
         var expanderContext = new ViewLocationExpanderContext(actionContext, "Default", "Application", null, null, true);
 
+        var expander = new FeatureViewLocationExpander();
+
+        // Act
         var locations = expander.ExpandViewLocations(expanderContext, [
             "{feature}/Views/{0}.cshtml",
             "{feature}/{0}.cshtml",
@@ -27,6 +29,7 @@ public class FeatureViewLocationExpanderTests {
             "/Features/{0}.cshtml"
         ]).ToArray();
 
+        // Assert
         locations.Length.ShouldBe(4);
         locations.ShouldContain("Features/Header/Views/Default.cshtml");
         locations.ShouldContain("Features/Header/Default.cshtml");

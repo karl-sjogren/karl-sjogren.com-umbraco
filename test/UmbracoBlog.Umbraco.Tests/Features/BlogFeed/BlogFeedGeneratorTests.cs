@@ -64,8 +64,10 @@ public class BlogFeedGeneratorTests {
 
     [Fact]
     public async Task GenerateSitemapXmlAsync_InvalidEntryUrl_ThrowsUriFormatExceptionAsync() {
+        // Arrange
         var generator = CreateGenerator();
         using var stream = new MemoryStream();
+
         var entry = new BlogFeedEntry(
             "Invalid",
             "not a URL",
@@ -73,6 +75,7 @@ public class BlogFeedGeneratorTests {
             DateTime.UnixEpoch,
             []);
 
+        // Act
         var action = () => generator.GenerateSitemapXmlAsync(
             [entry],
             "Karl's blog",
@@ -81,6 +84,7 @@ public class BlogFeedGeneratorTests {
             stream,
             TestCancellationToken);
 
+        // Assert
         await Should.ThrowAsync<UriFormatException>(action);
     }
 

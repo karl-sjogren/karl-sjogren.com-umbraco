@@ -11,8 +11,10 @@ public class BlogPostComposerTests {
         var builder = A.Fake<IUmbracoBuilder>();
         A.CallTo(() => builder.Services).Returns(services);
 
+        var composer = new BlogPostComposer();
+
         // Act
-        new BlogPostComposer().Compose(builder);
+        composer.Compose(builder);
 
         // Assert
         var descriptor = services.Single(item => item.ServiceType == typeof(IBlogPostSimilarPostsService));

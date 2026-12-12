@@ -70,14 +70,17 @@ public class SitemapGeneratorTests {
 
     [Fact]
     public async Task GenerateSitemapXml_UrlContainsXmlCharacters_EscapesUrlAsync() {
+        // Arrange
         var service = CreateService();
         using var stream = new MemoryStream();
         var entries = new SitemapEntry[] {
             new("https://example.com/search?term=one&category=two", new DateTime(2026, 11, 24, 22, 38, 00, DateTimeKind.Utc))
         };
 
+        // Act
         await service.GenerateSitemapXmlAsync(entries, stream, TestCancellationToken);
 
+        // Assert
         var document = ReadDocument(stream);
         var sitemapNamespace = XNamespace.Get("http://www.sitemaps.org/schemas/sitemap/0.9");
         document
@@ -90,29 +93,35 @@ public class SitemapGeneratorTests {
 
     [Fact]
     public async Task GenerateSitemapXml_CancellationRequested_StopsBeforeWritingEntriesAsync() {
+        // Arrange
         var service = CreateService();
         using var stream = new MemoryStream();
         using var cancellationTokenSource = new CancellationTokenSource();
         await cancellationTokenSource.CancelAsync();
 
+        // Act
         await service.GenerateSitemapXmlAsync(
             [new SitemapEntry("https://example.com/first", DateTime.UnixEpoch)],
             stream,
             cancellationTokenSource.Token);
 
+        // Assert
         var document = ReadDocument(stream);
         document.Root!.Elements().ShouldBeEmpty();
     }
 
     [Fact]
     public async Task GenerateSitemapXml_MoreThanFiftyThousandEntries_WritesOnlyMaximumAsync() {
+        // Arrange
         var service = CreateService();
         using var stream = new MemoryStream();
         var entries = Enumerable.Range(1, 50_001)
             .Select(index => new SitemapEntry($"https://example.com/{index}", DateTime.UnixEpoch));
 
+        // Act
         await service.GenerateSitemapXmlAsync(entries, stream, TestCancellationToken);
 
+        // Assert
         var document = ReadDocument(stream);
         document.Root!.Elements().Count().ShouldBe(50_000);
     }

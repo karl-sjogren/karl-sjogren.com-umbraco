@@ -12,10 +12,15 @@ public class SitemapMiddlewareTests {
     [InlineData("/sitemap.xml.backup", false)]
     [InlineData("/other.xml", false)]
     public void IsSitemapRequest_ExpectedPath_ReturnsExpectedResult(string path, bool expected) {
+        // Arrange
         var context = new DefaultHttpContext();
         context.Request.Path = path;
 
-        SitemapMiddleware.IsSitemapRequest(context.Request).ShouldBe(expected);
+        // Act
+        var result = SitemapMiddleware.IsSitemapRequest(context.Request);
+
+        // Assert
+        result.ShouldBe(expected);
     }
 
     [Fact]

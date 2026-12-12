@@ -12,14 +12,19 @@ public class PaginationViewComponentTests {
 
     [Fact]
     public void Invoke_MiddlePage_CreatesPreviousPagesNextAndCurrentMarkers() {
-        var component = CreateComponent("?sort=newest");
+        // Arrange
         var content = A.Fake<IPublishedContent>();
         A.CallTo(() => _friendlyHelper.Url(content, A<string?>._, A<UrlMode>._))
             .Returns("https://example.com/blog/");
 
-        var result = component.Invoke(2, 10, 25, content).ShouldBeOfType<ViewViewComponentResult>();
+        var component = CreateComponent("?sort=newest");
 
-        var model = result.ViewData!.Model.ShouldBeOfType<PaginationViewModel>();
+        // Act
+        var result = component.Invoke(2, 10, 25, content);
+
+        // Assert
+        var viewResult = result.ShouldBeOfType<ViewViewComponentResult>();
+        var model = viewResult.ViewData!.Model.ShouldBeOfType<PaginationViewModel>();
         model.PageNumberLinks.Select(link => link.Label)
             .ShouldBe(["Previous", "1", "2", "3", "Next"]);
         model.PageNumberLinks.Select(link => link.Url)
@@ -39,26 +44,35 @@ public class PaginationViewComponentTests {
     [InlineData(1, 2, "Next")]
     [InlineData(2, 2, "Previous")]
     public void Invoke_BoundaryPage_OnlyAddsValidDirectionalLink(int currentPage, int expectedLinks, string direction) {
-        var component = CreateComponent();
+        // Arrange
         var content = A.Fake<IPublishedContent>();
         A.CallTo(() => _friendlyHelper.Url(content, A<string?>._, A<UrlMode>._))
             .Returns("/");
 
-        var result = component.Invoke(currentPage, 10, 20, content).ShouldBeOfType<ViewViewComponentResult>();
+        var component = CreateComponent();
 
-        var model = result.ViewData!.Model.ShouldBeOfType<PaginationViewModel>();
+        // Act
+        var result = component.Invoke(currentPage, 10, 20, content);
+
+        // Assert
+        var viewResult = result.ShouldBeOfType<ViewViewComponentResult>();
+        var model = viewResult.ViewData!.Model.ShouldBeOfType<PaginationViewModel>();
         model.PageNumberLinks.Count(link => link.Label == direction).ShouldBe(1);
         model.PageNumberLinks.Count.ShouldBe(expectedLinks + 1);
     }
 
     [Fact]
     public void Invoke_NoItems_ReturnsNoLinks() {
+        // Arrange
+        var content = A.Fake<IPublishedContent>();
         var component = CreateComponent();
 
-        var result = component.Invoke(1, 10, 0, A.Fake<IPublishedContent>())
-            .ShouldBeOfType<ViewViewComponentResult>();
+        // Act
+        var result = component.Invoke(1, 10, 0, content);
 
-        result.ViewData!.Model.ShouldBeOfType<PaginationViewModel>()
+        // Assert
+        var viewResult = result.ShouldBeOfType<ViewViewComponentResult>();
+        viewResult.ViewData!.Model.ShouldBeOfType<PaginationViewModel>()
             .PageNumberLinks.ShouldBeEmpty();
     }
 

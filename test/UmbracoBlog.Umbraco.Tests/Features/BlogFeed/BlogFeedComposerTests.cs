@@ -14,8 +14,10 @@ public class BlogFeedComposerTests {
         var builder = A.Fake<IUmbracoBuilder>();
         A.CallTo(() => builder.Services).Returns(services);
 
+        var composer = new BlogFeedComposer();
+
         // Act
-        new BlogFeedComposer().Compose(builder);
+        composer.Compose(builder);
 
         // Assert
         services
@@ -37,10 +39,10 @@ public class BlogFeedComposerTests {
         var services = new ServiceCollection();
         services.Configure<UmbracoRequestOptions>(options =>
             options.HandleAsServerSideRequest = request => request.Path == "/other.xml");
+
         var builder = A.Fake<IUmbracoBuilder>();
         A.CallTo(() => builder.Services).Returns(services);
 
-        // Act
         new BlogFeedComposer().Compose(builder);
 
         using var provider = services.BuildServiceProvider();
@@ -48,7 +50,10 @@ public class BlogFeedComposerTests {
         var context = new DefaultHttpContext();
         context.Request.Path = path;
 
+        // Act
+        var result = options.HandleAsServerSideRequest(context.Request);
+
         // Assert
-        options.HandleAsServerSideRequest(context.Request).ShouldBe(expected);
+        result.ShouldBe(expected);
     }
 }

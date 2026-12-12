@@ -30,11 +30,16 @@ public class TagContentFinderTests {
     [InlineData("/tags/cool-tag", "/tags", "cool-tag")]
     [InlineData("/nested/topics/cool-tag/", "/nested/topics", "cool-tag")]
     public async Task TryFindContent_TagUnderTagsPage_SetsContentAndTagAsync(string path, string parentPath, string tag) {
+        // Arrange
         var page = SetupPage(parentPath, Core.Documents.TagsPage.ModelTypeAlias);
+
         var request = CreateRequest(path);
+        var finder = CreateFinder();
 
-        var found = await CreateFinder().TryFindContent(request);
+        // Act
+        var found = await finder.TryFindContent(request);
 
+        // Assert
         found.ShouldBeTrue();
         request.PublishedContent.ShouldBeSameAs(page);
         _httpContext.Items.Values.ShouldContain(tag);
@@ -42,13 +47,19 @@ public class TagContentFinderTests {
 
     [Fact]
     public async Task TryFindContent_DomainPath_ResolvesRelativeToDomainAsync() {
+        // Arrange
         var page = SetupPage("/tags", Core.Documents.TagsPage.ModelTypeAlias, 42, "sv-SE");
+
         var request = CreateRequest("/sv/tags/cool-tag");
         request.SetDomain(new DomainAndUri(
             new Domain(1, "example.com/sv", 42, "sv-SE", false, 0), request.Uri));
 
-        var found = await CreateFinder().TryFindContent(request);
+        var finder = CreateFinder();
 
+        // Act
+        var found = await finder.TryFindContent(request);
+
+        // Assert
         found.ShouldBeTrue();
         request.PublishedContent.ShouldBeSameAs(page);
         _httpContext.Items.Values.ShouldContain("cool-tag");
@@ -56,11 +67,16 @@ public class TagContentFinderTests {
 
     [Fact]
     public async Task TryFindContent_ParentIsNotTagsPage_DoesNotHandleRequestAsync() {
+        // Arrange
         SetupPage("/other", "contentPage");
+
         var request = CreateRequest("/other/cool-tag");
+        var finder = CreateFinder();
 
-        var found = await CreateFinder().TryFindContent(request);
+        // Act
+        var found = await finder.TryFindContent(request);
 
+        // Assert
         found.ShouldBeFalse();
         request.PublishedContent.ShouldBeNull();
         _httpContext.Items.ShouldBeEmpty();
@@ -68,10 +84,14 @@ public class TagContentFinderTests {
 
     [Fact]
     public async Task TryFindContent_ParentDoesNotExist_DoesNotHandleRequestAsync() {
+        // Arrange
         var request = CreateRequest("/tags/cool-tag/extra");
+        var finder = CreateFinder();
 
-        var found = await CreateFinder().TryFindContent(request);
+        // Act
+        var found = await finder.TryFindContent(request);
 
+        // Assert
         found.ShouldBeFalse();
         request.PublishedContent.ShouldBeNull();
         _httpContext.Items.ShouldBeEmpty();
@@ -79,30 +99,42 @@ public class TagContentFinderTests {
 
     [Fact]
     public async Task TryFindContent_StrictDomainMatchingWithoutDomain_DoesNotHandleRequestAsync() {
+        // Arrange
         A.CallTo(() => _routingSettings.CurrentValue).Returns(new WebRoutingSettings { UseStrictDomainMatching = true });
         SetupPage("/tags", Core.Documents.TagsPage.ModelTypeAlias);
+
         var request = CreateRequest("/tags/cool-tag");
+        var finder = CreateFinder();
 
-        var found = await CreateFinder().TryFindContent(request);
+        // Act
+        var found = await finder.TryFindContent(request);
 
+        // Assert
         found.ShouldBeFalse();
         request.PublishedContent.ShouldBeNull();
     }
 
     [Fact]
     public async Task TryFindContent_Preview_UsesPreviewRoutesAndContentAsync() {
+        // Arrange
         A.CallTo(() => _umbracoContext.InPreviewMode).Returns(true);
         var page = SetupPage("/tags", Core.Documents.TagsPage.ModelTypeAlias, preview: true);
+
         var request = CreateRequest("/tags/cool-tag");
+        var finder = CreateFinder();
 
-        var found = await CreateFinder().TryFindContent(request);
+        // Act
+        var found = await finder.TryFindContent(request);
 
+        // Assert
         found.ShouldBeTrue();
         request.PublishedContent.ShouldBeSameAs(page);
     }
 
     [Fact]
     public async Task TryFindContent_HttpContextUnavailable_DoesNotHandleRequestAsync() {
+        // Arrange
+        var request = CreateRequest("/tags/cool-tag");
         var finder = new Umbraco.Features.TagsPage.TagContentFinder(
             _contextAccessor,
             new HttpContextAccessor(),
@@ -110,8 +142,10 @@ public class TagContentFinderTests {
             _contentCache,
             _routingSettings);
 
-        var found = await finder.TryFindContent(CreateRequest("/tags/cool-tag"));
+        // Act
+        var found = await finder.TryFindContent(request);
 
+        // Assert
         found.ShouldBeFalse();
         A.CallTo(() => _documentUrlService.GetDocumentKeyByRoute(
                 A<string>._,
@@ -123,20 +157,32 @@ public class TagContentFinderTests {
 
     [Fact]
     public async Task TryFindContent_UmbracoContextUnavailable_DoesNotHandleRequestAsync() {
+        // Arrange
         IUmbracoContext? context = null;
         A.CallTo(() => _contextAccessor.TryGetUmbracoContext(out context))
             .Returns(false);
 
-        var found = await CreateFinder().TryFindContent(CreateRequest("/tags/cool-tag"));
+        var request = CreateRequest("/tags/cool-tag");
+        var finder = CreateFinder();
 
+        // Act
+        var found = await finder.TryFindContent(request);
+
+        // Assert
         found.ShouldBeFalse();
         _httpContext.Items.ShouldBeEmpty();
     }
 
     [Fact]
     public async Task TryFindContent_RouteHasNoParentPath_DoesNotHandleRequestAsync() {
-        var found = await CreateFinder().TryFindContent(CreateRequest("/"));
+        // Arrange
+        var request = CreateRequest("/");
+        var finder = CreateFinder();
 
+        // Act
+        var found = await finder.TryFindContent(request);
+
+        // Assert
         found.ShouldBeFalse();
         A.CallTo(() => _documentUrlService.GetDocumentKeyByRoute(
                 A<string>._,
@@ -148,6 +194,7 @@ public class TagContentFinderTests {
 
     [Fact]
     public async Task TryFindContent_ParentRouteDoesNotResolve_DoesNotHandleRequestAsync() {
+        // Arrange
         A.CallTo(() => _documentUrlService.GetDocumentKeyByRoute(
                 "/tags",
                 A<string?>._,
@@ -155,8 +202,13 @@ public class TagContentFinderTests {
                 A<bool>._))
             .Returns((Guid?)null);
 
-        var found = await CreateFinder().TryFindContent(CreateRequest("/tags/cool-tag"));
+        var request = CreateRequest("/tags/cool-tag");
+        var finder = CreateFinder();
 
+        // Act
+        var found = await finder.TryFindContent(request);
+
+        // Assert
         found.ShouldBeFalse();
         A.CallTo(() => _contentCache.GetById(A<bool>._, A<Guid>._))
             .MustNotHaveHappened();
@@ -164,6 +216,7 @@ public class TagContentFinderTests {
 
     [Fact]
     public async Task TryFindContent_ResolvedContentIsMissing_DoesNotHandleRequestAsync() {
+        // Arrange
         A.CallTo(() => _documentUrlService.GetDocumentKeyByRoute(
                 "/tags",
                 A<string?>._,
@@ -171,8 +224,13 @@ public class TagContentFinderTests {
                 A<bool>._))
             .Returns(_pageKey);
 
-        var found = await CreateFinder().TryFindContent(CreateRequest("/tags/cool-tag"));
+        var request = CreateRequest("/tags/cool-tag");
+        var finder = CreateFinder();
 
+        // Act
+        var found = await finder.TryFindContent(request);
+
+        // Assert
         found.ShouldBeFalse();
         _httpContext.Items.ShouldBeEmpty();
     }

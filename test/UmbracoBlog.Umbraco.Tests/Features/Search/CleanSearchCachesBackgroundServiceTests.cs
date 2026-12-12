@@ -7,13 +7,16 @@ namespace UmbracoBlog.Umbraco.Tests.Features.Search;
 public class CleanSearchCachesBackgroundServiceTests {
     [Fact]
     public async Task ExecuteAsync_CurrentImplementation_CompletesWithoutChangingIndexAsync() {
+        // Arrange
         var indexDocumentService = A.Fake<IIndexDocumentService>();
         var service = new TestCleanSearchCachesBackgroundService(
             indexDocumentService,
             NullLogger<CleanSearchCachesBackgroundService>.Instance);
 
+        // Act
         await service.ExecuteForTestAsync(TestCancellationToken);
 
+        // Assert
         A.CallTo(() => indexDocumentService.DeleteAllAsync(TestCancellationToken))
             .MustNotHaveHappened();
     }

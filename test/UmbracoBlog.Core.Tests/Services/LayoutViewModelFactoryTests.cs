@@ -46,6 +46,7 @@ public class LayoutViewModelFactoryTests {
         // Act
         var result = factory.Create(viewModel, content);
 
+        // Assert
         result.ViewModel.ShouldBeSameAs(viewModel);
         result.MetaTitle.ShouldBe("Test page");
         result.SeoTitle.ShouldBe("SEO title");

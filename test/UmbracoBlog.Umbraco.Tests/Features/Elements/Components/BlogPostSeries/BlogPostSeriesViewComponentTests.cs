@@ -16,24 +16,32 @@ public class BlogPostSeriesViewComponentTests {
 
     [Fact]
     public async Task InvokeAsync_InvalidElement_ThrowsArgumentNullExceptionAsync() {
-        var action = () => CreateComponent().InvokeAsync(
-            A.Fake<IPublishedElement>(),
-            CreateBlogPost("Current", DateTime.UnixEpoch, 1));
+        // Arrange
+        var element = A.Fake<IPublishedElement>();
+        var currentPost = CreateBlogPost("Current", DateTime.UnixEpoch, 1);
+        var component = CreateComponent();
 
+        // Act
+        var action = () => component.InvokeAsync(element, currentPost);
+
+        // Assert
         await action.ShouldThrowAsync<ArgumentNullException>();
     }
 
     [Fact]
     public async Task InvokeAsync_SearchResults_OrdersPostsAndMarksCurrentAsync() {
+        // Arrange
         var element = CreateSeriesElement("Series");
         var currentPost = CreateBlogPost("Current", new DateTime(2026, 6, 1), 2);
         var firstPost = CreateBlogPost("First", new DateTime(2026, 1, 1), 1);
+
         A.CallTo(() => _publishedContentQuery.Content(firstPost.Key)).Returns(firstPost);
         A.CallTo(() => _publishedContentQuery.Content(firstPost.Id)).Returns(firstPost);
         A.CallTo(() => _publishedContentQuery.Content(currentPost.Key)).Returns(currentPost);
         A.CallTo(() => _publishedContentQuery.Content(currentPost.Id)).Returns(currentPost);
         A.CallTo(() => _friendlyHelper.Url(A<IPublishedContent>._!, A<string?>._, A<UrlMode>._))
             .ReturnsLazily(call => $"https://example.com/{call.GetArgument<IPublishedContent>(0)!.Name}");
+
         A.CallTo(_searcher)
             .WithReturnType<Task<SearchResult>>()
             .Returns(new SearchResult(
@@ -45,8 +53,12 @@ public class BlogPostSeriesViewComponentTests {
                 [],
                 []));
 
-        var result = await CreateComponent().InvokeAsync(element, currentPost);
+        var component = CreateComponent();
 
+        // Act
+        var result = await component.InvokeAsync(element, currentPost);
+
+        // Assert
         var model = result.ShouldBeOfType<ViewViewComponentResult>()
             .ViewData!.Model.ShouldBeOfType<BlogPostSeriesViewModel>();
         model.Title.ShouldBe("Series");

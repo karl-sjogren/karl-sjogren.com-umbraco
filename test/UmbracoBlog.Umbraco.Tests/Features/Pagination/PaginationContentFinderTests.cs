@@ -32,11 +32,16 @@ public class PaginationContentFinderTests {
     [InlineData("/blog/PAGE-3/", "/blog", 3)]
     [InlineData("/page-4", "/", 4)]
     public async Task TryFindContent_PaginationRoute_SetsContentAndPageAsync(string path, string parentPath, int pageNumber) {
+        // Arrange
         var page = SetupPage(parentPath);
+
         var request = CreateRequest(path);
+        var finder = CreateFinder();
 
-        var found = await CreateFinder().TryFindContent(request);
+        // Act
+        var found = await finder.TryFindContent(request);
 
+        // Assert
         found.ShouldBeTrue();
         request.PublishedContent.ShouldBeSameAs(page);
         _httpContext.GetCurrentPage().ShouldBe(pageNumber);
@@ -45,13 +50,19 @@ public class PaginationContentFinderTests {
 
     [Fact]
     public async Task TryFindContent_DomainPath_ResolvesRelativeToDomainAsync() {
+        // Arrange
         var page = SetupPage("/blog", 42, "sv-SE");
+
         var request = CreateRequest("/sv/blog/page-2");
         request.SetDomain(new DomainAndUri(
             new Domain(1, "example.com/sv", 42, "sv-SE", false, 0), request.Uri));
 
-        var found = await CreateFinder().TryFindContent(request);
+        var finder = CreateFinder();
 
+        // Act
+        var found = await finder.TryFindContent(request);
+
+        // Assert
         found.ShouldBeTrue();
         request.PublishedContent.ShouldBeSameAs(page);
         _httpContext.GetCurrentPage().ShouldBe(2);
@@ -65,10 +76,14 @@ public class PaginationContentFinderTests {
     [InlineData("/blog/page-2/extra")]
     [InlineData("/blog/page-2147483648")]
     public async Task TryFindContent_InvalidPageRoute_DoesNotHandleRequestAsync(string path) {
+        // Arrange
         var request = CreateRequest(path);
+        var finder = CreateFinder();
 
-        var found = await CreateFinder().TryFindContent(request);
+        // Act
+        var found = await finder.TryFindContent(request);
 
+        // Assert
         found.ShouldBeFalse();
         request.PublishedContent.ShouldBeNull();
         _httpContext.IsPaginationRequest().ShouldBeFalse();
@@ -76,6 +91,8 @@ public class PaginationContentFinderTests {
 
     [Fact]
     public async Task TryFindContent_HttpContextUnavailable_DoesNotHandleRequestAsync() {
+        // Arrange
+        var request = CreateRequest("/blog/page-2");
         var finder = new PaginationContentFinder(
             _contextAccessor,
             new HttpContextAccessor(),
@@ -84,34 +101,49 @@ public class PaginationContentFinderTests {
             _routingSettings,
             NullLogger<PaginationContentFinder>.Instance);
 
-        var found = await finder.TryFindContent(CreateRequest("/blog/page-2"));
+        // Act
+        var found = await finder.TryFindContent(request);
 
+        // Assert
         found.ShouldBeFalse();
     }
 
     [Fact]
     public async Task TryFindContent_UmbracoContextUnavailable_DoesNotHandleRequestAsync() {
+        // Arrange
         IUmbracoContext? context = null;
         A.CallTo(() => _contextAccessor.TryGetUmbracoContext(out context))
             .Returns(false);
 
-        var found = await CreateFinder().TryFindContent(CreateRequest("/blog/page-2"));
+        var request = CreateRequest("/blog/page-2");
+        var finder = CreateFinder();
 
+        // Act
+        var found = await finder.TryFindContent(request);
+
+        // Assert
         found.ShouldBeFalse();
     }
 
     [Fact]
     public async Task TryFindContent_StrictDomainMatchingWithoutDomain_DoesNotHandleRequestAsync() {
+        // Arrange
         A.CallTo(() => _routingSettings.CurrentValue)
             .Returns(new WebRoutingSettings { UseStrictDomainMatching = true });
 
-        var found = await CreateFinder().TryFindContent(CreateRequest("/blog/page-2"));
+        var request = CreateRequest("/blog/page-2");
+        var finder = CreateFinder();
 
+        // Act
+        var found = await finder.TryFindContent(request);
+
+        // Assert
         found.ShouldBeFalse();
     }
 
     [Fact]
     public async Task TryFindContent_ParentRouteDoesNotResolve_DoesNotHandleRequestAsync() {
+        // Arrange
         A.CallTo(() => _documentUrlService.GetDocumentKeyByRoute(
                 "/blog",
                 A<string?>._,
@@ -119,13 +151,19 @@ public class PaginationContentFinderTests {
                 A<bool>._))
             .Returns((Guid?)null);
 
-        var found = await CreateFinder().TryFindContent(CreateRequest("/blog/page-2"));
+        var request = CreateRequest("/blog/page-2");
+        var finder = CreateFinder();
 
+        // Act
+        var found = await finder.TryFindContent(request);
+
+        // Assert
         found.ShouldBeFalse();
     }
 
     [Fact]
     public async Task TryFindContent_ResolvedContentIsMissing_DoesNotHandleRequestAsync() {
+        // Arrange
         A.CallTo(() => _documentUrlService.GetDocumentKeyByRoute(
                 "/blog",
                 A<string?>._,
@@ -135,20 +173,30 @@ public class PaginationContentFinderTests {
         A.CallTo(() => _contentCache.GetById(false, _pageKey))
             .Returns((IPublishedContent?)null);
 
-        var found = await CreateFinder().TryFindContent(CreateRequest("/blog/page-2"));
+        var request = CreateRequest("/blog/page-2");
+        var finder = CreateFinder();
 
+        // Act
+        var found = await finder.TryFindContent(request);
+
+        // Assert
         found.ShouldBeFalse();
         _httpContext.IsPaginationRequest().ShouldBeFalse();
     }
 
     [Fact]
     public async Task TryFindContent_Preview_UsesPreviewRoutesAndContentAsync() {
+        // Arrange
         A.CallTo(() => _umbracoContext.InPreviewMode).Returns(true);
         var page = SetupPage("/blog", preview: true);
+
         var request = CreateRequest("/blog/page-2");
+        var finder = CreateFinder();
 
-        var found = await CreateFinder().TryFindContent(request);
+        // Act
+        var found = await finder.TryFindContent(request);
 
+        // Assert
         found.ShouldBeTrue();
         request.PublishedContent.ShouldBeSameAs(page);
     }
@@ -159,7 +207,14 @@ public class PaginationContentFinderTests {
     [InlineData("pages-2", null)]
     [InlineData("page--2", null)]
     public void ParsePagePath_Value_ReturnsExpectedPage(string value, int? expected) {
-        CreateFinder().ParsePagePath(value).ShouldBe(expected);
+        // Arrange
+        var finder = CreateFinder();
+
+        // Act
+        var result = finder.ParsePagePath(value);
+
+        // Assert
+        result.ShouldBe(expected);
     }
 
     private PaginationContentFinder CreateFinder() => new(

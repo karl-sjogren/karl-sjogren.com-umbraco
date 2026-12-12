@@ -8,12 +8,16 @@ namespace UmbracoBlog.Umbraco.Tests.Mvc;
 public class ControllerFeatureConventionTests {
     [Fact]
     public void Apply_WhenCalledForNonFeature_ShouldNotSetFeatureName() {
+        // Arrange
         var builder = GetTypeBuilder("UmbracoBlog.Core.Controllers");
         var model = new ControllerModel(builder.CreateTypeInfo(), new List<object>());
 
         var convention = new ControllerFeatureConvention();
+
+        // Act
         convention.Apply(model);
 
+        // Assert
         model.Properties.Count.ShouldBe(1);
         model.Properties.Keys.ShouldContain("feature");
 
@@ -24,12 +28,16 @@ public class ControllerFeatureConventionTests {
 
     [Fact]
     public void Apply_WhenCalledForFeature_ShouldSetCorrectFeatureName() {
+        // Arrange
         var builder = GetTypeBuilder("UmbracoBlog.Umbraco.Features.Header");
         var model = new ControllerModel(builder.CreateTypeInfo(), new List<object>());
 
         var convention = new ControllerFeatureConvention();
+
+        // Act
         convention.Apply(model);
 
+        // Assert
         model.Properties.Count.ShouldBe(1);
         model.Properties.Keys.ShouldContain("feature");
 
