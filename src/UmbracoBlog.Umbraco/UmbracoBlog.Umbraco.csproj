@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <PackageReference Include="RobotsTxtCore" />
+    <PackageReference Include="Schema.NET" />
     <PackageReference Include="Shorthand.UmbracoCodeFirst" />
     <PackageReference Include="Shorthand.UmbracoSearchTools" />
     <PackageReference Include="Shorthand.Vite" />
