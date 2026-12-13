@@ -41,6 +41,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@lit-labs/ssr-dom-shim@npm:^1.5.0":
+  version: 1.6.0
+  resolution: "@lit-labs/ssr-dom-shim@npm:1.6.0"
+  checksum: 10/144432432e1749c4878a59baf41b2afaadef565675d64b2a8e088c6f54e36f26f67ef43aa93e49d3e6dd38a5e27c41059e981c33accdb4e8c6d47c1048696b80
+  languageName: node
+  linkType: hard
+
+"@lit/reactive-element@npm:^2.1.0":
+  version: 2.1.2
+  resolution: "@lit/reactive-element@npm:2.1.2"
+  dependencies:
+    "@lit-labs/ssr-dom-shim": "npm:^1.5.0"
+  checksum: 10/91ae952d34fba51ac4936f7d6b3a4300e48a54a9e7c77c8747a08148124a2a9a52cd057db059eff8424ae43c6fa342275550793e6ecfc0054bce8286df4214cb
+  languageName: node
+  linkType: hard
+
 "@oxc-project/types@npm:0.161.0, @oxc-project/types@npm:=0.161.0":
   version: 0.161.0
   resolution: "@oxc-project/types@npm:0.161.0"
@@ -221,6 +237,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/trusted-types@npm:^2.0.2":
+  version: 2.0.7
+  resolution: "@types/trusted-types@npm:2.0.7"
+  checksum: 10/8e4202766a65877efcf5d5a41b7dd458480b36195e580a3b1085ad21e948bc417d55d6f8af1fd2a7ad008015d4117d5fdfe432731157da3c68678487174e4ba3
+  languageName: node
+  linkType: hard
+
 "@typescript/typescript-aix-ppc64@npm:7.0.2":
   version: 7.0.2
   resolution: "@typescript/typescript-aix-ppc64@npm:7.0.2"
@@ -358,6 +381,38 @@ __metadata:
   version: 7.0.2
   resolution: "@typescript/typescript-win32-x64@npm:7.0.2"
   conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@umbraco-cms/backoffice@npm:^19.0.0":
+  version: 19.0.0
+  resolution: "@umbraco-cms/backoffice@npm:19.0.0"
+  peerDependencies:
+    "@heximal/expressions": ">=0.1.5 <1.0.0"
+    "@hey-api/openapi-ts": ">=0.99.0 <1.0.0"
+    "@microsoft/signalr": ^11.0.0
+    "@tiptap/core": ^3.35.1
+    "@tiptap/extension-image": ^3.35.1
+    "@tiptap/extension-subscript": ^3.35.1
+    "@tiptap/extension-superscript": ^3.35.1
+    "@tiptap/extension-table": ^3.35.1
+    "@tiptap/extension-text-align": ^3.35.1
+    "@tiptap/extension-text-style": ^3.35.1
+    "@tiptap/extensions": ^3.35.1
+    "@tiptap/pm": ^3.35.1
+    "@tiptap/starter-kit": ^3.35.1
+    "@types/diff": ^7.0.2
+    "@umbraco-ui/uui": ^2.2.1
+    diff: ^9.0.0
+    dompurify: ^3.5.0
+    element-internals-polyfill: ^3.0.2
+    lit: ^3.3.1
+    luxon: ^3.7.2
+    marked: ^18.3.0
+    monaco-editor: ">=0.55.1 <1.0.0"
+    rxjs: ^7.8.2
+    uuid: ^14.0.3
+  checksum: 10/a31d846fff29e47321419e814150cd84539e00b089c3b71414fee5a2565734e169f3e186d0685330437ee3d65173195d7317dc6b0c147214918ad1c82ed8b33e
   languageName: node
   linkType: hard
 
@@ -739,6 +794,37 @@ __metadata:
   languageName: node
   linkType: hard
 
+"lit-element@npm:^4.2.0":
+  version: 4.2.2
+  resolution: "lit-element@npm:4.2.2"
+  dependencies:
+    "@lit-labs/ssr-dom-shim": "npm:^1.5.0"
+    "@lit/reactive-element": "npm:^2.1.0"
+    lit-html: "npm:^3.3.0"
+  checksum: 10/268705c5a88c68ceeffb4dc871ffa7a9e5b5405b4907bc408cdc3336ea865b1690b4f4a34155af287200cc0737933c25326ed6816fa2c040b747925717bc21a6
+  languageName: node
+  linkType: hard
+
+"lit-html@npm:^3.3.0":
+  version: 3.3.3
+  resolution: "lit-html@npm:3.3.3"
+  dependencies:
+    "@types/trusted-types": "npm:^2.0.2"
+  checksum: 10/d8fc4ccd983ad5c32e5efa98687e6be90dbfb29863ecda124d18452545854fdd97c8b06679182d8fbb2324e5db9ba1e210724e1d3e279545357b031e94ec9139
+  languageName: node
+  linkType: hard
+
+"lit@npm:^3.3.1":
+  version: 3.3.3
+  resolution: "lit@npm:3.3.3"
+  dependencies:
+    "@lit/reactive-element": "npm:^2.1.0"
+    lit-element: "npm:^4.2.0"
+    lit-html: "npm:^3.3.0"
+  checksum: 10/238a6574447f6499b7a4c6e30a4da89907b095ea48d6291fb1de570e937745b84550ced459f9c51632c3010c964403e2d6ebe65caf1500f03779b6049f229f12
+  languageName: node
+  linkType: hard
+
 "lru-cache@npm:^11.6.0":
   version: 11.6.0
   resolution: "lru-cache@npm:11.6.0"
@@ -950,7 +1036,9 @@ __metadata:
   resolution: "shorthand-umbraco-analytics@workspace:."
   dependencies:
     "@types/jsdom": "npm:^28.0.0"
+    "@umbraco-cms/backoffice": "npm:^19.0.0"
     jsdom: "npm:^31.0.1"
+    lit: "npm:^3.3.1"
     typescript: "npm:^7.0.2"
     vite: "npm:^8.4.2"
     vitest: "npm:^5.1.2"
