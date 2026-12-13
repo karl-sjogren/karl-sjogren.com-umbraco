@@ -50,6 +50,7 @@ public static partial class IUmbracoBuilderExtensions {
             builder.Services.AddSingleton<TrackerScriptEndpoint>();
             builder.Services.TryAddSingleton(TimeProvider.System);
 
+            builder.Services.AddHostedService<AnalyticsCleanupBackgroundService>();
             builder.Services.AddHostedService<AnalyticsWriterBackgroundService>();
 
             builder.Services.Configure<UmbracoPipelineOptions>(options => options.AddFilter(new UmbracoPipelineFilter("ShorthandUmbracoAnalytics") {

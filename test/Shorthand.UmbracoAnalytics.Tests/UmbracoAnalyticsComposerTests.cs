@@ -64,6 +64,7 @@ public class UmbracoAnalyticsComposerTests {
 
         // Assert
         services.ShouldContain(x => x.ServiceType == typeof(IHostedService) && x.ImplementationType == typeof(AnalyticsWriterBackgroundService));
+        services.ShouldContain(x => x.ServiceType == typeof(IHostedService) && x.ImplementationType == typeof(AnalyticsCleanupBackgroundService));
 
         using var serviceProvider = services.BuildServiceProvider();
         var pipelineOptions = serviceProvider.GetRequiredService<IOptions<UmbracoPipelineOptions>>().Value;

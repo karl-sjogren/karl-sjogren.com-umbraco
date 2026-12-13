@@ -64,6 +64,23 @@ updates:
     open-pull-requests-limit: 5
 
   - package-ecosystem: "npm"
+    directory: "/src/Shorthand.UmbracoAnalytics/Client/"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 5
+    groups:
+      vite:
+        patterns:
+          - "vite"
+          - "vite-*"
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+          - "jsdom"
+          - "@types/jsdom"
+
+  - package-ecosystem: "npm"
     directory: "/src/UmbracoBlog.Frontend/"
     schedule:
       interval: "daily"
