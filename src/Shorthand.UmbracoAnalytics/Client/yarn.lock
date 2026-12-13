@@ -209,15 +209,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/jsdom@npm:^28.0.0":
-  version: 28.0.3
-  resolution: "@types/jsdom@npm:28.0.3"
+"@types/jsdom@npm:^30.0.0":
+  version: 30.0.0
+  resolution: "@types/jsdom@npm:30.0.0"
   dependencies:
     "@types/node": "npm:*"
     "@types/tough-cookie": "npm:*"
     parse5: "npm:^8.0.0"
-    undici-types: "npm:^7.21.0"
-  checksum: 10/a98a86449245372a1c02fee45299bef8eae9bdebe22863e02f785f05fd1f27c51c381aefe72054247994612f94ee0f45520a6eaa32c5d91d36639d208b578e87
+    undici-types: "npm:^8.9.0"
+  checksum: 10/f430fe309267733e6df8fecdc9724ffd035cee2da21f504e21cf6e879fb91796b56b96794bdec5e134cdb025be63292e258dca25fe7059861b60542b220a86f5
   languageName: node
   linkType: hard
 
@@ -1035,7 +1035,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "shorthand-umbraco-analytics@workspace:."
   dependencies:
-    "@types/jsdom": "npm:^28.0.0"
+    "@types/jsdom": "npm:^30.0.0"
     "@umbraco-cms/backoffice": "npm:^19.0.0"
     jsdom: "npm:^31.0.1"
     lit: "npm:^3.3.1"
@@ -1268,10 +1268,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici-types@npm:^7.21.0":
-  version: 7.30.5
-  resolution: "undici-types@npm:7.30.5"
-  checksum: 10/0d3a8bf16d045951de4274d95a89ca672a32c19706414132ff2e44fa6dcae0279cba478f13f12c60e4a396f464912305fd19313e8a6e8e6812cf2545b23e7d2b
+"undici-types@npm:^8.9.0":
+  version: 8.14.1
+  resolution: "undici-types@npm:8.14.1"
+  checksum: 10/8ac01cbdd17a20433a6695d3ff9287b23816d0ea4f68d03e363310517585f28a9bf0a26781eafde5898329a55b657cf5e6ce0f3787da42375a3316e7926d0ab2
   languageName: node
   linkType: hard
 
