@@ -10,12 +10,14 @@ namespace UmbracoBlog.Umbraco.Features.BlogPost;
 public class BlogPostController : RenderController {
     private readonly IBlogPostSimilarPostsService _blogPostSimilarPostsService;
     private readonly IFriendlyPublishedContentHelper _friendlyPublishedContentHelper;
+    private readonly IReadingTimeCalculator _readingTimeCalculator;
     private readonly ILayoutViewModelFactory _layoutViewModelFactory;
     private readonly ILogger<BlogPostController> _logger;
 
     public BlogPostController(
             IBlogPostSimilarPostsService blogPostSimilarPostsService,
             IFriendlyPublishedContentHelper friendlyPublishedContentHelper,
+            IReadingTimeCalculator readingTimeCalculator,
             ILayoutViewModelFactory layoutViewModelFactory,
             ICompositeViewEngine compositeViewEngine,
             IUmbracoContextAccessor umbracoContextAccessor,
@@ -23,6 +25,7 @@ public class BlogPostController : RenderController {
         : base(logger, compositeViewEngine, umbracoContextAccessor) {
         _blogPostSimilarPostsService = blogPostSimilarPostsService;
         _friendlyPublishedContentHelper = friendlyPublishedContentHelper;
+        _readingTimeCalculator = readingTimeCalculator;
         _layoutViewModelFactory = layoutViewModelFactory;
         _logger = logger;
     }
@@ -34,8 +37,9 @@ public class BlogPostController : RenderController {
         }
 
         var similarViewModels = GetSimilarPostViewModels(blogPost);
+        var readingTime = _readingTimeCalculator.Calculate(blogPost.MainContent);
 
-        var viewModel = new BlogPostViewModel(blogPost, similarViewModels);
+        var viewModel = new BlogPostViewModel(blogPost, similarViewModels, readingTime);
 
         var layoutViewModel = _layoutViewModelFactory.Create(viewModel, blogPost);
         return View(layoutViewModel);

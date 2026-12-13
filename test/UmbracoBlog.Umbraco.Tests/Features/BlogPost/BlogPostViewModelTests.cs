@@ -13,10 +13,11 @@ public class BlogPostViewModelTests {
         var posts = new List<BlogPostSimilarPostViewModel>();
 
         // Act
-        var viewModel = new BlogPostViewModel(content, posts);
+        var viewModel = new BlogPostViewModel(content, posts, TimeSpan.FromMinutes(5));
 
         // Assert
         viewModel.Content.ShouldBeSameAs(content);
         viewModel.SimilarPosts.ShouldBeSameAs(posts);
+        viewModel.ReadingTime.ShouldBe(TimeSpan.FromMinutes(5));
     }
 }

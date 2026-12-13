@@ -4,18 +4,21 @@ using UmbracoBlog.Core.Contracts;
 namespace UmbracoBlog.Umbraco.Features.NotFoundPage;
 
 public class NotFoundPageContentFinder : IContentLastChanceFinder {
-    private readonly ISiteSettingsHelper _siteSettingsHelper;
+    private readonly IServiceScopeFactory _serviceScopeFactory;
     private readonly ILogger<NotFoundPageContentFinder> _logger;
 
     public NotFoundPageContentFinder(
-            ISiteSettingsHelper siteSettingsHelper,
+            IServiceScopeFactory serviceScopeFactory,
             ILogger<NotFoundPageContentFinder> logger) {
-        _siteSettingsHelper = siteSettingsHelper;
+        _serviceScopeFactory = serviceScopeFactory;
         _logger = logger;
     }
 
     public Task<bool> TryFindContent(IPublishedRequestBuilder request) {
-        var siteSettings = _siteSettingsHelper.GetSiteSettings();
+        using var scope = _serviceScopeFactory.CreateScope();
+        var siteSettingsHelper = scope.ServiceProvider.GetRequiredService<ISiteSettingsHelper>();
+
+        var siteSettings = siteSettingsHelper.GetSiteSettings();
 
         if(siteSettings is null) {
             return Task.FromResult(false);

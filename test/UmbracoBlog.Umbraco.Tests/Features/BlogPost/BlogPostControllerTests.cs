@@ -1,13 +1,58 @@
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.Mvc.ViewEngines;
 using Shorthand.UmbracoHelpers;
+using Umbraco.Cms.Core.Models.Blocks;
 using Umbraco.Cms.Core.Models.PublishedContent;
+using Umbraco.Cms.Core.Routing;
 using Umbraco.Cms.Core.Web;
+using Umbraco.Cms.Web.Common.Routing;
 using UmbracoBlog.Core.Contracts;
 using UmbracoBlog.Umbraco.Features.BlogPost;
 
 namespace UmbracoBlog.Umbraco.Tests.Features.BlogPost;
 
 public class BlogPostControllerTests {
+    [Fact]
+    public void Index_BlogPost_PassesReadingTimeToViewModel() {
+        // Arrange
+        var mainContent = new BlockListModel([]);
+        var blogPost = CreateBlogPost("Current", DateTime.UnixEpoch, mainContent);
+
+        var readingTimeCalculator = A.Fake<IReadingTimeCalculator>();
+        A.CallTo(() => readingTimeCalculator.Calculate(mainContent))
+            .Returns(TimeSpan.FromMinutes(7));
+
+        BlogPostViewModel? capturedViewModel = null;
+        var layoutViewModelFactory = A.Fake<ILayoutViewModelFactory>();
+        A.CallTo(() => layoutViewModelFactory.Create(A<BlogPostViewModel>._, blogPost))
+            .Invokes((BlogPostViewModel viewModel, IPublishedContent _) => capturedViewModel = viewModel);
+
+        var publishedRequest = A.Fake<IPublishedRequest>();
+        A.CallTo(() => publishedRequest.PublishedContent).Returns(blogPost);
+        var httpContext = new DefaultHttpContext();
+        httpContext.Features.Set(new UmbracoRouteValues(publishedRequest, new ControllerActionDescriptor()));
+
+        var controller = new BlogPostController(
+            A.Fake<IBlogPostSimilarPostsService>(),
+            A.Fake<IFriendlyPublishedContentHelper>(),
+            readingTimeCalculator,
+            layoutViewModelFactory,
+            A.Fake<ICompositeViewEngine>(),
+            A.Fake<IUmbracoContextAccessor>(),
+            NullLogger<BlogPostController>.Instance) {
+            ControllerContext = new ControllerContext { HttpContext = httpContext }
+        };
+
+        // Act
+        controller.Index();
+
+        // Assert
+        capturedViewModel.ShouldNotBeNull();
+        capturedViewModel.ReadingTime.ShouldBe(TimeSpan.FromMinutes(7));
+    }
+
     [Fact]
     public void GetSimilarPostViewModels_SimilarPosts_MapsTitleDateAndUrl() {
         // Arrange
@@ -27,6 +72,7 @@ public class BlogPostControllerTests {
         var controller = new BlogPostController(
             similarService,
             friendlyHelper,
+            A.Fake<IReadingTimeCalculator>(),
             A.Fake<ILayoutViewModelFactory>(),
             A.Fake<ICompositeViewEngine>(),
             A.Fake<IUmbracoContextAccessor>(),
@@ -64,6 +110,7 @@ public class BlogPostControllerTests {
         var controller = new BlogPostController(
             similarService,
             friendlyHelper,
+            A.Fake<IReadingTimeCalculator>(),
             A.Fake<ILayoutViewModelFactory>(),
             A.Fake<ICompositeViewEngine>(),
             A.Fake<IUmbracoContextAccessor>(),
@@ -83,14 +130,22 @@ public class BlogPostControllerTests {
             "https://example.com/additional"));
     }
 
-    private static Core.Documents.BlogPost CreateBlogPost(string name, DateTime publishDate) {
+    private static Core.Documents.BlogPost CreateBlogPost(string name, DateTime publishDate, BlockListModel? mainContent = null) {
         var content = A.Fake<IPublishedContent>();
         A.CallTo(() => content.Name).Returns(name);
-        var property = A.Fake<IPublishedProperty>();
-        A.CallTo(() => content.GetProperty(Core.Documents.BlogPost.PropertyAliases.PublishDate))
-            .Returns(property);
-        A.CallTo(() => property.HasValue(A<string?>._, A<string?>._)).Returns(true);
-        A.CallTo(() => property.GetValue(A<string?>._, A<string?>._)).Returns(publishDate);
+        SetupProperty(content, Core.Documents.BlogPost.PropertyAliases.PublishDate, publishDate);
+
+        if(mainContent is not null) {
+            SetupProperty(content, Core.Documents.BlogPost.PropertyAliases.MainContent, mainContent);
+        }
+
         return new Core.Documents.BlogPost(content, A.Fake<IPublishedValueFallback>());
+    }
+
+    private static void SetupProperty(IPublishedElement element, string alias, object value) {
+        var property = A.Fake<IPublishedProperty>();
+        A.CallTo(() => element.GetProperty(alias)).Returns(property);
+        A.CallTo(() => property.HasValue(A<string?>._, A<string?>._)).Returns(true);
+        A.CallTo(() => property.GetValue(A<string?>._, A<string?>._)).Returns(value);
     }
 }

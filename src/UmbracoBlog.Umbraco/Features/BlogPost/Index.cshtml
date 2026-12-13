@@ -7,6 +7,7 @@
         <h2>@Model.ViewModel.Content.MainHeading</h2>
         <div class="blog-post-meta">
             <span class="published"> <i class="fa fa-calendar"></i> <time datetime="@Model.ViewModel.Content.PublishDate.ToString("yyyy-MM-dd")">@Model.ViewModel.Content.PublishDate.ToString("MMMM dd, yyyy")</time> </span>
+            <span class="reading-time"> <i class="fas fa-clock"></i> @((int)Model.ViewModel.ReadingTime.TotalMinutes) min read </span>
 
             @if(Model.ViewModel.Content.Tags?.Any() == true) {
                 <div class="tags">

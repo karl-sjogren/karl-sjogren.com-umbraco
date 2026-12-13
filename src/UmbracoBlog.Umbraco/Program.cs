@@ -38,6 +38,7 @@ builder.Services.AddScoped<IElementHelper, ElementHelper>();
 builder.Services.AddScoped<IImageHelper, ImageHelper>();
 builder.Services.AddScoped<IImageUrlService, ImageUrlService>();
 builder.Services.AddScoped<ILayoutViewModelFactory, LayoutViewModelFactory>();
+builder.Services.AddScoped<IReadingTimeCalculator, ReadingTimeCalculator>();
 builder.Services.AddScoped<ISiteSettingsHelper, SiteSettingsHelper>();
 
 builder.Services.Configure<StaticFileOptions>(options => {

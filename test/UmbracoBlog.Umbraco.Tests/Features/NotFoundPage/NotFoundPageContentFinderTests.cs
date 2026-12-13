@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.Routing;
 using Umbraco.Cms.Core.Services;
@@ -8,6 +9,7 @@ namespace UmbracoBlog.Umbraco.Tests.Features.NotFoundPage;
 
 public class NotFoundPageContentFinderTests {
     private readonly ISiteSettingsHelper _siteSettingsHelper = A.Fake<ISiteSettingsHelper>();
+    private int _siteSettingsHelperResolveCount;
 
     [Fact]
     public async Task TryFindContent_NotFoundPageConfigured_SetsContentAndStatusAsync() {
@@ -75,10 +77,34 @@ public class NotFoundPageContentFinderTests {
         request.PublishedContent.ShouldBeNull();
     }
 
-    private NotFoundPageContentFinder CreateFinder() =>
-        new(
-            _siteSettingsHelper,
+    [Fact]
+    public async Task TryFindContent_MultipleRequests_ResolvesHelperFromNewScopeEachTimeAsync() {
+        // Arrange
+        A.CallTo(() => _siteSettingsHelper.GetSiteSettings()).Returns(null);
+
+        var finder = CreateFinder();
+
+        // Act
+        await finder.TryFindContent(CreateRequest());
+        await finder.TryFindContent(CreateRequest());
+
+        // Assert
+        _siteSettingsHelperResolveCount.ShouldBe(2);
+    }
+
+    private NotFoundPageContentFinder CreateFinder() {
+        var services = new ServiceCollection();
+        services.AddScoped(_ => {
+            _siteSettingsHelperResolveCount++;
+            return _siteSettingsHelper;
+        });
+
+        var serviceProvider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
+
+        return new NotFoundPageContentFinder(
+            serviceProvider.GetRequiredService<IServiceScopeFactory>(),
             NullLogger<NotFoundPageContentFinder>.Instance);
+    }
 
     private static Core.Elements.SiteSettingsElement CreateSiteSettings(IPublishedContent? notFoundPage) {
         var element = A.Fake<IPublishedElement>();
