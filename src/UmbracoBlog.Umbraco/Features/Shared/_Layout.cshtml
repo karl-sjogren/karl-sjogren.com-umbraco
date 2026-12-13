@@ -134,6 +134,7 @@
         </main>
 
         <script src="@await Vite.GetAssetUrlAsync("scripts/index.mjs")" type="module" nonce="@Context.GetCspNonce()"></script>
+        <umbraco-analytics-script nonce="@Context.GetCspNonce()" />
 
         @RenderSection("Scripts", required: false)
     </body>
