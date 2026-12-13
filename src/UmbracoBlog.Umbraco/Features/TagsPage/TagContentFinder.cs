@@ -34,18 +34,10 @@ public class TagContentFinder : IContentFinder {
             return Task.FromResult(false);
         }
 
-        var path = request.Domain == null
-            ? request.AbsolutePathDecoded
-            : DomainUtilities.PathRelativeToDomain(request.Domain.Uri, request.AbsolutePathDecoded);
-
-        path = path.TrimEnd('/');
-        var lastSlash = path.LastIndexOf('/', StringComparison.Ordinal);
-        if(lastSlash < 0 || path.EndsWith('/', StringComparison.Ordinal)) {
+        if(!TagsPagePath.TrySplit(request.AbsolutePathDecoded, request.Domain, out var parentPath, out var tag)) {
             return Task.FromResult(false);
         }
 
-        var tag = path[(lastSlash + 1)..];
-        var parentPath = lastSlash == 0 ? "/" : path[..lastSlash];
         var key = _documentUrlService.GetDocumentKeyByRoute(parentPath, request.Culture, request.Domain?.ContentId, umbracoContext.InPreviewMode);
         if(key == null) {
             return Task.FromResult(false);
