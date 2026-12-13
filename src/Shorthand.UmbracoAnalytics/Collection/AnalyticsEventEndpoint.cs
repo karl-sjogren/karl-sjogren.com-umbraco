@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Text.Json;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Http;
@@ -9,8 +10,6 @@ internal sealed class AnalyticsEventEndpoint : IDisposable {
     internal const int MaxBodyLength = 2048;
     internal const int MaxPathLength = 512;
     internal const int MaxEventsPerMinute = 60;
-
-    private static readonly JsonSerializerOptions _serializerOptions = new(JsonSerializerDefaults.Web);
 
     private readonly IAnalyticsEventQueue _queue;
     private readonly IClientIpResolver _clientIpResolver;
@@ -51,12 +50,20 @@ internal sealed class AnalyticsEventEndpoint : IDisposable {
             return Results.NoContent();
         }
 
-        var body = await ReadBodyAsync(request, cancellationToken);
-        if(body is null) {
-            return Results.StatusCode(StatusCodes.Status413PayloadTooLarge);
+        // The body is parsed straight from pooled UTF-8 bytes, so a request allocates little more than the parsed event
+        var buffer = ArrayPool<byte>.Shared.Rent(MaxBodyLength + 1);
+        AnalyticsEventRequest? eventRequest;
+        try {
+            var length = await ReadBodyAsync(request, buffer, cancellationToken);
+            if(length is null) {
+                return Results.StatusCode(StatusCodes.Status413PayloadTooLarge);
+            }
+
+            eventRequest = Deserialize(buffer.AsSpan(0, length.Value));
+        } finally {
+            ArrayPool<byte>.Shared.Return(buffer);
         }
 
-        var eventRequest = Deserialize(body);
         if(eventRequest is null || !TryGetEventType(eventRequest, out var eventType) || !IsValidPath(eventRequest.Path)) {
             return Results.BadRequest();
         }
@@ -136,21 +143,21 @@ internal sealed class AnalyticsEventEndpoint : IDisposable {
         && !path.Contains('?', StringComparison.Ordinal)
         && !path.Contains('#', StringComparison.Ordinal);
 
-    private static async Task<string?> ReadBodyAsync(HttpRequest request, CancellationToken cancellationToken) {
+    // Returns the number of bytes read, or null when the body is larger than MaxBodyLength
+    private static async Task<int?> ReadBodyAsync(HttpRequest request, byte[] buffer, CancellationToken cancellationToken) {
         if(request.ContentLength > MaxBodyLength) {
             return null;
         }
 
-        var buffer = new char[MaxBodyLength + 1];
-        using var reader = new StreamReader(request.Body);
-        var length = await reader.ReadBlockAsync(buffer.AsMemory(), cancellationToken);
+        // Reading one byte past the limit tells a body of exactly MaxBodyLength apart from a larger one
+        var length = await request.Body.ReadAtLeastAsync(buffer.AsMemory(0, MaxBodyLength + 1), MaxBodyLength + 1, throwOnEndOfStream: false, cancellationToken);
 
-        return length > MaxBodyLength ? null : new string(buffer, 0, length);
+        return length > MaxBodyLength ? null : length;
     }
 
-    private static AnalyticsEventRequest? Deserialize(string body) {
+    private static AnalyticsEventRequest? Deserialize(ReadOnlySpan<byte> body) {
         try {
-            return JsonSerializer.Deserialize<AnalyticsEventRequest>(body, _serializerOptions);
+            return JsonSerializer.Deserialize(body, AnalyticsJsonSerializerContext.Default.AnalyticsEventRequest);
         } catch(JsonException) {
             return null;
         }

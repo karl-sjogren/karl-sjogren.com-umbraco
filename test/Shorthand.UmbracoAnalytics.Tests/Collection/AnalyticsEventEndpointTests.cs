@@ -203,6 +203,20 @@ public sealed class AnalyticsEventEndpointTests : IDisposable {
     }
 
     [Fact]
+    public async Task HandleAsync_BodyExactlyAtLimit_AcceptsEventAsync() {
+        // Arrange
+        var json = """{"type":"pageview","path":"/"}""";
+        var httpContext = CreateHttpContext(json.PadRight(AnalyticsEventEndpoint.MaxBodyLength));
+        httpContext.Request.ContentLength = null;
+
+        // Act
+        var result = await _endpoint.HandleAsync(httpContext, TestCancellationToken);
+
+        // Assert
+        GetStatusCode(result).ShouldBe(StatusCodes.Status202Accepted);
+    }
+
+    [Fact]
     public async Task HandleAsync_TooManyEventsFromOneVisitor_ReturnsTooManyRequestsAsync() {
         // Arrange
         for(var i = 0; i < AnalyticsEventEndpoint.MaxEventsPerMinute; i++) {
