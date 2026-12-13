@@ -29,4 +29,9 @@
     <Content Remove="Client\**" />
     <None Include="Client\public\umbraco-package.json" Pack="false" />
   </ItemGroup>
+
+  <ItemGroup>
+    <!-- Built by the client's tracker build. Without it the script endpoint returns 404 -->
+    <EmbeddedResource Include="Resources\tracker.js" LogicalName="Shorthand.UmbracoAnalytics.tracker.js" Condition="Exists('Resources\tracker.js')" />
+  </ItemGroup>
 </Project>

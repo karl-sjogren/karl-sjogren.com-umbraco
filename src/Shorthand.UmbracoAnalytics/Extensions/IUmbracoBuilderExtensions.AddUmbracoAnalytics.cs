@@ -1,10 +1,14 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
+using Shorthand.UmbracoAnalytics.Collection;
 using Shorthand.UmbracoAnalytics.Data;
+using Shorthand.UmbracoAnalytics.Processing;
 using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Cms.Core.Notifications;
 using Umbraco.Cms.Persistence.EFCore;
+using Umbraco.Cms.Web.Common.ApplicationBuilder;
 using Umbraco.Extensions;
 
 namespace Shorthand.UmbracoAnalytics.Extensions;
@@ -32,7 +36,20 @@ public static partial class IUmbracoBuilderExtensions {
                 },
                 shareUmbracoConnection: true);
 
+            builder.Services.AddSingleton<AnalyticsEventEndpoint>();
             builder.Services.AddSingleton<IAnalyticsDbContextExecutor, UmbracoAnalyticsDbContextExecutor>();
+            builder.Services.AddSingleton<IAnalyticsEventQueue, AnalyticsEventQueue>();
+            builder.Services.AddSingleton<IClientIpResolver, ClientIpResolver>();
+            builder.Services.AddSingleton<IDailySaltProvider, DailySaltProvider>();
+            builder.Services.AddSingleton<ISessionTracker, SessionTracker>();
+            builder.Services.AddSingleton<TrackerScriptEndpoint>();
+            builder.Services.TryAddSingleton(TimeProvider.System);
+
+            builder.Services.AddHostedService<AnalyticsWriterBackgroundService>();
+
+            builder.Services.Configure<UmbracoPipelineOptions>(options => options.AddFilter(new UmbracoPipelineFilter("ShorthandUmbracoAnalytics") {
+                PreMapEndpoints = endpoints => endpoints.MapUmbracoAnalytics()
+            }));
 
             builder.AddNotificationAsyncHandler<UmbracoApplicationStartingNotification, MigrateAnalyticsDatabaseHandler>();
 

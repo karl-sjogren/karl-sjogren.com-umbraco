@@ -39,4 +39,7 @@ public class UmbracoAnalyticsOptions {
 
     internal TimeZoneInfo GetTimeZone() =>
         TimeZoneInfo.FindSystemTimeZoneById(TimeZone);
+
+    internal DateOnly GetLocalDay(DateTimeOffset timestamp) =>
+        DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(timestamp, GetTimeZone()).DateTime);
 }

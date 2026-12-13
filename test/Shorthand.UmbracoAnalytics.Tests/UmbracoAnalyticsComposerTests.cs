@@ -1,10 +1,14 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
+using Shorthand.UmbracoAnalytics.Collection;
 using Shorthand.UmbracoAnalytics.Data;
+using Shorthand.UmbracoAnalytics.Processing;
 using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Cms.Core.Events;
 using Umbraco.Cms.Core.Notifications;
+using Umbraco.Cms.Web.Common.ApplicationBuilder;
 
 namespace Shorthand.UmbracoAnalytics.Tests;
 
@@ -26,6 +30,42 @@ public class UmbracoAnalyticsComposerTests {
         services.ShouldContain(x =>
             x.ServiceType == typeof(INotificationAsyncHandler<UmbracoApplicationStartingNotification>)
             && x.ImplementationType == typeof(MigrateAnalyticsDatabaseHandler));
+    }
+
+    [Theory]
+    [InlineData(typeof(IAnalyticsEventQueue), typeof(AnalyticsEventQueue))]
+    [InlineData(typeof(IClientIpResolver), typeof(ClientIpResolver))]
+    [InlineData(typeof(IDailySaltProvider), typeof(DailySaltProvider))]
+    [InlineData(typeof(ISessionTracker), typeof(SessionTracker))]
+    [InlineData(typeof(AnalyticsEventEndpoint), typeof(AnalyticsEventEndpoint))]
+    [InlineData(typeof(TrackerScriptEndpoint), typeof(TrackerScriptEndpoint))]
+    public void Compose_Always_RegistersCollectionServicesAsSingletons(Type serviceType, Type implementationType) {
+        // Arrange
+        var services = new ServiceCollection();
+
+        // Act
+        Compose(services, []);
+
+        // Assert
+        var descriptor = services.Single(x => x.ServiceType == serviceType);
+        descriptor.ImplementationType.ShouldBe(implementationType);
+        descriptor.Lifetime.ShouldBe(ServiceLifetime.Singleton);
+    }
+
+    [Fact]
+    public void Compose_Always_RegistersWriterAndPipelineFilter() {
+        // Arrange
+        var services = new ServiceCollection();
+
+        // Act
+        Compose(services, []);
+
+        // Assert
+        services.ShouldContain(x => x.ServiceType == typeof(IHostedService) && x.ImplementationType == typeof(AnalyticsWriterBackgroundService));
+
+        using var serviceProvider = services.BuildServiceProvider();
+        var pipelineOptions = serviceProvider.GetRequiredService<IOptions<UmbracoPipelineOptions>>().Value;
+        pipelineOptions.PipelineFilters.ShouldContain(x => x.Name == "ShorthandUmbracoAnalytics");
     }
 
     [Fact]
