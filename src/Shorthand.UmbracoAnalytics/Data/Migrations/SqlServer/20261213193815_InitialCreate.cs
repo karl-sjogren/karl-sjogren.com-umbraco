@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Shorthand.UmbracoAnalytics.Data.Migrations.SqlServer;
 
 /// <inheritdoc />
-public partial class _20261213192549_InitialCreate : Migration
+public partial class _20261213193815_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -34,6 +34,7 @@ public partial class _20261213192549_InitialCreate : Migration
                 Day = table.Column<DateOnly>(type: "date", nullable: false),
                 StartedAt = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
                 LastSeenAt = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
+                DurationSeconds = table.Column<int>(type: "int", nullable: false),
                 EntryPath = table.Column<string>(type: "nvarchar(512)", maxLength: 512, nullable: false),
                 ExitPath = table.Column<string>(type: "nvarchar(512)", maxLength: 512, nullable: false),
                 PageviewCount = table.Column<int>(type: "int", nullable: false),

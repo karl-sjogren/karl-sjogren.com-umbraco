@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using Shorthand.UmbracoAnalytics.Collection;
 using Shorthand.UmbracoAnalytics.Data;
 using Shorthand.UmbracoAnalytics.Processing;
+using Shorthand.UmbracoAnalytics.Reporting;
 using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Cms.Core.Events;
 using Umbraco.Cms.Core.Notifications;
@@ -36,6 +37,7 @@ public class UmbracoAnalyticsComposerTests {
     [InlineData(typeof(IAnalyticsEventQueue), typeof(AnalyticsEventQueue))]
     [InlineData(typeof(IClientIpResolver), typeof(ClientIpResolver))]
     [InlineData(typeof(IDailySaltProvider), typeof(DailySaltProvider))]
+    [InlineData(typeof(IAnalyticsQueryService), typeof(AnalyticsQueryService))]
     [InlineData(typeof(ISessionTracker), typeof(SessionTracker))]
     [InlineData(typeof(AnalyticsEventEndpoint), typeof(AnalyticsEventEndpoint))]
     [InlineData(typeof(TrackerScriptEndpoint), typeof(TrackerScriptEndpoint))]

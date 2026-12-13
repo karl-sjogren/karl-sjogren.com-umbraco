@@ -12,8 +12,8 @@ using Shorthand.UmbracoAnalytics.Data;
 namespace Shorthand.UmbracoAnalytics.Data.Migrations.SqlServer;
 
 [DbContext(typeof(AnalyticsDbContext))]
-[Migration("20261213192549_InitialCreate")]
-partial class _20261213192549_InitialCreate
+[Migration("20261213193815_InitialCreate")]
+partial class _20261213193815_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -111,6 +111,9 @@ partial class _20261213192549_InitialCreate
                     .IsRequired()
                     .HasMaxLength(16)
                     .HasColumnType("nvarchar(16)");
+
+                b.Property<int>("DurationSeconds")
+                    .HasColumnType("int");
 
                 b.Property<string>("EntryPath")
                     .IsRequired()

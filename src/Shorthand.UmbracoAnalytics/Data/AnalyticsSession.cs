@@ -15,6 +15,11 @@ public class AnalyticsSession {
 
     public required DateTimeOffset StartedAt { get; set; }
     public required DateTimeOffset LastSeenAt { get; set; }
+
+    /// <summary>
+    /// Seconds between <see cref="StartedAt"/> and <see cref="LastSeenAt"/>, stored so averages can be computed in the database.
+    /// </summary>
+    public int DurationSeconds { get; set; }
     public required string EntryPath { get; set; }
     public required string ExitPath { get; set; }
     public int PageviewCount { get; set; }

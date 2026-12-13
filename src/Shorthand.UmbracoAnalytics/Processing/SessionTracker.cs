@@ -60,7 +60,7 @@ internal sealed class SessionTracker : ISessionTracker {
         }
 
         session.VisitorHash = analyticsEvent.VisitorHash;
-        session.LastSeenAt = analyticsEvent.Timestamp;
+        UpdateLastSeen(session, analyticsEvent.Timestamp);
 
         // A refresh of the page the visitor is already on is not a new page view
         if(string.Equals(session.ExitPath, analyticsEvent.Path, StringComparison.Ordinal)) {
@@ -87,9 +87,16 @@ internal sealed class SessionTracker : ISessionTracker {
         pageview.EngagedMilliseconds += Math.Min(analyticsEvent.EngagedMilliseconds, maxEngagement);
 
         session.VisitorHash = analyticsEvent.VisitorHash;
-        if(analyticsEvent.Timestamp > session.LastSeenAt) {
-            session.LastSeenAt = analyticsEvent.Timestamp;
+        UpdateLastSeen(session, analyticsEvent.Timestamp);
+    }
+
+    private static void UpdateLastSeen(AnalyticsSession session, DateTimeOffset timestamp) {
+        if(timestamp <= session.LastSeenAt) {
+            return;
         }
+
+        session.LastSeenAt = timestamp;
+        session.DurationSeconds = (int)(timestamp - session.StartedAt).TotalSeconds;
     }
 
     private static AnalyticsPageview CreatePageview(AnalyticsEvent analyticsEvent) =>

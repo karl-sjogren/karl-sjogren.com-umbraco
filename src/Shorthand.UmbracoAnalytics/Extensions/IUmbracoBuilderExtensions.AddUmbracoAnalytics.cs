@@ -2,9 +2,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
+using Shorthand.UmbracoAnalytics.Api;
 using Shorthand.UmbracoAnalytics.Collection;
 using Shorthand.UmbracoAnalytics.Data;
 using Shorthand.UmbracoAnalytics.Processing;
+using Shorthand.UmbracoAnalytics.Reporting;
+using Umbraco.Cms.Api.Common.OpenApi;
+using Umbraco.Cms.Api.Management.OpenApi;
 using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Cms.Core.Notifications;
 using Umbraco.Cms.Persistence.EFCore;
@@ -39,6 +43,7 @@ public static partial class IUmbracoBuilderExtensions {
             builder.Services.AddSingleton<AnalyticsEventEndpoint>();
             builder.Services.AddSingleton<IAnalyticsDbContextExecutor, UmbracoAnalyticsDbContextExecutor>();
             builder.Services.AddSingleton<IAnalyticsEventQueue, AnalyticsEventQueue>();
+            builder.Services.AddSingleton<IAnalyticsQueryService, AnalyticsQueryService>();
             builder.Services.AddSingleton<IClientIpResolver, ClientIpResolver>();
             builder.Services.AddSingleton<IDailySaltProvider, DailySaltProvider>();
             builder.Services.AddSingleton<ISessionTracker, SessionTracker>();
@@ -52,6 +57,10 @@ public static partial class IUmbracoBuilderExtensions {
             }));
 
             builder.AddNotificationAsyncHandler<UmbracoApplicationStartingNotification, MigrateAnalyticsDatabaseHandler>();
+
+            builder.AddBackOfficeOpenApiDocument(AnalyticsController.ApiName, document => document
+                .WithTitle("Shorthand Umbraco Analytics")
+                .WithBackOfficeAuthentication());
 
             return builder;
         }
