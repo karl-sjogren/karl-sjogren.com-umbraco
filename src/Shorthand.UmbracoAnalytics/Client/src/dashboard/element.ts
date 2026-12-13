@@ -36,7 +36,7 @@ export class ShorthandAnalyticsDashboardElement extends UmbLitElement {
       <div class="header">
         ${this._currentVisitors === undefined ? nothing : html`
           <span class="current-visitors">
-            <span class="pulse" aria-hidden="true"></span>
+            <span class="pulse ${this._currentVisitors === 0 ? 'idle' : ''}" aria-hidden="true"></span>
             ${formatNumber(this._currentVisitors)} ${this.localize.term('shorthandAnalytics_currentVisitors')}
           </span>
         `}
@@ -86,13 +86,21 @@ export class ShorthandAnalyticsDashboardElement extends UmbLitElement {
         align-items: center;
         gap: var(--uui-size-space-2);
         color: var(--uui-color-text);
+
+        /* Without this the line box is taller than the glyphs and the dot ends up below the text's visual center */
+        line-height: 1;
       }
 
       .pulse {
+        flex-shrink: 0;
         width: 8px;
         height: 8px;
         border-radius: 50%;
         background: var(--uui-color-positive);
+      }
+
+      .pulse.idle {
+        background: var(--uui-color-danger);
       }
     `
   ];
