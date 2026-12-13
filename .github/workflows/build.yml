@@ -315,6 +315,13 @@ jobs:
       cancel-in-progress: false
 
     steps:
+    # Only app_offline.htm is needed from the sources, the rest comes from the build artifacts
+    - name: Checkout sources
+      uses: actions/checkout@v7
+      with:
+        sparse-checkout: app_offline.htm
+        sparse-checkout-cone-mode: false
+
     - name: Take site offline
       id: offline
       env:
@@ -327,7 +334,14 @@ jobs:
           exit 1
         fi
 
-        printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Maintenance</title></head><body><h1>Site temporarily unavailable</h1><p>Please try again shortly.</p></body></html>' > "$RUNNER_TEMP/app_offline.htm"
+        if [[ -f app_offline.htm ]]; then
+          echo "Using app_offline.htm from the repository root."
+          cp app_offline.htm "$RUNNER_TEMP/app_offline.htm"
+        else
+          echo "No app_offline.htm in the repository root, using the generated one."
+          printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Maintenance</title></head><body><h1>Site temporarily unavailable</h1><p>Please try again shortly.</p></body></html>' > "$RUNNER_TEMP/app_offline.htm"
+        fi
+
         credentials="$FTP_USERNAME:$FTP_PASSWORD"
         credentials="${credentials//\\/\\\\}"
         credentials="${credentials//\"/\\\"}"
