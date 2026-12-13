@@ -37,4 +37,8 @@ public partial class SiteSettingsElement {
     [UCFProperty("Not found page",
         UmbracoBlogDocumentPickerDataType.Alias)]
     public partial IPublishedContent NotFoundPage { get; }
+
+    [UCFProperty("Error page",
+        UmbracoBlogDocumentPickerDataType.Alias)]
+    public partial IPublishedContent ErrorPage { get; }
 }

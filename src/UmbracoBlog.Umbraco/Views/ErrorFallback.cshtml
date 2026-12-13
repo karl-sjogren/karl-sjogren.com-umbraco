@@ -1,0 +1,30 @@
+@inject Shorthand.Vite.Contracts.IViteService Vite
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="format-detection" content="telephone=no">
+        <title>An unhandled exception occurred</title>
+
+        <meta name="robots" content="noindex, nofollow" />
+        <environment exclude="Development">
+            <link rel="stylesheet" href="@await Vite.GetAssetUrlAsync("style.css")" />
+        </environment>
+    </head>
+
+    <body>
+        <main>
+            <div class="content-wrapper">
+                <article class="content-page">
+                    <h1>An unhandled exception occurred</h1>
+
+                    <p>An unexpected error has occurred and no page was selected to handle it.</p>
+                </article>
+            </div>
+        </main>
+
+        <script src="@await Vite.GetAssetUrlAsync("scripts/index.mjs")" type="module"></script>
+    </body>
+</html>

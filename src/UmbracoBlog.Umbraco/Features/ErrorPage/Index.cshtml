@@ -1,0 +1,8 @@
+﻿@attribute [UCFTemplate("Error Page")]
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<LayoutViewModel<ErrorPage>>
+
+<article class="status-page error-page">
+    <h2>@Model.ViewModel.MainHeading</h2>
+
+    @Html.Raw(Model.ViewModel.Content)
+</article>

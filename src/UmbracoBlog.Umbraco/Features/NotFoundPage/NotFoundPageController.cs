@@ -22,7 +22,7 @@ public class NotFoundPageController : RenderController {
 
     public override IActionResult Index() {
         var notFoundPage = CurrentPage as Core.Documents.NotFoundPage;
-        if(notFoundPage == null) {
+        if(notFoundPage is null) {
             return NotFound();
         }
 

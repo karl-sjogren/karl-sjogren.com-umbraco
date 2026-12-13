@@ -33,11 +33,12 @@ builder.Services.AddVite(options => {
     options.Https = true;
 });
 
+builder.Services.AddScoped<ICanonicalUrlGenerator, CanonicalUrlGenerator>();
 builder.Services.AddScoped<IElementHelper, ElementHelper>();
 builder.Services.AddScoped<IImageHelper, ImageHelper>();
 builder.Services.AddScoped<IImageUrlService, ImageUrlService>();
 builder.Services.AddScoped<ILayoutViewModelFactory, LayoutViewModelFactory>();
-builder.Services.AddScoped<ICanonicalUrlGenerator, CanonicalUrlGenerator>();
+builder.Services.AddScoped<ISiteSettingsHelper, SiteSettingsHelper>();
 
 builder.Services.Configure<StaticFileOptions>(options => {
     var cachePeriod = TimeSpan.FromDays(90);
@@ -56,9 +57,16 @@ await app.BootUmbracoAsync();
 
 if(!app.Environment.IsDevelopment()) {
     app.UseHsts();
+    app.UseHttpsRedirection();
 }
 
-app.UseHttpsRedirection();
+if(app.Environment.IsDevelopment()) {
+    //app.UseExceptionHandler("/error");
+    app.UseDeveloperExceptionPage();
+} else {
+    app.UseExceptionHandler("/error");
+}
+
 app.UseRobotsTxt();
 
 app.UseUmbraco()

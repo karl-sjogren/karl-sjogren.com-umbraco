@@ -1,38 +1,19 @@
-using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Models.PublishedContent;
-using Umbraco.Cms.Core.PublishedCache;
 using Umbraco.Cms.Core.Routing;
 using Umbraco.Cms.Core.Services;
-using Umbraco.Cms.Core.Services.Navigation;
-using Umbraco.Cms.Core.Web;
+using UmbracoBlog.Core.Contracts;
 using UmbracoBlog.Umbraco.Features.NotFoundPage;
 
 namespace UmbracoBlog.Umbraco.Tests.Features.NotFoundPage;
 
 public class NotFoundPageContentFinderTests {
-    private readonly IUmbracoContextFactory _umbracoContextFactory = A.Fake<IUmbracoContextFactory>();
-    private readonly IUmbracoContextAccessor _umbracoContextAccessor = A.Fake<IUmbracoContextAccessor>();
-    private readonly IUmbracoContext _umbracoContext = A.Fake<IUmbracoContext>();
-    private readonly IPublishedContentCache _contentCache = A.Fake<IPublishedContentCache>();
-    private readonly IDocumentNavigationQueryService _navigationQueryService = A.Fake<IDocumentNavigationQueryService>();
-    private readonly Guid _rootKey = Guid.NewGuid();
-
-    public NotFoundPageContentFinderTests() {
-        A.CallTo(() => _umbracoContext.Content).Returns(_contentCache);
-        A.CallTo(() => _umbracoContextFactory.EnsureUmbracoContext())
-            .ReturnsLazily(() => new UmbracoContextReference(_umbracoContext, false, _umbracoContextAccessor));
-
-        IEnumerable<Guid> rootKeys = [];
-        A.CallTo(() => _navigationQueryService.TryGetRootKeys(out rootKeys))
-            .Returns(true)
-            .AssignsOutAndRefParameters(new[] { _rootKey });
-    }
+    private readonly ISiteSettingsHelper _siteSettingsHelper = A.Fake<ISiteSettingsHelper>();
 
     [Fact]
     public async Task TryFindContent_NotFoundPageConfigured_SetsContentAndStatusAsync() {
         // Arrange
         var notFoundPage = CreateNotFoundPage();
-        SetupStartPage(CreateSiteSettings(notFoundPage));
+        A.CallTo(() => _siteSettingsHelper.GetSiteSettings()).Returns(CreateSiteSettings(notFoundPage));
 
         var request = CreateRequest();
         var finder = CreateFinder();
@@ -47,77 +28,9 @@ public class NotFoundPageContentFinderTests {
     }
 
     [Fact]
-    public async Task TryFindContent_SiteSettingsNotFirstElement_UsesSiteSettingsElementAsync() {
-        // Arrange
-        var notFoundPage = CreateNotFoundPage();
-        SetupStartPage(A.Fake<IPublishedElement>(), CreateSiteSettings(notFoundPage));
-
-        var request = CreateRequest();
-        var finder = CreateFinder();
-
-        // Act
-        var found = await finder.TryFindContent(request);
-
-        // Assert
-        found.ShouldBeTrue();
-        request.PublishedContent.ShouldBeSameAs(notFoundPage);
-    }
-
-    [Fact]
-    public async Task TryFindContent_NoRootKeys_DoesNotHandleRequestAsync() {
-        // Arrange
-        IEnumerable<Guid> rootKeys = [];
-        A.CallTo(() => _navigationQueryService.TryGetRootKeys(out rootKeys))
-            .Returns(false)
-            .AssignsOutAndRefParameters(Array.Empty<Guid>());
-
-        var request = CreateRequest();
-        var finder = CreateFinder();
-
-        // Act
-        var found = await finder.TryFindContent(request);
-
-        // Assert
-        found.ShouldBeFalse();
-        request.PublishedContent.ShouldBeNull();
-    }
-
-    [Fact]
-    public async Task TryFindContent_RootContentMissing_DoesNotHandleRequestAsync() {
-        // Arrange
-        A.CallTo(() => _contentCache.GetById(_rootKey)).Returns(null);
-
-        var request = CreateRequest();
-        var finder = CreateFinder();
-
-        // Act
-        var found = await finder.TryFindContent(request);
-
-        // Assert
-        found.ShouldBeFalse();
-        request.PublishedContent.ShouldBeNull();
-    }
-
-    [Fact]
-    public async Task TryFindContent_RootIsNotStartPage_DoesNotHandleRequestAsync() {
-        // Arrange
-        A.CallTo(() => _contentCache.GetById(_rootKey)).Returns(A.Fake<IPublishedContent>());
-
-        var request = CreateRequest();
-        var finder = CreateFinder();
-
-        // Act
-        var found = await finder.TryFindContent(request);
-
-        // Assert
-        found.ShouldBeFalse();
-        request.PublishedContent.ShouldBeNull();
-    }
-
-    [Fact]
     public async Task TryFindContent_NoSiteSettings_DoesNotHandleRequestAsync() {
         // Arrange
-        SetupStartPage();
+        A.CallTo(() => _siteSettingsHelper.GetSiteSettings()).Returns(null);
 
         var request = CreateRequest();
         var finder = CreateFinder();
@@ -133,7 +46,7 @@ public class NotFoundPageContentFinderTests {
     [Fact]
     public async Task TryFindContent_SiteSettingsWithoutNotFoundPage_DoesNotHandleRequestAsync() {
         // Arrange
-        SetupStartPage(CreateSiteSettings(null));
+        A.CallTo(() => _siteSettingsHelper.GetSiteSettings()).Returns(CreateSiteSettings(null));
 
         var request = CreateRequest();
         var finder = CreateFinder();
@@ -149,7 +62,7 @@ public class NotFoundPageContentFinderTests {
     [Fact]
     public async Task TryFindContent_PickedPageIsNotNotFoundPage_DoesNotHandleRequestAsync() {
         // Arrange
-        SetupStartPage(CreateSiteSettings(A.Fake<IPublishedContent>()));
+        A.CallTo(() => _siteSettingsHelper.GetSiteSettings()).Returns(CreateSiteSettings(A.Fake<IPublishedContent>()));
 
         var request = CreateRequest();
         var finder = CreateFinder();
@@ -164,19 +77,8 @@ public class NotFoundPageContentFinderTests {
 
     private NotFoundPageContentFinder CreateFinder() =>
         new(
-            _umbracoContextFactory,
-            _navigationQueryService,
+            _siteSettingsHelper,
             NullLogger<NotFoundPageContentFinder>.Instance);
-
-    private void SetupStartPage(params IPublishedElement[] siteSettings) {
-        var content = A.Fake<IPublishedContent>();
-        if(siteSettings.Length > 0) {
-            SetupProperty(content, Core.Documents.StartPage.PropertyAliases.SiteSettings, siteSettings);
-        }
-
-        var startPage = new Core.Documents.StartPage(content, A.Fake<IPublishedValueFallback>());
-        A.CallTo(() => _contentCache.GetById(_rootKey)).Returns(startPage);
-    }
 
     private static Core.Elements.SiteSettingsElement CreateSiteSettings(IPublishedContent? notFoundPage) {
         var element = A.Fake<IPublishedElement>();
