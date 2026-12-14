@@ -47,14 +47,14 @@
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3" />
     <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
-    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
     <PackageVersion Include="RobotsTxtCore" Version="3.0.0" />
     <PackageVersion Include="Schema.NET" Version="13.0.0" />
     <PackageVersion Include="Shorthand.UmbracoAnalytics" Version="19.0.0" />
-    <PackageVersion Include="Shorthand.UmbracoCodeFirst" Version="19.0.0-alpha-192" />
+    <PackageVersion Include="Shorthand.UmbracoCodeFirst" Version="19.0.0-alpha-193" />
     <PackageVersion Include="Shorthand.UmbracoHelpers" Version="19.0.0" />
     <PackageVersion Include="Shorthand.UmbracoSearchTools" Version="19.0.0" />
     <PackageVersion Include="Shorthand.Vite" Version="0.2.0" />
