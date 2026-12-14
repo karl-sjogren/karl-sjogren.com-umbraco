@@ -35,7 +35,7 @@
     "eslint-plugin-testing-library": "^7.16.3",
     "jsdom": "^31.1.0",
     "jsdom-testing-mocks": "^1.16.0",
-    "mermaid": "13.0.0-beta.5",
+    "mermaid": "13.0.0-beta.6",
     "postcss": "^8.5.34",
     "postcss-scss": "^4.0.9",
     "rollup-plugin-copy": "^3.5.0",
