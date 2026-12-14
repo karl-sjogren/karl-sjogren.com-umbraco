@@ -6,8 +6,11 @@
     <header>
         <h2>@Model.ViewModel.Content.MainHeading</h2>
         <div class="blog-post-meta">
-            <span class="published"> <i class="fa fa-calendar"></i> <time datetime="@Model.ViewModel.Content.PublishDate.ToString("yyyy-MM-dd")">@Model.ViewModel.Content.PublishDate.ToString("MMMM dd, yyyy")</time> </span>
-            <span class="reading-time"> <i class="fas fa-clock"></i> @((int)Model.ViewModel.ReadingTime.TotalMinutes) min read </span>
+            <span class="published" title="Published at"> <i class="fa fa-calendar"></i> <time datetime="@Model.ViewModel.Content.PublishDate.ToString("yyyy-MM-dd")">@Model.ViewModel.Content.PublishDate.ToString("MMMM dd, yyyy")</time> </span>
+            @if(Model.ViewModel.Content.ModifiedDate is not null) {
+                <span class="modified" title="Last modified at"> <i class="fa fa-calendar-plus"></i> <time datetime="@Model.ViewModel.Content.ModifiedDate.Value.ToString("yyyy-MM-dd")">@Model.ViewModel.Content.ModifiedDate.Value.ToString("MMMM dd, yyyy")</time> </span>
+            }
+            <span class="reading-time" title="Reading time"> <i class="fas fa-clock"></i> @((int)Model.ViewModel.ReadingTime.TotalMinutes) min read </span>
 
             @if(Model.ViewModel.Content.Tags?.Any() == true) {
                 <div class="tags">
@@ -32,6 +35,10 @@
 
     @foreach (var content in Model.ViewModel.Content.MainContent!) {
         @await ElementHelper.RenderViewComponentForElementAsync(content.Content)
+    }
+
+    @if(Model.ViewModel.Content.Author?.Count() > 0) {
+        @await ElementHelper.RenderViewComponentForElementAsync(Model.ViewModel.Content.Author.First())
     }
 
     @if(Model.ViewModel.SimilarPosts?.Any() == true) {

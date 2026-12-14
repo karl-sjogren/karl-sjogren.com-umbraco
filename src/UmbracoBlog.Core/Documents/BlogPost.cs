@@ -33,9 +33,24 @@ public partial class BlogPost {
     public partial DateTime PublishDate { get; }
 
     [UCFProperty(
+        "Modified date",
+        UmbracoBlogPublishDateDataType.Alias,
+        SortOrder = 2)]
+    [UCFDescription("The editorial modified date for the blog post. Set or update this when the post is substantially changed.")]
+    [ContentTab]
+    public partial DateTime? ModifiedDate { get; }
+
+    [UCFProperty(
+        "Author",
+        UmbracoBlogPostAuthorPickerDataType.Alias,
+        SortOrder = 3)]
+    [ContentTab]
+    public partial IEnumerable<IPublishedElement> Author { get; }
+
+    [UCFProperty(
         "Main content",
         UmbracoBlogPostContentDataType.Alias,
-        SortOrder = 2)]
+        SortOrder = 4)]
     [UCFDescription("The main content for the blog post.")]
     [ContentTab]
     public partial BlockListModel MainContent { get; }
@@ -43,7 +58,7 @@ public partial class BlogPost {
     [UCFProperty(
         "Part of series",
         UmbracoBlogBlogPostSeriesPickerDataType.Alias,
-        SortOrder = 3,
+        SortOrder = 5,
         Mandatory = false)]
     [ContentTab]
     public partial IEnumerable<IPublishedElement> PartOfSeries { get; }
@@ -51,7 +66,7 @@ public partial class BlogPost {
     [UCFProperty(
         "Tags",
         UmbracoBlogTagsDataType.Alias,
-        SortOrder = 4)]
+        SortOrder = 6)]
     [UCFDescription("The tags for the blog post.")]
     [ContentTab]
     public partial IEnumerable<string> Tags { get; }

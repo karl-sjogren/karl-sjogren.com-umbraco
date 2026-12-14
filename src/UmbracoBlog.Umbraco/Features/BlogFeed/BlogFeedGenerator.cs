@@ -55,8 +55,9 @@ public class BlogFeedGenerator : IBlogFeedGenerator {
                 page.Name,
                 _friendlyPublishedContentHelper.Url(page, mode: UrlMode.Absolute),
                 page.PublishDate,
-                page.UpdateDate,
-                page.Tags?.ToArray() ?? Array.Empty<string>()
+                page.ModifiedDate ?? page.UpdateDate,
+                page.Tags?.ToArray() ?? [],
+                page.Author?.FirstOrDefault() as PostAuthorElement
             ))
             .OrderByDescending(entry => entry.PublishDate);
 
@@ -90,7 +91,7 @@ public class BlogFeedGenerator : IBlogFeedGenerator {
         return startPage;
     }
 
-    internal async Task GenerateSitemapXmlAsync(IEnumerable<BlogFeedEntry> entries, string siteName, string siteUrl, string siteDescription, Stream stream, CancellationToken cancellationToken) {
+    internal static async Task GenerateSitemapXmlAsync(IEnumerable<BlogFeedEntry> entries, string siteName, string siteUrl, string siteDescription, Stream stream, CancellationToken cancellationToken) {
         var settings = new XmlWriterSettings {
             Indent = true,
             CloseOutput = false,
@@ -110,6 +111,10 @@ public class BlogFeedGenerator : IBlogFeedGenerator {
                 LastUpdatedTime = entry.LastModified.ToUniversalTime(),
                 Id = entry.Url
             };
+
+            if(entry.Author is not null) {
+                item.Authors.Add(new SyndicationPerson(entry.Author.Email, entry.Author.FullName, entry.Author.Website));
+            }
 
             foreach(var category in entry.Categories) {
                 item.Categories.Add(new SyndicationCategory(category));

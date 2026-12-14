@@ -1,0 +1,59 @@
+@use '../variables';
+
+.post-author-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  box-sizing: border-box;
+
+  background-color: variables.$card-background;
+  border-radius: 1rem;
+  box-shadow: variables.$card-shadow;
+
+  .image-container {
+    padding-bottom: 2rem;
+    padding-top: 1rem;
+
+    div {
+      width: 125px;
+      height: 125px;
+
+      border: 1px solid variables.$card-shadow;
+      border-radius: 100%;
+      overflow: hidden;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: contain;
+    }
+  }
+
+  .post-author-name {
+    display: block;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (width >= variables.$desktop-sidebar-breakpoint) {
+  .post-author-container {
+    flex-direction: row;
+
+    .image-container {
+      padding: 0 2rem 0 1rem;
+    }
+
+    .post-author-name {
+      text-align: left;
+    }
+  }
+}

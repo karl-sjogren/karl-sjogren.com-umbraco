@@ -1,0 +1,33 @@
+@using UmbracoBlog.Core.Contracts
+@model UmbracoBlog.Core.Elements.PostAuthorElement
+@inject IImageHelper ImageHelper
+
+@{
+    var hasImage = Model.Picture is not null;
+    var imageStyleString = (string?)null;
+    if(hasImage) {
+        (int width, int height) = ImageHelper.GetImageDimensions(Model.Picture!);
+
+        if(width > 0 && height > 0) {
+            imageStyleString = $"max-width: {width}px; max-height: {height}px;";
+        }
+    }
+}
+
+<section class="post-author-container">
+    <div class="image-container">
+        <div>
+            <media-picture media="Picture" lazy="true" alt="Profile picture for @Model.FullName" style="@imageStyleString" />
+        </div>
+    </div>
+
+    <div>
+        <span class="post-author-name">@Model.FullName</span>
+
+        @Html.Raw(Model.Bio)
+
+        @if(!string.IsNullOrWhiteSpace(Model.Website)) {
+            <a href="@Model.Website" target="_blank" rel="noopener noreferrer">Visit website</a>
+        }
+    </div>
+</section>

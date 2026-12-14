@@ -14,7 +14,7 @@ public class BlogFeedGeneratorTests {
         using var stream = new MemoryStream();
 
         // Act
-        await generator.GenerateSitemapXmlAsync(
+        await BlogFeedGenerator.GenerateSitemapXmlAsync(
             [],
             "Karl's blog",
             "https://example.com",
@@ -41,10 +41,11 @@ public class BlogFeedGeneratorTests {
             "https://example.com/posts/csharp",
             new DateTime(2026, 12, 1, 10, 30, 0, DateTimeKind.Utc),
             new DateTime(2026, 12, 2, 22, 45, 0, DateTimeKind.Utc),
-            ["Umbraco", "C#"]);
+            ["Umbraco", "C#"],
+            null);
 
         // Act
-        await generator.GenerateSitemapXmlAsync(
+        await BlogFeedGenerator.GenerateSitemapXmlAsync(
             [entry],
             "Karl's blog",
             "https://example.com",
@@ -73,10 +74,11 @@ public class BlogFeedGeneratorTests {
             "not a URL",
             DateTime.UnixEpoch,
             DateTime.UnixEpoch,
-            []);
+            [],
+            null);
 
         // Act
-        var action = () => generator.GenerateSitemapXmlAsync(
+        var action = () => BlogFeedGenerator.GenerateSitemapXmlAsync(
             [entry],
             "Karl's blog",
             "https://example.com",
