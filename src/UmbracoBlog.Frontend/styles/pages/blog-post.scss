@@ -16,7 +16,8 @@
 
       .tags,
       .published,
-      .reading-time {
+      .reading-time,
+      a {
         display: flex;
         flex-direction: row;
         gap: 0.5rem;
@@ -41,6 +42,12 @@
             content: '';
           }
         }
+      }
+
+      a {
+        display: inline-block;
+        margin-left: auto;
+        border-bottom: 0;
       }
     }
   }

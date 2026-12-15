@@ -7,7 +7,7 @@
         <h2>@Model.ViewModel.Content.MainHeading</h2>
         <div class="blog-post-meta">
             <span class="published" title="Published at"> <i class="fa fa-calendar"></i> <time datetime="@Model.ViewModel.Content.PublishDate.ToString("yyyy-MM-dd")">@Model.ViewModel.Content.PublishDate.ToString("MMMM dd, yyyy")</time> </span>
-            @if(Model.ViewModel.Content.ModifiedDate is not null) {
+            @if(Model.ViewModel.Content.ModifiedDate is not null && Model.ViewModel.Content.ModifiedDate != DateTime.MinValue) {
                 <span class="modified" title="Last modified at"> <i class="fa fa-calendar-plus"></i> <time datetime="@Model.ViewModel.Content.ModifiedDate.Value.ToString("yyyy-MM-dd")">@Model.ViewModel.Content.ModifiedDate.Value.ToString("MMMM dd, yyyy")</time> </span>
             }
             <span class="reading-time" title="Reading time"> <i class="fas fa-clock"></i> @((int)Model.ViewModel.ReadingTime.TotalMinutes) min read </span>
@@ -22,6 +22,8 @@
                     </ul>
                 </div>
             }
+
+            <edit-in-umbraco content="ViewModel.Content"><i class="fas fa-pen"></i> Edit post</edit-in-umbraco>
         </div>
     </header>
 
