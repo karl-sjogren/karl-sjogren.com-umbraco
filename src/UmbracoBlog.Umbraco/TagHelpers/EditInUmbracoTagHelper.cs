@@ -17,12 +17,14 @@ public class EditInUmbracoTagHelper : TagHelper {
         output.TagName = null;
 
         if(Content?.Model is not IPublishedContent content || ViewContext is null) {
+            output.SuppressOutput();
             return;
         }
 
         // The backoffice cookie isn't authenticated on front-end requests, so authenticate it explicitly
         var authResult = await ViewContext.HttpContext.AuthenticateBackOfficeAsync();
         if(!authResult.Succeeded) {
+            output.SuppressOutput();
             return;
         }
 
