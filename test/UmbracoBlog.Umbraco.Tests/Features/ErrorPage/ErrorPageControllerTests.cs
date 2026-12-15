@@ -139,7 +139,8 @@ public class ErrorPageControllerTests {
             Url = "/error",
             CanonicalUrl = "https://example.com/error",
             SiteSettings = null,
-            CopyrightYear = 2026
+            CopyrightYear = 2026,
+            Content = errorPage
         };
 
     private static void SetupProperty(IPublishedElement element, string alias, object value) {

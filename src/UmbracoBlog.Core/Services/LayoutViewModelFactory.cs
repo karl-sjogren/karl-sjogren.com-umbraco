@@ -44,7 +44,8 @@ public class LayoutViewModelFactory : ILayoutViewModelFactory {
             Url = _friendlyContentHelper.Url(publishedContent),
             CanonicalUrl = _canonicalUrlGenerator.GetCanonicalUrl(publishedContent),
             SiteSettings = GetSiteSettings(publishedContent),
-            CopyrightYear = _timeProvider.GetUtcNow().Year
+            CopyrightYear = _timeProvider.GetUtcNow().Year,
+            Content = publishedContent
         };
     }
 

@@ -26,7 +26,8 @@ public class NotFoundPageControllerTests {
             Url = "/not-found",
             CanonicalUrl = "https://example.com/not-found",
             SiteSettings = null,
-            CopyrightYear = 2026
+            CopyrightYear = 2026,
+            Content = notFoundPage
         };
         A.CallTo(() => _layoutViewModelFactory.Create(notFoundPage, notFoundPage))
             .Returns(expected);

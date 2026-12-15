@@ -1,3 +1,4 @@
+using Umbraco.Cms.Core.Models.PublishedContent;
 using UmbracoBlog.Core.Elements;
 
 namespace UmbracoBlog.Core.ViewModels;
@@ -12,6 +13,7 @@ public class LayoutViewModel {
     public bool BlockSearchEngineIndexing { get; init; }
     public required SiteSettingsElement? SiteSettings { get; init; }
     public required int CopyrightYear { get; init; }
+    public required IPublishedContent Content { get; init; }
 
     public string Title => string.IsNullOrWhiteSpace(SeoTitle) ? MetaTitle : SeoTitle;
 }

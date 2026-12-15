@@ -56,6 +56,7 @@ public class LayoutViewModelFactoryTests {
         result.CanonicalUrl.ShouldBe("https://example.com/test");
         result.SiteSettings.ShouldBeSameAs(siteSettings);
         result.CopyrightYear.ShouldBe(2026);
+        result.Content.ShouldBeSameAs(content);
     }
 
     [Fact]

@@ -1,5 +1,6 @@
 using Shorthand.UmbracoCodeFirst;
 using Shorthand.UmbracoCodeFirst.Attributes;
+using Umbraco.Cms.Core.Models;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using UmbracoBlog.Core.DataTypes;
 
@@ -33,6 +34,12 @@ public partial class SiteSettingsElement {
     [UCFProperty("Email",
         UmbracoBlogEmailDataType.Alias)]
     public partial string Email { get; }
+
+    [UCFProperty(
+        "Default SEO Image",
+        DataTypeKey = UmbracoConstants.DataTypes.Guids.MediaPicker3SingleImage)]
+    [UCFDescription("The default SEO image for the site. Used if the page does not have a specific SEO image.")]
+    public partial MediaWithCrops? DefaultSeoImage { get; }
 
     [UCFProperty("Not found page",
         UmbracoBlogDocumentPickerDataType.Alias)]

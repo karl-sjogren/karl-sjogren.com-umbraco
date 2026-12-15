@@ -1,5 +1,6 @@
 using Shorthand.UmbracoCodeFirst;
 using Shorthand.UmbracoCodeFirst.Attributes;
+using Umbraco.Cms.Core.Models;
 using UmbracoBlog.Core.DataTypes;
 
 namespace UmbracoBlog.Core.Documents.Composites;
@@ -28,9 +29,18 @@ public partial class SeoComposite {
     public partial string SeoDescription { get; }
 
     [UCFProperty(
+        "SEO Image",
+        DataTypeKey = UmbracoConstants.DataTypes.Guids.MediaPicker3SingleImage,
+        SortOrder = 2,
+        Mandatory = false)]
+    [UCFDescription("The SEO image for the page.")]
+    [SeoTab]
+    public partial MediaWithCrops? SeoImage { get; }
+
+    [UCFProperty(
         "Block Search Engine Indexing",
         UmbracoBlogBooleanDataType.Alias,
-        SortOrder = 2,
+        SortOrder = 3,
         Mandatory = false)]
     [UCFDescription("Whether to block search engine indexing for the page.")]
     [SeoTab]

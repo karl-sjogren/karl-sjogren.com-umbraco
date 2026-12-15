@@ -27,7 +27,8 @@ public class ContentPageControllerTests {
             Url = "/content",
             CanonicalUrl = "https://example.com/content",
             SiteSettings = null,
-            CopyrightYear = 2026
+            CopyrightYear = 2026,
+            Content = contentPage
         };
         A.CallTo(() => _layoutViewModelFactory.Create(contentPage, contentPage))
             .Returns(expected);
