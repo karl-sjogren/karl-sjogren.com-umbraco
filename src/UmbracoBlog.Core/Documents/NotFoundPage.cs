@@ -16,7 +16,7 @@ public partial class NotFoundPage {
     [UCFProperty(
         "Main heading",
         UmbracoBlogTextDataType.Alias,
-        SortOrder = 0,
+        SortOrder = 1,
         Mandatory = true)]
     [UCFDescription("The main heading for the not found page.")]
     [ContentTab]
@@ -24,7 +24,7 @@ public partial class NotFoundPage {
 
     [UCFProperty("Content",
         UmbracoBlogRichTextDataType.Alias,
-        LabelOnTop = true)]
+        LabelOnTop = true, SortOrder = 2)]
     [ContentTab]
     public partial IHtmlEncodedString Content { get; }
 }

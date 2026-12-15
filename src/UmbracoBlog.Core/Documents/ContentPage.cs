@@ -17,7 +17,7 @@ public partial class ContentPage {
     [UCFProperty(
         "Main heading",
         UmbracoBlogTextDataType.Alias,
-        SortOrder = 0,
+        SortOrder = 1,
         Mandatory = true)]
     [UCFDescription("The main heading for the content page.")]
     [ContentTab]
@@ -26,7 +26,7 @@ public partial class ContentPage {
     [UCFProperty(
         "Main content",
         UmbracoBlogPostContentDataType.Alias,
-        SortOrder = 1)]
+        SortOrder = 2)]
     [UCFDescription("The main content for the content page.")]
     [ContentTab]
     public partial BlockListModel MainContent { get; }
@@ -34,7 +34,7 @@ public partial class ContentPage {
     [UCFProperty(
         "Show table of contents",
         UmbracoBlogBooleanDataType.Alias,
-        SortOrder = 1)]
+        SortOrder = 3)]
     [UCFDescription("Whether to show the table of contents for the content page.")]
     [ContentTab]
     public partial bool ShowTableOfContents { get; }

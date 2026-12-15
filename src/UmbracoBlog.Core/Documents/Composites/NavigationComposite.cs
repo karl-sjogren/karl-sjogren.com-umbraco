@@ -12,7 +12,7 @@ public partial class NavigationComposite {
     [UCFProperty(
         "Show in navigation",
         UmbracoBlogBooleanDataType.Alias,
-        SortOrder = 0)]
+        SortOrder = 1)]
     [UCFDescription("Whether to show the page in the navigation.")]
     [NavigationTab]
     public partial bool ShowInNavigation { get; }
@@ -20,7 +20,7 @@ public partial class NavigationComposite {
     [UCFProperty(
         "Navigation icon",
         UmbracoBlogIconPickerDataType.Alias,
-        SortOrder = 0,
+        SortOrder = 2,
         Mandatory = false)]
     [UCFDescription("The navigation icon for the page.")]
     [NavigationTab]
@@ -29,7 +29,7 @@ public partial class NavigationComposite {
     [UCFProperty(
         "Navigation name",
         UmbracoBlogTextDataType.Alias,
-        SortOrder = 1)]
+        SortOrder = 3)]
     [UCFDescription("The navigation name for the page.")]
     [NavigationTab]
     public partial string NavigationName { get; }
