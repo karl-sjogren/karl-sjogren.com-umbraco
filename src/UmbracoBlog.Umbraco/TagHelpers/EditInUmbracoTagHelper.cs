@@ -6,9 +6,12 @@ using Umbraco.Cms.Core.Models.PublishedContent;
 
 namespace UmbracoBlog.Umbraco.TagHelpers;
 
+[HtmlTargetElement("edit-in-umbraco", TagStructure = TagStructure.NormalOrSelfClosing, Attributes = "content-key")]
 [HtmlTargetElement("edit-in-umbraco", TagStructure = TagStructure.NormalOrSelfClosing, Attributes = "content")]
 public class EditInUmbracoTagHelper : TagHelper {
     public ModelExpression? Content { get; set; }
+
+    public Guid? ContentKey { get; set; }
 
     [ViewContext]
     public ViewContext? ViewContext { get; set; }
@@ -16,7 +19,13 @@ public class EditInUmbracoTagHelper : TagHelper {
     public override async Task ProcessAsync(TagHelperContext context, TagHelperOutput output) {
         output.TagName = null;
 
-        if(Content?.Model is not IPublishedContent content || ViewContext is null) {
+        if(ViewContext is null) {
+            output.SuppressOutput();
+            return;
+        }
+
+        var content = Content?.Model as IPublishedContent;
+        if(ContentKey is null && content is null) {
             output.SuppressOutput();
             return;
         }
@@ -28,7 +37,7 @@ public class EditInUmbracoTagHelper : TagHelper {
             return;
         }
 
-        var editUrl = $"/umbraco/section/content/workspace/document/edit/{content.Key}";
+        var editUrl = $"/umbraco/section/content/workspace/document/edit/{ContentKey ?? content?.Key}";
         var childContent = await output.GetChildContentAsync();
         output.Content.SetHtmlContent($@"<a href=""{WebUtility.HtmlEncode(editUrl)}"">{childContent.GetContent()}</a>");
     }
