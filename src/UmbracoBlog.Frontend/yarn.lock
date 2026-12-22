@@ -2393,7 +2393,7 @@ __metadata:
     eslint-plugin-jsdoc: "npm:^65.8.0"
     eslint-plugin-testing-library: "npm:^7.16.3"
     jsdom: "npm:^31.2.0"
-    jsdom-testing-mocks: "npm:^1.16.0"
+    jsdom-testing-mocks: "npm:^1.17.0"
     mermaid: "npm:13.0.0-beta.6"
     postcss: "npm:^8.5.35"
     postcss-scss: "npm:^4.0.9"
@@ -4361,13 +4361,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jsdom-testing-mocks@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "jsdom-testing-mocks@npm:1.16.0"
+"jsdom-testing-mocks@npm:^1.17.0":
+  version: 1.17.0
+  resolution: "jsdom-testing-mocks@npm:1.17.0"
   dependencies:
     bezier-easing: "npm:^2.1.0"
     css-mediaquery: "npm:^0.1.2"
-  checksum: 10/0a5c6970a44051827648ec1e9caeb910ff9f260c58aef9e4634dfdff5fb1d402bb6ca053eca34ab3c1428a8726353a0cdcea3356d46e7e1d84afc0953a5ecac4
+  checksum: 10/b480fb01b276aee2523477c40a56b3187c7ffc65d7f666ad00711a3a643696cdc51214472d6dcf4f1cf6fa2995dd88fbc3d09bc8bb3c704afd1c7544a935137e
   languageName: node
   linkType: hard
 
