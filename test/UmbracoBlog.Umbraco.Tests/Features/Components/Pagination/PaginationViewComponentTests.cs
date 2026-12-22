@@ -29,11 +29,11 @@ public class PaginationViewComponentTests {
             .ShouldBe(["Previous", "1", "2", "3", "Next"]);
         model.PageNumberLinks.Select(link => link.Url)
             .ShouldBe([
-                "https://example.com/blog/page-1?sort=newest",
-                "https://example.com/blog/page-1?sort=newest",
-                "https://example.com/blog/page-2?sort=newest",
-                "https://example.com/blog/page-3?sort=newest",
-                "https://example.com/blog/page-3?sort=newest"
+                "https://example.com/blog/page-1/?sort=newest",
+                "https://example.com/blog/page-1/?sort=newest",
+                "https://example.com/blog/page-2/?sort=newest",
+                "https://example.com/blog/page-3/?sort=newest",
+                "https://example.com/blog/page-3/?sort=newest"
             ]);
         model.PageNumberLinks.Single(link => link.IsCurrent).Label.ShouldBe("2");
         model.PageNumberLinks.ElementAt(1).CssClass.ShouldBe("pagination-page");
