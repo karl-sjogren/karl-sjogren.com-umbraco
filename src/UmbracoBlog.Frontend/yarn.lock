@@ -191,10 +191,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@colordx/core@npm:^7.5.0":
-  version: 7.5.0
-  resolution: "@colordx/core@npm:7.5.0"
-  checksum: 10/ee871670c15a71c0ba4ab0b7dabbff4b1f45349f5b4bc53380511c6b71d613346d6a241485f5297f362b48a78cac1c7616fd499902874685deb87627db0666bb
+"@colordx/core@npm:^7.6.0":
+  version: 7.6.0
+  resolution: "@colordx/core@npm:7.6.0"
+  checksum: 10/adba31e1726a944bf314d78d822374bbe8770ac77eaff2b49aa6726c9d3c61c3fb0a685f3f622db84ce02b349903654b7b13b85972b5ed89b0eb7729fbe7b436
   languageName: node
   linkType: hard
 
@@ -2387,7 +2387,7 @@ __metadata:
     "@vitest/eslint-plugin": "npm:^1.6.28"
     "@vitest/ui": "npm:^5.1.2"
     autoprefixer: "npm:^10.7.1"
-    cssnano: "npm:^10.1.1"
+    cssnano: "npm:^10.2.0"
     eslint: "npm:^10.17.0"
     eslint-plugin-compat: "npm:^7.0.2"
     eslint-plugin-jsdoc: "npm:^65.8.0"
@@ -2399,7 +2399,7 @@ __metadata:
     postcss-scss: "npm:^4.0.9"
     rollup-plugin-copy: "npm:^3.5.0"
     rollup-plugin-visualizer: "npm:^7.3.0"
-    sass: "npm:^1.109.0"
+    sass: "npm:^2.2.0"
     shiki: "npm:^4.6.1"
     stylelint: "npm:^18.2.0"
     stylelint-config-standard: "npm:^41.1.0"
@@ -2892,10 +2892,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"caniuse-lite@npm:^1.0.30001832":
-  version: 1.0.30001832
-  resolution: "caniuse-lite@npm:1.0.30001832"
-  checksum: 10/076944aa5a800842028be5c54540be4825d083807e1a5c8d2b8f6adc4c1cc6d9e1b382c582148bba3d5e75de447cd4f694276b77653332577d2306ff8a9066e2
+"caniuse-lite@npm:^1.0.30001835":
+  version: 1.0.30001835
+  resolution: "caniuse-lite@npm:1.0.30001835"
+  checksum: 10/ed977261c5fb5b214544656f2eed853858912b3cbbe34bae65e39ea451f9e87593a4de8b2ae146331de80e04f385e08ad8b0bc306872b766b93e978b23de8d83
   languageName: node
   linkType: hard
 
@@ -3194,18 +3194,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cssnano@npm:^10.1.1":
-  version: 10.1.1
-  resolution: "cssnano@npm:10.1.1"
+"cssnano@npm:^10.2.0":
+  version: 10.2.0
+  resolution: "cssnano@npm:10.2.0"
   dependencies:
-    "@colordx/core": "npm:^7.5.0"
+    "@colordx/core": "npm:^7.6.0"
     "@csstools/css-tokenizer": "npm:^4.0.3"
     browserslist: "npm:^4.29.6"
-    caniuse-lite: "npm:^1.0.30001832"
+    caniuse-lite: "npm:^1.0.30001835"
     postcss-calc: "npm:^11.3.0"
   peerDependencies:
-    postcss: ^8.5.34
-  checksum: 10/318ad94b09b84a96eed31da18188c171bdc61986874325d80c0e1b72535553d7846fcc67ae30eaaac4c5baead3e0b6852d0abc6913b18e584e6e469332266004
+    postcss: ^8.5.35
+  checksum: 10/4930f95bfecb57b4f9a245d4f9cb1bab9866155ae770e17717160b14592963a8e37cf170ca8b78c960c5518e6ee1b5dd9b5a9b28ea272c29f8146ab65b1bf007
   languageName: node
   linkType: hard
 
@@ -5681,9 +5681,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass@npm:^1.109.0":
-  version: 1.109.0
-  resolution: "sass@npm:1.109.0"
+"sass@npm:^2.2.0":
+  version: 2.2.0
+  resolution: "sass@npm:2.2.0"
   dependencies:
     "@parcel/watcher": "npm:^2.4.1"
     chokidar: "npm:^5.0.0"
@@ -5694,7 +5694,7 @@ __metadata:
       optional: true
   bin:
     sass: sass.js
-  checksum: 10/7ad04d771fabe06738d32e865ab6f0c7f35dd93cac29fc5ea2a5ca6ad8f54fcec1612f66f2bb5650cf33bdf679eb654531d193679e3d91d0516d012c14495ac0
+  checksum: 10/538012c1a47bc33c66ff95e039cd1cc4ed299c2a3fe251df6a5101c2466820ac651cf12ae34b83a28d79419d73c6be5450c6aa87bdec0198b1ea127b807b812a
   languageName: node
   linkType: hard
 
