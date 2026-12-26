@@ -13,7 +13,7 @@ const getLazyHighlighter = async() => {
 
   highlighterInstance = await createHighlighter({
     themes: ['github-dark-default'],
-    langs: ['javascript', 'csharp', 'shell', 'bash', 'plain', 'xml', 'css', 'sass', 'json', 'html', 'razor'],
+    langs: ['javascript', 'csharp', 'shell', 'bash', 'plain', 'xml', 'css', 'sass', 'json', 'html', 'razor', 'yaml'],
     engine: createJavaScriptRegexEngine()
   });
 
