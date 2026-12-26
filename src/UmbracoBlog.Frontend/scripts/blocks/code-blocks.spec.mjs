@@ -51,7 +51,7 @@ describe('code-blocks', () => {
 
     expect(shikiMocks.createHighlighter).toHaveBeenCalledWith({
       themes: ['github-dark-default'],
-      langs: ['javascript', 'csharp', 'shell', 'bash', 'plain', 'xml', 'css', 'sass', 'json', 'html', 'razor'],
+      langs: ['javascript', 'csharp', 'shell', 'bash', 'plain', 'xml', 'css', 'sass', 'json', 'html', 'razor', 'yaml'],
       engine: expect.any(Object)
     });
   });
