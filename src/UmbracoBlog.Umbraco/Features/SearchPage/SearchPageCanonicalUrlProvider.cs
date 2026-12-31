@@ -27,6 +27,6 @@ public class SearchPageCanonicalUrlProvider : ICanonicalUrlProvider {
             return _friendlyContentHelper.Url(publishedContent, null, UrlMode.Absolute) + "page-" + pageNumber.Value + "/" + searchQuery;
         }
 
-        return _friendlyContentHelper.Url(publishedContent, null, UrlMode.Absolute);
+        return _friendlyContentHelper.Url(publishedContent, null, UrlMode.Absolute) + searchQuery;
     }
 }

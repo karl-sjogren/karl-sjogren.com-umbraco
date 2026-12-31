@@ -1,5 +1,6 @@
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Web.Common.Routing;
+using UmbracoBlog.Core.Contracts;
 
 namespace UmbracoBlog.Umbraco.Features.TagsPage;
 
@@ -8,6 +9,7 @@ public class TagsPageComposer : IComposer {
         builder.ContentFinders().Append<TagContentFinder>();
 
         builder.Services.AddSingleton<ITagsPageRequestMatcher, TagsPageRequestMatcher>();
+        builder.Services.AddScoped<ICanonicalUrlProvider, TagsPageCanonicalUrlProvider>();
 
         // Both the request middleware and the route value transformer skip paths with a file extension
         builder.Services.Configure<UmbracoRequestOptions>(options => {
