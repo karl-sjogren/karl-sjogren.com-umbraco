@@ -22,6 +22,7 @@ internal sealed class UmbracoBlogCodingLanguageConfiguration : UmbracoEditors.Dr
             "razor",
             "sass",
             "typescript",
+            "yaml",
             "xml"
         ];
     }
