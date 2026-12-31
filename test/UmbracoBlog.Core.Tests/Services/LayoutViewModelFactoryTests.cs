@@ -28,7 +28,7 @@ public class LayoutViewModelFactoryTests {
 
         var canonicalUrlGenerator = A.Fake<ICanonicalUrlGenerator>();
         A.CallTo(() => canonicalUrlGenerator.GetCanonicalUrl(content))
-            .Returns("https://example.com/test");
+            .Returns("https://example.com/test/");
 
         var siteSettings = CreateSiteSettings();
         var startPage = CreateStartPage(siteSettings);
@@ -53,7 +53,7 @@ public class LayoutViewModelFactoryTests {
         result.MetaDescription.ShouldBe("SEO description");
         result.BlockSearchEngineIndexing.ShouldBeTrue();
         result.Url.ShouldBe("/test");
-        result.CanonicalUrl.ShouldBe("https://example.com/test");
+        result.CanonicalUrl.ShouldBe("https://example.com/test/");
         result.SiteSettings.ShouldBeSameAs(siteSettings);
         result.CopyrightYear.ShouldBe(2026);
         result.Content.ShouldBeSameAs(content);

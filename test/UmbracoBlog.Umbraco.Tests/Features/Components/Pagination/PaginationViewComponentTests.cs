@@ -29,8 +29,8 @@ public class PaginationViewComponentTests {
             .ShouldBe(["Previous", "1", "2", "3", "Next"]);
         model.PageNumberLinks.Select(link => link.Url)
             .ShouldBe([
-                "https://example.com/blog/page-1/?sort=newest",
-                "https://example.com/blog/page-1/?sort=newest",
+                "https://example.com/blog/?sort=newest",
+                "https://example.com/blog/?sort=newest",
                 "https://example.com/blog/page-2/?sort=newest",
                 "https://example.com/blog/page-3/?sort=newest",
                 "https://example.com/blog/page-3/?sort=newest"

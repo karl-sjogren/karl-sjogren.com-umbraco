@@ -54,13 +54,13 @@ public class PaginationViewComponent : ViewComponent {
 
     internal string GetPageUrl(IPublishedContent content, int pageNumber) {
         var baseUrl = _friendlyPublishedContentHelper.Url(content);
-        if(pageNumber <= 1) {
-            return baseUrl;
+        var url = baseUrl;
+
+        if(pageNumber > 1) {
+            url = baseUrl + "page-" + pageNumber + "/";
         }
 
-        var paginatedUrl = baseUrl + "page-" + pageNumber + "/";
-
         var queryString = ViewContext.HttpContext.Request.QueryString;
-        return paginatedUrl + queryString;
+        return url + queryString;
     }
 }
